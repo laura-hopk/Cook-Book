@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="The Cookbook" />
     <meta id="meta-theme-color" name="theme-color" content="#12090D" />
-    <title>Protein &amp; Low-Cal Cookbook</title>
+    <title>The Cookbook</title>
     <link id="dynamic-favicon-svg" rel="icon" type="image/svg+xml" href="" />
     <link id="dynamic-favicon-png" rel="icon" type="image/png" sizes="64x64" href="" />
     <link id="dynamic-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
@@ -60,7 +61,12 @@
         }
 
         .app-header-safe {
-            padding-top: max(0.875rem, env(safe-area-inset-top));
+            padding-top: calc(env(safe-area-inset-top, 0px) + 3.75rem);
+        }
+        @media (min-width: 768px) {
+            .app-header-safe {
+                padding-top: max(1.5rem, env(safe-area-inset-top, 0px));
+            }
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -120,7 +126,7 @@
                     </div>
                     <div class="min-w-0 flex-1">
                         <h1 id="header-cookbook-title" class="text-base md:text-lg font-extrabold tracking-tight text-blush leading-snug md:leading-tight break-words md:truncate">
-                            Protein &amp; Low-Cal Cookbook
+                            The Cookbook
                         </h1>
                         <p id="header-target-summary" class="text-xs text-mutedrose leading-snug md:truncate">
                             Target: 1,250–1,350 kcal · 95–115g Protein
@@ -646,7 +652,7 @@
             <div class="space-y-2">
                 <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">Cookbook Name</label>
                 <div class="flex gap-2">
-                    <input id="settings-title-input" type="text" maxlength="60" placeholder="Protein & Low-Cal Cookbook"
+                    <input id="settings-title-input" type="text" maxlength="60" placeholder="The Cookbook"
                         class="flex-1 min-h-[40px] px-3.5 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
                     <button id="btn-save-title" type="button"
                         class="min-h-[40px] px-4 py-2 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
@@ -723,7 +729,7 @@
             const SYNC_CONFIG_KEY = 'velvet_macro_github_sync_v1';
             const NATIVE_ICON_KEY = 'velvet_macro_native_icon_v1';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
-            const DEFAULT_TITLE = 'Protein & Low-Cal Cookbook';
+            const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
             const MEAL_SLOTS = ['Breakfast', 'Coffee & Shakes', 'Lunch', 'Dinner', 'Snacks'];
 
@@ -1095,8 +1101,10 @@
                     if (!raw) return getDefaultState();
                     const parsed = JSON.parse(raw);
                     const def = getDefaultState();
+                    const savedTitle = typeof parsed.cookbookTitle === 'string' ? parsed.cookbookTitle.trim() : '';
+                    const resolvedTitle = (!savedTitle || savedTitle === 'Protein & Low-Cal Cookbook') ? def.cookbookTitle : savedTitle;
                     return {
-                        cookbookTitle: typeof parsed.cookbookTitle === 'string' && parsed.cookbookTitle.trim() ? parsed.cookbookTitle.trim() : def.cookbookTitle,
+                        cookbookTitle: resolvedTitle,
                         theme: THEMES.some(t => t.id === parsed.theme) ? parsed.theme : def.theme,
                         targets: {
                             calMin: Number(parsed.targets?.calMin) || 1250,
@@ -1337,7 +1345,7 @@
                     if (oldManifest) oldManifest.remove();
                     const manifestObj = {
                         name: state.cookbookTitle || DEFAULT_TITLE,
-                        short_name: state.cookbookTitle || 'Cookbook',
+                        short_name: state.cookbookTitle || 'The Cookbook',
                         start_url: '.',
                         display: 'standalone',
                         background_color: theme.metaColor,
