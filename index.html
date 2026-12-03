@@ -109,53 +109,55 @@
     <!-- ==================== STICKY HEADER ==================== -->
     <header class="sticky top-0 z-30 bg-obsidian/92 backdrop-blur-md border-b border-bordeaux/70 shadow-velvet">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3.5 app-header-safe space-y-3">
-            <!-- Top Row: Stacked on Mobile (Full Title Above Buttons), Side-by-Side on Desktop -->
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
-                <!-- Emblem, Cookbook Title & Live Macro Target Subtitle -->
-                <div class="flex items-center gap-3 min-w-0">
+            <!-- Top Row: Mobile stacks Cookbook Title cleanly above the 3 action buttons; Tablet/Desktop (md+) stays side-by-side -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-3">
+                <!-- Emblem, Cookbook Title & Live Macro Target Subtitle (Full-width row on mobile) -->
+                <div class="flex items-center gap-3 w-full md:w-auto min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-velvet border border-rosewood/40 flex items-center justify-center shadow-card shrink-0">
                         <svg class="w-5 h-5 text-blush" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h1 id="header-cookbook-title" class="text-base sm:text-lg font-extrabold tracking-tight text-blush leading-snug sm:leading-tight break-words sm:truncate">
+                        <h1 id="header-cookbook-title" class="text-base md:text-lg font-extrabold tracking-tight text-blush leading-snug md:leading-tight break-words md:truncate">
                             Protein &amp; Low-Cal Cookbook
                         </h1>
-                        <p id="header-target-summary" class="text-xs text-mutedrose leading-snug sm:truncate">
+                        <p id="header-target-summary" class="text-xs text-mutedrose leading-snug md:truncate">
                             Target: 1,250–1,350 kcal · 95–115g Protein
                         </p>
                     </div>
                 </div>
 
-                <!-- Action Buttons: Full-Width Row Below Title on Mobile, Right-Aligned on Desktop -->
-                <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
-                    <!-- Icon-Only Cloud Sync Button with Status Indicator Light -->
+                <!-- Action Buttons: Equal-Width Row Below Title on Mobile, Right-Aligned on Tablet/Desktop (md+) -->
+                <div class="flex items-center gap-2 w-full md:w-auto shrink-0">
+                    <!-- Cloud Sync Button with Status Indicator Light -->
                     <button id="btn-open-sync" type="button" aria-label="GitHub Cloud Sync" title="GitHub Cloud Sync"
-                        class="relative min-h-[38px] sm:min-h-[40px] min-w-[42px] sm:min-w-[40px] px-3 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-blush flex items-center justify-center transition">
-                        <svg class="w-4 h-4 text-rosewood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        class="relative flex-1 md:flex-initial min-h-[38px] md:min-h-[40px] md:min-w-[40px] px-3 md:px-2.5 py-1.5 md:py-2 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-xs font-semibold text-blush flex items-center justify-center gap-1.5 transition">
+                        <svg class="w-4 h-4 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                         </svg>
+                        <span class="md:hidden">Sync</span>
                         <span id="sync-status-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-mutedrose/50 ring-2 ring-obsidian"></span>
                     </button>
 
                     <!-- Macro Targets Button -->
                     <button id="btn-open-targets" type="button"
-                        class="flex-1 sm:flex-initial justify-center min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-xs font-semibold text-blush flex items-center gap-1.5 transition">
+                        class="flex-1 md:flex-initial justify-center min-h-[38px] md:min-h-[40px] px-3 md:px-3.5 py-1.5 md:py-2 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-xs font-semibold text-blush flex items-center gap-1.5 transition">
                         <svg class="w-4 h-4 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
                         </svg>
-                        <span class="hidden sm:inline">Macro Targets</span>
-                        <span class="sm:hidden">Targets</span>
+                        <span class="hidden md:inline">Macro Targets</span>
+                        <span class="md:hidden">Targets</span>
                     </button>
 
-                    <!-- Icon-Only Settings Button -->
+                    <!-- Settings Button -->
                     <button id="btn-open-settings" type="button" aria-label="App Settings & Themes" title="Settings & Themes"
-                        class="min-h-[38px] sm:min-h-[40px] min-w-[42px] sm:min-w-[40px] px-3 sm:p-2 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-blush flex items-center justify-center transition">
-                        <svg class="w-4 h-4 text-rosewood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        class="flex-1 md:flex-initial min-h-[38px] md:min-h-[40px] md:min-w-[40px] px-3 md:p-2 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-xs font-semibold text-blush flex items-center justify-center gap-1.5 transition">
+                        <svg class="w-4 h-4 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
+                        <span class="md:hidden">Settings</span>
                     </button>
                 </div>
             </div>
