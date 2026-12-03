@@ -1880,8 +1880,15 @@
                     const cap = window.Capacitor;
                     const appIconPlugin = cap && cap.Plugins && cap.Plugins.AppIcon;
                     if (appIconPlugin && typeof appIconPlugin.change === 'function') {
+                        const toAlias = id => id.replace(/-/g, '_');
+                        const activeAlias = toAlias(theme.id);
+                        const otherAliases = THEMES
+                            .map(t => toAlias(t.id))
+                            .filter(alias => alias !== activeAlias);
+
                         await appIconPlugin.change({
-                            name: theme.id,
+                            name: activeAlias,
+                            disable: otherAliases,
                             suppressNotification: false
                         });
                     }
