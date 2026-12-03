@@ -1,4 +1,5 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,20 +8,46 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Velvet Macro" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>Velvet Macro — Protein & Low-Cal Cookbook</title>
-    <!-- Custom Wine-Red App Icon & Manifest Injection for Home Screen Install -->
+    <title>Velvet Macro — Protein &amp; Low-Cal Cookbook</title>
+
+    <!-- Custom Wine-Red App Icon & Dynamic PWA Manifest -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a12548'/%3E%3Cstop offset='100%25' stop-color='%23211218'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M256 144c-25-17-60-28-98-28-38 0-73 11-98 28v256c25-17 60-28 98-28 38 0 73 11 98 28m0-256c25-17 60-28 98-28 38 0 73 11 98 28v256c-25-17-60-28-98-28-38 0-73 11-98 28m0-256v256' fill='none' stroke='%23f7ebf0' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link id="apple-touch-icon" rel="apple-touch-icon" />
     <link id="pwa-manifest" rel="manifest" />
-    <!-- Load Inter Font from Google Fonts -->
-<!-- ... existing code ... -->
-                    boxShadow: {
-                        wine: '0 10px 30px -10px rgba(124, 29, 56, 0.35)',
-                        card: '0 8px 24px -6px rgba(0, 0, 0, 0.55)',
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
                     },
-                    spacing: {
-                        'safe-top': 'env(safe-area-inset-top)',
-                        'safe-bottom': 'env(safe-area-inset-bottom)'
+                    colors: {
+                        obsidian: '#0b0608',
+                        cellar: '#140b0f',
+                        velvet: '#211218',
+                        bordeaux: '#4a1525',
+                        merlot: '#7c1d38',
+                        crimson: '#a12548',
+                        rosewood: '#d96b88',
+                        blush: '#f7ebf0',
+                        mutedrose: '#a88a95',
+                        champagne: '#e8c59b',
+                        plum: '#c490d1',
+                        softrose: '#f29eb6',
+                        copper: '#e59a72'
+                    },
+                    boxShadow: {
+                        wine: '0 10px 30px -10px rgba(124, 29, 56, 0.45)',
+                        card: '0 8px 24px -6px rgba(0, 0, 0, 0.55)'
                     }
                 }
             }
@@ -29,25 +56,29 @@
 </head>
 <body class="bg-obsidian text-blush font-sans antialiased min-h-screen selection:bg-merlot selection:text-blush overflow-x-hidden pb-[env(safe-area-inset-bottom)]">
 
-    <!-- Ambient Wine-Red Background Glow -->
-<!-- ... existing code ... -->
-    <!-- Top Navigation & Header -->
-    <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-xl border-b border-bordeaux/60 pt-[env(safe-area-inset-top)]">
+    <!-- Subtle Ambient Wine-Red Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-32 left-1/4 w-96 h-96 rounded-full bg-merlot/20 blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-bordeaux/25 blur-3xl"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY HEADER: TITLE ON TOP, FULL-WIDTH NAVIGATION UNDERNEATH         -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-obsidian/92 backdrop-blur-xl border-b border-bordeaux/60 pt-[env(safe-area-inset-top)]">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-3.5">
-            <!-- Stacked Header: Title & Subtitle on top, Full-Width Navigation underneath -->
             <div class="flex flex-col gap-2.5 sm:gap-3">
                 <!-- Top Row: Brand, Subtitle & Macro Targets Button -->
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-bordeaux border border-rosewood/30 flex items-center justify-center shadow-wine shrink-0">
-                            <!-- Wine/Cookbook Emblem SVG -->
                             <svg class="w-5 h-5 text-blush" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                             </svg>
                         </div>
                         <div class="min-w-0">
                             <h1 class="text-base sm:text-xl font-bold tracking-tight text-blush leading-tight truncate">
-                                Protein & Low-Cal <span class="text-rosewood">Cookbook</span>
+                                Protein &amp; Low-Cal <span class="text-rosewood">Cookbook</span>
                             </h1>
                             <p id="header-target-summary" class="text-[11px] sm:text-xs text-mutedrose truncate">
                                 Target: 1,250–1,350 kcal · 95–115g Protein
@@ -55,15 +86,14 @@
                         </div>
                     </div>
 
-                    <!-- Mobile Settings Icon Button -->
+                    <!-- Mobile Settings Button -->
                     <button id="btn-targets-mobile" type="button" class="sm:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-velvet border border-bordeaux/80 text-rosewood active:scale-95 hover:text-blush hover:border-merlot transition shrink-0" title="Edit Daily Targets">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
                         </svg>
                     </button>
 
-                    <!-- Desktop Target Settings Button -->
+                    <!-- Desktop Settings Button -->
                     <button id="btn-targets-desktop" type="button" class="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-velvet hover:bg-bordeaux/60 border border-bordeaux/80 text-xs font-medium text-blush transition shrink-0">
                         <svg class="w-4 h-4 text-rosewood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -72,27 +102,27 @@
                     </button>
                 </div>
 
-                <!-- Bottom Row: Full-Width Navigation Pills (2x2 on mobile, 4 equal columns on sm+) -->
+                <!-- Bottom Row: Full-Width Navigation Pills -->
                 <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-cellar p-1.5 rounded-2xl border border-bordeaux/70 w-full">
-                    <button data-tab="cookbook" class="nav-tab w-full min-h-[42px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap active:scale-[0.98]">
+                    <button data-tab="cookbook" type="button" class="nav-tab w-full min-h-[42px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap active:scale-[0.98]">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
                         <span>Cookbook</span>
                     </button>
-                    <button data-tab="daily" class="nav-tab w-full min-h-[42px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap active:scale-[0.98]">
+                    <button data-tab="daily" type="button" class="nav-tab w-full min-h-[42px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap active:scale-[0.98]">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         <span>Daily Plan</span>
                     </button>
-                    <button data-tab="weekly" class="nav-tab w-full min-h-[42px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap active:scale-[0.98]">
+                    <button data-tab="weekly" type="button" class="nav-tab w-full min-h-[42px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap active:scale-[0.98]">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                         <span>Weekly Plan</span>
                     </button>
-                    <button data-tab="groceries" class="nav-tab w-full min-h-[42px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap active:scale-[0.98]">
+                    <button data-tab="groceries" type="button" class="nav-tab w-full min-h-[42px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap active:scale-[0.98]">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
@@ -104,17 +134,19 @@
         </div>
     </header>
 
-    <!-- Main Content Container -->
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT                                                          -->
+    <!-- ===================================================================== -->
     <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24">
 
-        <!-- ========================================================= -->
-        <!-- TAB 1: COOKBOOK VIEW                                      -->
-        <!-- ========================================================= -->
-        <section id="view-cookbook" class="tab-view space-y-6">
-            <!-- Cookbook Action Bar -->
+        <!-- ================================================================= -->
+        <!-- TAB 1: COOKBOOK VIEW                                              -->
+        <!-- ================================================================= -->
+        <section id="view-cookbook" class="tab-view space-y-5">
+            <!-- Search, Category Filters & New Recipe -->
             <div class="bg-cellar/90 border border-bordeaux/70 rounded-2xl p-4 sm:p-5 shadow-card">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <!-- Search Input (text-base on mobile prevents iOS auto-zoom) -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                    <!-- Search Input -->
                     <div class="relative flex-1 max-w-xl">
                         <svg class="w-4 h-4 text-mutedrose absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -125,9 +157,7 @@
 
                     <!-- Category Filter Pills & Add Button -->
                     <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
-                        <div id="category-filters" class="flex flex-wrap items-center gap-1.5">
-                            <!-- Rendered via JS -->
-                        </div>
+                        <div id="category-filters" class="flex flex-wrap items-center gap-1.5"></div>
                         <button id="btn-new-recipe" type="button" class="sm:ml-auto lg:ml-2 min-h-[42px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-merlot to-crimson hover:from-crimson hover:to-merlot text-blush text-sm font-semibold shadow-wine active:scale-[0.98] transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -139,17 +169,160 @@
             </div>
 
             <!-- Recipes Grid -->
-<!-- ... existing code ... -->
-                <!-- Add Manual Grocery Item Form (text-base on mobile prevents iOS input zoom) -->
-                <form id="manual-grocery-form" class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-bordeaux/50">
+            <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 2: DAILY PLAN VIEW                                            -->
+        <!-- ================================================================= -->
+        <section id="view-daily" class="tab-view hidden space-y-4">
+            <!-- Top Macro Stats Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Daily Calories Card -->
+                <div class="bg-cellar/95 border border-bordeaux/70 rounded-2xl p-4 shadow-card">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div>
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-mutedrose">Daily Calories</p>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <span id="daily-cal-total" class="text-2xl font-extrabold text-blush">0</span>
+                                <span id="daily-cal-target" class="text-xs text-mutedrose">/ 1,250–1,350 kcal</span>
+                            </div>
+                        </div>
+                        <span id="daily-cal-status" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border"></span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-obsidian border border-bordeaux/60 overflow-hidden">
+                        <div id="daily-cal-bar" class="h-full rounded-full bg-gradient-to-r from-merlot to-rosewood transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Daily Protein Card -->
+                <div class="bg-cellar/95 border border-bordeaux/70 rounded-2xl p-4 shadow-card">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div>
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-mutedrose">Daily Protein</p>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <span id="daily-pro-total" class="text-2xl font-extrabold text-champagne">0g</span>
+                                <span id="daily-pro-target" class="text-xs text-mutedrose">/ 95–115g</span>
+                            </div>
+                        </div>
+                        <span id="daily-pro-status" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border"></span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-obsidian border border-bordeaux/60 overflow-hidden">
+                        <div id="daily-pro-bar" class="h-full rounded-full bg-gradient-to-r from-crimson to-champagne transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Centered & Condensed Day Selector Pill Bar -->
+            <div class="flex justify-center">
+                <div id="daily-day-pills" class="inline-grid grid-cols-7 gap-1 bg-cellar/95 border border-bordeaux/70 rounded-2xl p-1.5 shadow-card w-full max-w-xl"></div>
+            </div>
+
+            <!-- Consolidated Single Card for All 5 Meal Slots -->
+            <div class="bg-cellar/95 border border-bordeaux/70 rounded-2xl shadow-card overflow-hidden">
+                <!-- Card Header with Day Label & Quick Actions -->
+                <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-velvet to-cellar border-b border-bordeaux/70 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <h2 id="daily-card-heading" class="text-base sm:text-lg font-bold text-blush">Monday Meals</h2>
+                        <span id="daily-today-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-crimson/30 text-rosewood border border-crimson/60">Today</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-daily-to-groceries" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot border border-bordeaux hover:border-crimson text-xs font-semibold text-blush transition">
+                            Send Day to Groceries
+                        </button>
+                        <button id="btn-clear-day" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-obsidian/80 hover:bg-bordeaux/60 border border-bordeaux/70 text-xs font-medium text-mutedrose hover:text-blush transition">
+                            Clear Day
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Consolidated Meal Slots List -->
+                <div id="daily-meals-list" class="divide-y divide-bordeaux/50"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 3: WEEKLY PLAN VIEW                                           -->
+        <!-- ================================================================= -->
+        <section id="view-weekly" class="tab-view hidden space-y-4">
+            <!-- Weekly Stats & Actions Header -->
+            <div class="bg-cellar/95 border border-bordeaux/70 rounded-2xl p-4 sm:p-5 shadow-card space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <!-- Weekly Averages -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 flex-1">
+                        <div class="bg-obsidian/70 border border-bordeaux/60 rounded-xl p-3">
+                            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedrose">Avg Calories</p>
+                            <p id="weekly-avg-cal" class="text-lg sm:text-xl font-extrabold text-blush mt-0.5">0 kcal</p>
+                        </div>
+                        <div class="bg-obsidian/70 border border-bordeaux/60 rounded-xl p-3">
+                            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedrose">Avg Protein</p>
+                            <p id="weekly-avg-pro" class="text-lg sm:text-xl font-extrabold text-champagne mt-0.5">0g</p>
+                        </div>
+                        <div class="bg-obsidian/70 border border-bordeaux/60 rounded-xl p-3">
+                            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-mutedrose">On Target</p>
+                            <p id="weekly-on-target" class="text-lg sm:text-xl font-extrabold text-rosewood mt-0.5">0 / 7</p>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Actions -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-autofill-week" type="button" class="min-h-[42px] px-3.5 py-2 rounded-xl bg-velvet hover:bg-bordeaux/70 border border-bordeaux text-xs sm:text-sm font-semibold text-blush transition">
+                            Auto-Fill Balanced Week
+                        </button>
+                        <button id="btn-weekly-to-groceries" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-merlot to-crimson hover:from-crimson hover:to-merlot text-xs sm:text-sm font-semibold text-blush shadow-wine transition">
+                            Generate Weekly Groceries
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Color-Coded Meal Legend (No Emojis) -->
+                <div id="weekly-color-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-3 border-t border-bordeaux/50 text-xs text-mutedrose"></div>
+            </div>
+
+            <!-- Equal-Sized Side-by-Side 7-Day Grid (Current Day Highlighted) -->
+            <div id="weekly-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 4: GROCERIES VIEW                                             -->
+        <!-- ================================================================= -->
+        <section id="view-groceries" class="tab-view hidden space-y-5">
+            <!-- Grocery Controls & Manual Add Card -->
+            <div class="bg-cellar/95 border border-bordeaux/70 rounded-2xl p-4 sm:p-5 shadow-card space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-blush">Smart Grocery List</h2>
+                        <p id="grocery-summary" class="text-xs text-mutedrose mt-0.5">0 items remaining · Simplified ingredient names &amp; meal-slot counts</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-sync-week-groceries" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-merlot to-crimson hover:from-crimson hover:to-merlot text-xs font-semibold text-blush shadow-wine transition">
+                            Sync Weekly Plan
+                        </button>
+                        <button id="btn-sync-day-groceries" type="button" class="min-h-[40px] px-3 py-2 rounded-xl bg-velvet hover:bg-bordeaux/70 border border-bordeaux text-xs font-semibold text-blush transition">
+                            Sync Active Day
+                        </button>
+                        <button id="btn-copy-groceries" type="button" class="min-h-[40px] px-3 py-2 rounded-xl bg-velvet hover:bg-bordeaux/70 border border-bordeaux text-xs font-semibold text-rosewood transition">
+                            Copy List
+                        </button>
+                        <button id="btn-clear-checked" type="button" class="min-h-[40px] px-3 py-2 rounded-xl bg-obsidian hover:bg-velvet border border-bordeaux/70 text-xs font-medium text-mutedrose hover:text-blush transition">
+                            Clear Checked
+                        </button>
+                        <button id="btn-clear-groceries" type="button" class="min-h-[40px] px-3 py-2 rounded-xl bg-obsidian hover:bg-bordeaux/60 border border-bordeaux/70 text-xs font-medium text-mutedrose hover:text-blush transition">
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add Manual Grocery Item Form -->
+                <form id="manual-grocery-form" class="flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-bordeaux/50">
                     <input id="manual-grocery-input" type="text" placeholder="Add an extra item (e.g., Cinnamon, Fresh Basil)..."
                         class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian/90 border border-bordeaux/80 text-base sm:text-sm text-blush placeholder-mutedrose focus:outline-none focus:border-crimson transition" />
                     <select id="manual-grocery-aisle" class="px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-bordeaux/80 text-base sm:text-sm text-blush focus:outline-none focus:border-crimson">
                         <option value="Produce">Produce</option>
-                        <option value="Meat & Protein">Meat & Protein</option>
-                        <option value="Dairy & Eggs">Dairy & Eggs</option>
-                        <option value="Bakery & Pantry" selected>Bakery & Pantry</option>
-                        <option value="Spices & Condiments">Spices & Condiments</option>
+                        <option value="Meat & Protein">Meat &amp; Protein</option>
+                        <option value="Dairy & Eggs">Dairy &amp; Eggs</option>
+                        <option value="Bakery & Pantry" selected>Bakery &amp; Pantry</option>
+                        <option value="Spices & Condiments">Spices &amp; Condiments</option>
                         <option value="Other">Other</option>
                     </select>
                     <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-velvet hover:bg-merlot border border-bordeaux hover:border-crimson text-sm font-semibold text-blush active:scale-[0.98] transition">
@@ -159,16 +332,19 @@
             </div>
 
             <!-- Categorized Grocery List Container -->
-<!-- ... existing code ... -->
-    <!-- ========================================================= -->
-    <!-- MODAL 1: VIEW RECIPE DETAILS                              -->
-    <!-- ========================================================= -->
+            <div id="groceries-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: VIEW RECIPE DETAILS                                          -->
+    <!-- ===================================================================== -->
     <div id="modal-recipe-view" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-5 bg-black/75 backdrop-blur-sm">
         <div class="bg-cellar border border-bordeaux rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
             <!-- Header -->
             <div class="p-4 sm:p-5 border-b border-bordeaux/70 flex items-start justify-between gap-4 bg-gradient-to-r from-velvet to-cellar">
                 <div>
-                    <span id="view-recipe-category" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-merlot/40 text-rosewood border border-merlot/60 mb-2"></span>
+                    <span id="view-recipe-category" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border mb-2"></span>
                     <h3 id="view-recipe-title" class="text-lg sm:text-2xl font-bold text-blush leading-snug"></h3>
                 </div>
                 <button type="button" data-close-modal="modal-recipe-view" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-obsidian/60 hover:bg-bordeaux text-mutedrose hover:text-blush transition shrink-0">
@@ -179,12 +355,63 @@
             </div>
 
             <!-- Scrollable Body -->
-            <div class="p-4 sm:p-5 overflow-y-auto space-y-6 flex-1 overscroll-contain">
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1 overscroll-contain">
                 <!-- Macro Highlights -->
-<!-- ... existing code ... -->
-    <!-- ========================================================= -->
-    <!-- MODAL 2: ADD / EDIT RECIPE EDITOR                         -->
-    <!-- ========================================================= -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="bg-obsidian/80 border border-bordeaux/60 rounded-xl p-3 text-center">
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-mutedrose">Calories</p>
+                        <p id="view-recipe-cal" class="text-base font-bold text-blush mt-0.5"></p>
+                    </div>
+                    <div class="bg-obsidian/80 border border-bordeaux/60 rounded-xl p-3 text-center">
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-mutedrose">Protein</p>
+                        <p id="view-recipe-pro" class="text-base font-bold text-champagne mt-0.5"></p>
+                    </div>
+                    <div class="bg-obsidian/80 border border-bordeaux/60 rounded-xl p-3 text-center">
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-mutedrose">Servings</p>
+                        <p id="view-recipe-servings" class="text-sm font-semibold text-blush mt-1"></p>
+                    </div>
+                    <div class="bg-obsidian/80 border border-bordeaux/60 rounded-xl p-3 text-center">
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-mutedrose">Time</p>
+                        <p id="view-recipe-time" class="text-sm font-semibold text-blush mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- Optional Notes -->
+                <div id="view-recipe-notes-wrap" class="hidden bg-velvet/70 border border-merlot/50 rounded-xl px-4 py-3 text-xs sm:text-sm text-rosewood"></div>
+
+                <!-- Ingredients Checklist -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-rosewood mb-2.5">Ingredients</h4>
+                    <div id="view-recipe-ingredients" class="space-y-1.5"></div>
+                </div>
+
+                <!-- Instructions -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-rosewood mb-2.5">Instructions</h4>
+                    <div id="view-recipe-instructions" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="p-4 border-t border-bordeaux/70 bg-obsidian/60 flex flex-wrap items-center justify-between gap-2">
+                <button id="btn-view-delete" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-obsidian hover:bg-bordeaux/70 border border-bordeaux text-xs font-semibold text-mutedrose hover:text-blush transition">
+                    Delete
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button id="btn-view-edit" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-velvet hover:bg-bordeaux border border-bordeaux text-xs font-semibold text-blush transition">
+                        Edit Recipe
+                    </button>
+                    <button id="btn-view-plan" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-merlot to-crimson hover:from-crimson hover:to-merlot text-xs font-semibold text-blush shadow-wine transition">
+                        + Add to Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: ADD / EDIT RECIPE EDITOR                                     -->
+    <!-- ===================================================================== -->
     <div id="modal-recipe-editor" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-5 bg-black/75 backdrop-blur-sm">
         <form id="recipe-editor-form" class="bg-cellar border border-bordeaux rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[94vh] sm:max-h-[92vh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
             <div class="p-4 sm:p-5 border-b border-bordeaux/70 flex items-center justify-between bg-gradient-to-r from-velvet to-cellar">
@@ -210,7 +437,7 @@
                         <label class="block text-xs font-semibold uppercase tracking-wider text-mutedrose mb-1.5">Category</label>
                         <select id="edit-recipe-category" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-bordeaux text-base sm:text-sm text-blush focus:outline-none focus:border-crimson">
                             <option value="Breakfast">Breakfast</option>
-                            <option value="Coffee & Shakes">Coffee & Shakes</option>
+                            <option value="Coffee & Shakes">Coffee &amp; Shakes</option>
                             <option value="Lunch">Lunch</option>
                             <option value="Dinner">Dinner</option>
                             <option value="Snacks">Snacks</option>
@@ -221,7 +448,7 @@
                 <!-- Macros & Meta -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-mutedrose mb-1.5">Calories (kcal) *</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-mutedrose mb-1.5">Calories *</label>
                         <input id="edit-recipe-cal" type="number" min="0" required placeholder="345"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-bordeaux text-base sm:text-sm text-blush focus:outline-none focus:border-crimson" />
                     </div>
@@ -242,14 +469,14 @@
                     </div>
                 </div>
 
-                <!-- Optional Notes -->
+                <!-- Notes -->
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-mutedrose mb-1.5">Notes / Tips (Optional)</label>
                     <input id="edit-recipe-notes" type="text" placeholder="e.g., Optional dip adds +40 kcal & 6g protein"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-bordeaux text-base sm:text-sm text-blush focus:outline-none focus:border-crimson" />
                 </div>
 
-                <!-- Ingredients Textarea (One per line; start line with ## for section headers) -->
+                <!-- Ingredients -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-mutedrose">Ingredients (one per line) *</label>
@@ -259,7 +486,7 @@
                         class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-bordeaux text-base sm:text-sm text-blush focus:outline-none focus:border-crimson leading-relaxed"></textarea>
                 </div>
 
-                <!-- Instructions Textarea -->
+                <!-- Instructions -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-mutedrose">Instructions (one step per line) *</label>
@@ -271,10 +498,19 @@
             </div>
 
             <div class="p-4 border-t border-bordeaux/70 bg-obsidian/60 flex items-center justify-end gap-2.5">
-<!-- ... existing code ... -->
-    <!-- ========================================================= -->
-    <!-- MODAL 3: ADD MEAL TO PLAN                                 -->
-    <!-- ========================================================= -->
+                <button type="button" data-close-modal="modal-recipe-editor" class="min-h-[42px] px-4 py-2 rounded-xl bg-velvet hover:bg-bordeaux border border-bordeaux text-xs font-semibold text-mutedrose hover:text-blush transition">
+                    Cancel
+                </button>
+                <button type="submit" class="min-h-[42px] px-5 py-2 rounded-xl bg-gradient-to-r from-merlot to-crimson hover:from-crimson hover:to-merlot text-xs font-semibold text-blush shadow-wine transition">
+                    Save Recipe
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: ADD MEAL TO PLAN                                             -->
+    <!-- ===================================================================== -->
     <div id="modal-add-plan" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-5 bg-black/75 backdrop-blur-sm">
         <form id="add-plan-form" class="bg-cellar border border-bordeaux rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md overflow-hidden pb-[env(safe-area-inset-bottom)]">
             <div class="p-4 sm:p-5 border-b border-bordeaux/70 flex items-center justify-between bg-gradient-to-r from-velvet to-cellar">
@@ -299,7 +535,7 @@
                         <label class="block text-xs font-semibold uppercase tracking-wider text-mutedrose mb-1.5">Meal Slot</label>
                         <select id="plan-select-slot" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-bordeaux text-base sm:text-sm text-blush focus:outline-none focus:border-crimson">
                             <option value="breakfast">Breakfast</option>
-                            <option value="coffee">Coffee & Shakes</option>
+                            <option value="coffee">Coffee &amp; Shakes</option>
                             <option value="lunch">Lunch</option>
                             <option value="dinner">Dinner</option>
                             <option value="snack">Snacks</option>
@@ -318,10 +554,19 @@
                 </div>
             </div>
             <div class="p-4 border-t border-bordeaux/70 bg-obsidian/60 flex items-center justify-end gap-2">
-<!-- ... existing code ... -->
-    <!-- ========================================================= -->
-    <!-- MODAL 4: DAILY TARGETS & DATA SETTINGS                    -->
-    <!-- ========================================================= -->
+                <button type="button" data-close-modal="modal-add-plan" class="min-h-[42px] px-4 py-2 rounded-xl bg-velvet hover:bg-bordeaux border border-bordeaux text-xs font-semibold text-mutedrose hover:text-blush transition">
+                    Cancel
+                </button>
+                <button type="submit" class="min-h-[42px] px-5 py-2 rounded-xl bg-gradient-to-r from-merlot to-crimson hover:from-crimson hover:to-merlot text-xs font-semibold text-blush shadow-wine transition">
+                    Add to Schedule
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: DAILY TARGETS & SETTINGS                                     -->
+    <!-- ===================================================================== -->
     <div id="modal-targets" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-5 bg-black/75 backdrop-blur-sm">
         <form id="targets-form" class="bg-cellar border border-bordeaux rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md overflow-hidden pb-[env(safe-area-inset-bottom)]">
             <div class="p-4 sm:p-5 border-b border-bordeaux/70 flex items-center justify-between bg-gradient-to-r from-velvet to-cellar">
@@ -362,7 +607,624 @@
                 </div>
             </div>
             <div class="p-4 border-t border-bordeaux/70 bg-obsidian/60 flex items-center justify-end gap-2">
-<!-- ... existing code ... -->
+                <button type="button" data-close-modal="modal-targets" class="min-h-[42px] px-4 py-2 rounded-xl bg-velvet hover:bg-bordeaux border border-bordeaux text-xs font-semibold text-mutedrose hover:text-blush transition">
+                    Cancel
+                </button>
+                <button type="submit" class="min-h-[42px] px-5 py-2 rounded-xl bg-gradient-to-r from-merlot to-crimson hover:from-crimson hover:to-merlot text-xs font-semibold text-blush shadow-wine transition">
+                    Save Targets
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: CUSTOM CONFIRM DIALOG (Replaces window.confirm)              -->
+    <!-- ===================================================================== -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-cellar border border-bordeaux rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
+            <div class="p-5 space-y-2">
+                <h3 id="confirm-title" class="text-base font-bold text-blush">Confirm Action</h3>
+                <p id="confirm-message" class="text-sm text-mutedrose leading-relaxed"></p>
+            </div>
+            <div class="px-5 py-3.5 border-t border-bordeaux/70 bg-obsidian/60 flex items-center justify-end gap-2">
+                <button id="btn-confirm-cancel" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-velvet hover:bg-bordeaux border border-bordeaux text-xs font-semibold text-mutedrose hover:text-blush transition">
+                    Cancel
+                </button>
+                <button id="btn-confirm-ok" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-merlot to-crimson hover:from-crimson hover:to-merlot text-xs font-semibold text-blush shadow-wine transition">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION                                                    -->
+    <!-- ===================================================================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-2xl bg-velvet border border-crimson/70 shadow-wine text-xs sm:text-sm font-semibold text-blush flex items-center gap-2 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-rosewood"></span>
+            <span id="toast-message">Saved</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC                                                     -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // =================================================================
+            // 1. CONSTANTS, COLOR CODING & DEFAULT NOTEBOOK RECIPES
+            // =================================================================
+            const STORAGE_KEY = 'velvet_macro_cookbook_v3';
+            const LEGACY_KEYS = ['velvet_macro_cookbook_v2', 'velvet_macro_cookbook_v1'];
+
+            const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+            const AISLE_ORDER = [
+                'Produce',
+                'Meat & Protein',
+                'Dairy & Eggs',
+                'Bakery & Pantry',
+                'Spices & Condiments',
+                'Other'
+            ];
+
+            // Color-coded meal slots (zero emojis across the entire app)
+            const MEAL_SLOTS = [
+                {
+                    key: 'breakfast',
+                    label: 'Breakfast',
+                    shortLabel: 'Breakfast',
+                    category: 'Breakfast',
+                    dot: 'bg-[#e8c59b]',
+                    text: 'text-[#e8c59b]',
+                    pill: 'bg-[#e8c59b]/15 text-[#e8c59b] border-[#e8c59b]/40',
+                    accentBorder: 'border-l-[#e8c59b]',
+                    filterActive: 'bg-[#e8c59b]/20 text-[#e8c59b] border-[#e8c59b]/60'
+                },
+                {
+                    key: 'coffee',
+                    label: 'Coffee & Shakes',
+                    shortLabel: 'Coffee & Shakes',
+                    category: 'Coffee & Shakes',
+                    dot: 'bg-[#c490d1]',
+                    text: 'text-[#c490d1]',
+                    pill: 'bg-[#c490d1]/15 text-[#c490d1] border-[#c490d1]/40',
+                    accentBorder: 'border-l-[#c490d1]',
+                    filterActive: 'bg-[#c490d1]/20 text-[#c490d1] border-[#c490d1]/60'
+                },
+                {
+                    key: 'lunch',
+                    label: 'Lunch',
+                    shortLabel: 'Lunch',
+                    category: 'Lunch',
+                    dot: 'bg-[#f29eb6]',
+                    text: 'text-[#f29eb6]',
+                    pill: 'bg-[#f29eb6]/15 text-[#f29eb6] border-[#f29eb6]/40',
+                    accentBorder: 'border-l-[#f29eb6]',
+                    filterActive: 'bg-[#f29eb6]/20 text-[#f29eb6] border-[#f29eb6]/60'
+                },
+                {
+                    key: 'dinner',
+                    label: 'Dinner',
+                    shortLabel: 'Dinner',
+                    category: 'Dinner',
+                    dot: 'bg-[#e04f75]',
+                    text: 'text-[#e04f75]',
+                    pill: 'bg-[#e04f75]/15 text-[#e04f75] border-[#e04f75]/40',
+                    accentBorder: 'border-l-[#e04f75]',
+                    filterActive: 'bg-[#e04f75]/20 text-[#e04f75] border-[#e04f75]/60'
+                },
+                {
+                    key: 'snack',
+                    label: 'Snacks',
+                    shortLabel: 'Snacks',
+                    category: 'Snacks',
+                    dot: 'bg-[#e59a72]',
+                    text: 'text-[#e59a72]',
+                    pill: 'bg-[#e59a72]/15 text-[#e59a72] border-[#e59a72]/40',
+                    accentBorder: 'border-l-[#e59a72]',
+                    filterActive: 'bg-[#e59a72]/20 text-[#e59a72] border-[#e59a72]/60'
+                }
+            ];
+
+            function getSlotMeta(keyOrCategory) {
+                const normalized = String(keyOrCategory || '').toLowerCase();
+                if (normalized === 'coffee & snacks') {
+                    return MEAL_SLOTS[1];
+                }
+                return (
+                    MEAL_SLOTS.find(s => s.key === normalized || s.category.toLowerCase() === normalized) ||
+                    MEAL_SLOTS[0]
+                );
+            }
+
+            // Original 5 recipes from the user's notebook
+            const DEFAULT_RECIPES = [
+                {
+                    id: 'rec-french-toast',
+                    title: 'Protein French Toast',
+                    category: 'Breakfast',
+                    calories: 345,
+                    protein: 36,
+                    servings: '1 serving',
+                    time: '10 min',
+                    notes: 'High-volume sweet breakfast using protein bread (approx. 90 kcal / 7g protein per slice).',
+                    ingredients: [
+                        '2 slices protein bread (approx. 90 kcal / 7g protein per slice)',
+                        '1/2 cup liquid egg whites',
+                        '1 whole egg',
+                        'Splash of milk',
+                        '1/2 tsp cinnamon',
+                        'Drop of vanilla extract',
+                        '1 tbsp powdered sugar (for dusting)',
+                        'Light cooking spray'
+                    ],
+                    instructions: [
+                        'Whisk egg whites, whole egg, milk, cinnamon, and vanilla in a shallow dish.',
+                        'Soak protein bread for 20–30 seconds per side until fully absorbed.',
+                        'Cook on a lightly sprayed non-stick skillet over medium heat until golden on both sides.',
+                        'Dust evenly with 1 tbsp powdered sugar using a spoon or fine mesh strainer.'
+                    ]
+                },
+                {
+                    id: 'rec-hazelnut-coffee',
+                    title: 'Hot Hazelnut Protein Coffee',
+                    category: 'Coffee & Shakes',
+                    calories: 165,
+                    protein: 25,
+                    servings: '1 mug',
+                    time: '5 min',
+                    notes: 'Let hot water cool 1–2 minutes off the boil (~140°F/60°C) so the whey blends silky smooth.',
+                    ingredients: [
+                        '1–2 tsp Nescafé Gold Medium instant coffee',
+                        '1 scoop unflavored whey isolate or vanilla protein powder',
+                        '1/4 cup cold milk (or water)',
+                        '1 tbsp Hazelnut liquid creamer',
+                        'Hot water (cooled 1–2 minutes off the boil)'
+                    ],
+                    instructions: [
+                        'Froth or whisk protein powder, cold milk, and 1 tbsp Hazelnut creamer in a mug until smooth.',
+                        'Stir in Nescafé Gold granules until dissolved.',
+                        'Slowly pour warm-hot water (~140°F/60°C) into the mug while stirring continuously so the protein does not clump.'
+                    ]
+                },
+                {
+                    id: 'rec-tomato-soup-dippers',
+                    title: 'Scratch Roasted Tomato Soup & Crispy Bacon Grilled Cheese Dippers',
+                    category: 'Dinner',
+                    calories: 415,
+                    protein: 32,
+                    servings: '1 meal (soup yields 2 bowls)',
+                    time: '35 min',
+                    notes: 'Part A makes 2 bowls (~165 kcal | 15g protein each). Part B makes 1 serving (~250 kcal | 17g protein).',
+                    ingredients: [
+                        '## Part A: Scratch Roasted Tomato Soup (2 Bowls)',
+                        '6–8 Roma tomatoes, halved lengthwise',
+                        '1/2 medium red onion, cut into wedges',
+                        '4–5 cloves garlic, peeled',
+                        '1 tsp olive oil',
+                        'Salt, pepper, dried basil/oregano',
+                        '1.5 cups chicken stock (or chicken bone broth)',
+                        '2/3 cup 0% plain Greek yogurt (1/3 cup per serving)',
+                        '## Part B: Crispy Bacon & Cheddar Grilled Cheese Dippers (1 Serving)',
+                        '2 slices protein bread',
+                        '1 slice reduced-fat cheddar (or 2 tbsp shredded cheddar)',
+                        '1 slice center-cut/back bacon, cooked extra crispy and crumbled',
+                        'Light cooking spray'
+                    ],
+                    instructions: [
+                        '## Part A: Scratch Roasted Tomato Soup',
+                        'Toss Roma tomatoes, red onion, and garlic with 1 tsp olive oil and seasonings. Roast at 400°F (200°C) for 25–30 minutes until blistered and soft.',
+                        'Simmer roasted veggies with 1.5 cups chicken stock in a pot for 5 minutes, then turn off heat and cool for 1–2 minutes.',
+                        'Temper the Greek yogurt by whisking 1/2 cup of warm soup liquid into the yogurt in a separate bowl first, then pour back into the pot.',
+                        'Blend until completely smooth and creamy.',
+                        '## Part B: Crispy Bacon & Cheddar Grilled Cheese Dippers',
+                        'Layer cheese and crumbled crispy bacon between protein bread slices.',
+                        'Mist outside with cooking spray, toast in a skillet until golden and crunchy, and slice into 3–4 dipper strips.'
+                    ]
+                },
+                {
+                    id: 'rec-nutella-toast',
+                    title: 'Sweet Nutella Protein Toast Lunch',
+                    category: 'Lunch',
+                    calories: 360,
+                    protein: 25,
+                    servings: '1 serving',
+                    time: '5 min',
+                    notes: 'Optional swap: mix 1 tsp Nutella + 1 tbsp powdered peanut butter + splash of water for extra volume & protein.',
+                    ingredients: [
+                        '2 slices protein bread, toasted',
+                        '1 measured tbsp Nutella',
+                        '1/2 scoop chocolate or vanilla protein powder',
+                        '1/2 cup milk (warm for protein hot chocolate or cold over ice)'
+                    ],
+                    instructions: [
+                        'Toast protein bread until golden and spread 1 tbsp Nutella thinly over the warm toast.',
+                        'Mix 1/2 scoop protein powder with 1/2 cup warm milk (protein hot chocolate) or shake cold over ice and serve alongside.'
+                    ]
+                },
+                {
+                    id: 'rec-airfry-chicken-wedges',
+                    title: 'Crispy Air-Fried Chicken & Potato Wedges',
+                    category: 'Dinner',
+                    calories: 420,
+                    protein: 34,
+                    servings: '1 serving',
+                    time: '20 min',
+                    notes: 'Optional Dip (+40 kcal | 6g protein): 1/4 cup 0% plain Greek yogurt mixed with dry ranch seasoning.',
+                    ingredients: [
+                        '4 oz chicken breast chunks (lightly coated in 1 tbsp seasoned breadcrumbs/cornflakes)',
+                        '1 medium russet or Yukon gold potato (~150g), cut into wedges or fries',
+                        'Light cooking spray',
+                        'Salt, garlic powder, paprika',
+                        '1/4 cup 0% plain Greek yogurt (optional dip)',
+                        'Dry ranch seasoning (optional dip)'
+                    ],
+                    instructions: [
+                        'Toss potato wedges with cooking spray and spices.',
+                        'Air-fry potatoes and chicken at 400°F (200°C) for 15–18 minutes, shaking halfway, until crispy and golden.',
+                        'Optional: stir 1/4 cup 0% plain Greek yogurt with dry ranch seasoning for dipping.'
+                    ]
+                }
+            ];
+
+            function getTodayDayName() {
+                const jsDay = new Date().getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+                return DAYS[(jsDay + 6) % 7];
+            }
+
+            function createEmptyDay() {
+                return { breakfast: [], coffee: [], lunch: [], dinner: [], snack: [] };
+            }
+
+            function createDefaultPlan() {
+                const plan = {};
+                DAYS.forEach((day, idx) => {
+                    const dinnerId = idx % 2 === 0 ? 'rec-tomato-soup-dippers' : 'rec-airfry-chicken-wedges';
+                    plan[day] = {
+                        breakfast: [{ uid: `init-b-${idx}`, recipeId: 'rec-french-toast', mult: 1 }],
+                        coffee: [{ uid: `init-c-${idx}`, recipeId: 'rec-hazelnut-coffee', mult: 1 }],
+                        lunch: [{ uid: `init-l-${idx}`, recipeId: 'rec-nutella-toast', mult: 1 }],
+                        dinner: [{ uid: `init-d-${idx}`, recipeId: dinnerId, mult: 1 }],
+                        snack: []
+                    };
+                });
+                return plan;
+            }
+
+            // =================================================================
+            // 2. APPLICATION STATE & STORAGE
+            // =================================================================
+            const state = {
+                activeTab: 'cookbook',
+                activeDay: getTodayDayName(),
+                searchQuery: '',
+                activeCategory: 'All',
+                viewingRecipeId: null,
+                targets: {
+                    calMin: 1250,
+                    calMax: 1350,
+                    proMin: 95,
+                    proMax: 115
+                },
+                recipes: [],
+                plan: {},
+                groceries: []
+            };
+
+            let confirmCallback = null;
+            let toastTimer = null;
+
+            function uid(prefix) {
+                return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+            }
+
+            function deepClone(obj) {
+                return JSON.parse(JSON.stringify(obj));
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function normalizePlanShape(rawPlan) {
+                const normalized = {};
+                DAYS.forEach(day => {
+                    const src = (rawPlan && rawPlan[day]) || {};
+                    normalized[day] = {
+                        breakfast: Array.isArray(src.breakfast) ? src.breakfast : [],
+                        coffee: Array.isArray(src.coffee) ? src.coffee : [],
+                        lunch: Array.isArray(src.lunch) ? src.lunch : [],
+                        dinner: Array.isArray(src.dinner) ? src.dinner : [],
+                        snack: Array.isArray(src.snack) ? src.snack : []
+                    };
+                });
+                return normalized;
+            }
+
+            function loadState() {
+                let raw = null;
+                try {
+                    raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) {
+                        for (let i = 0; i < LEGACY_KEYS.length; i++) {
+                            const legacy = localStorage.getItem(LEGACY_KEYS[i]);
+                            if (legacy) {
+                                raw = legacy;
+                                break;
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Could not read localStorage:', e);
+                }
+
+                if (raw) {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        state.recipes = Array.isArray(parsed.recipes) && parsed.recipes.length
+                            ? parsed.recipes.map(r => ({
+                                ...r,
+                                category: r.category === 'Coffee & Snacks' ? 'Coffee & Shakes' : (r.category || 'Breakfast')
+                            }))
+                            : deepClone(DEFAULT_RECIPES);
+
+                        state.targets = parsed.targets && typeof parsed.targets.calMin === 'number'
+                            ? parsed.targets
+                            : { calMin: 1250, calMax: 1350, proMin: 95, proMax: 115 };
+
+                        state.plan = parsed.plan ? normalizePlanShape(parsed.plan) : createDefaultPlan();
+                        state.groceries = Array.isArray(parsed.groceries) ? parsed.groceries : [];
+                        return;
+                    } catch (e) {
+                        console.warn('Failed to parse saved state, loading defaults:', e);
+                    }
+                }
+
+                state.recipes = deepClone(DEFAULT_RECIPES);
+                state.plan = createDefaultPlan();
+                state.groceries = buildGroceriesFromDays(DAYS);
+                saveState();
+            }
+
+            function saveState() {
+                try {
+                    const payload = {
+                        targets: state.targets,
+                        recipes: state.recipes,
+                        plan: state.plan,
+                        groceries: state.groceries
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                } catch (e) {
+                    console.warn('Could not save to localStorage:', e);
+                }
+            }
+
+            // =================================================================
+            // 3. HELPERS: MACROS, GROCERY SIMPLIFICATION & AISLE GUESSING
+            // =================================================================
+            function getRecipeById(id) {
+                return state.recipes.find(r => r.id === id) || null;
+            }
+
+            function getDayTotals(dayName) {
+                const dayObj = state.plan[dayName] || createEmptyDay();
+                let calories = 0;
+                let protein = 0;
+                let mealCount = 0;
+
+                MEAL_SLOTS.forEach(slot => {
+                    (dayObj[slot.key] || []).forEach(entry => {
+                        const rec = getRecipeById(entry.recipeId);
+                        if (rec) {
+                            const mult = Number(entry.mult) || 1;
+                            calories += Math.round(rec.calories * mult);
+                            protein += Math.round(rec.protein * mult);
+                            mealCount += 1;
+                        }
+                    });
+                });
+
+                const onTarget =
+                    mealCount > 0 &&
+                    calories >= state.targets.calMin &&
+                    calories <= state.targets.calMax &&
+                    protein >= state.targets.proMin;
+
+                return { calories, protein, mealCount, onTarget };
+            }
+
+            // Strips measurements, fractions, parentheticals, and prep notes into clean ingredient names
+            function simplifyIngredientName(rawLine) {
+                let text = String(rawLine || '').trim();
+                if (!text || text.startsWith('##')) return '';
+
+                // Remove parenthetical notes e.g. "(approx. 90 kcal...)", "(optional dip)"
+                text = text.replace(/\([^)]*\)/g, ' ');
+
+                // Remove leading bullets or numbers
+                text = text.replace(/^[-*•]+\s*/, '');
+
+                // Strip leading quantities/ranges/fractions (e.g., "6–8", "1/2", "1.5", "½", "⅔", "¼")
+                text = text.replace(/^(?:approx\.?\s*)?(?:\d+(?:\.\d+)?|\d+\s*\/\s*\d+|[¼½¾⅓⅔⅛⅜⅝⅞])(?:\s*[-–—to]+\s*(?:\d+(?:\.\d+)?|\d+\s*\/\s*\d+|[¼½¾⅓⅔⅛⅜⅝⅞]))?\s*/i, '');
+
+                // Strip common leading measurement words
+                const unitPattern = /^(?:measured\s+|heaping\s+|scant\s+|lightly\s+)?(?:cups?|c\.|tbsps?|tablespoons?|tsps?|teaspoons?|oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|liters?|slices?|scoops?|cloves?|medium|large|small|whole|splash(?:\s+of)?|drop(?:\s+of)?|pinch(?:\s+of)?|dash(?:\s+of)?|handful(?:\s+of)?|can(?:s)?(?:\s+of)?|packages?|pkg|pieces?|strips?|chunks?|bowls?)\b\.?\s*(?:of\s+)?/i;
+                let guard = 0;
+                while (unitPattern.test(text) && guard < 4) {
+                    text = text.replace(unitPattern, '');
+                    guard++;
+                }
+
+                // Strip trailing prep notes after a comma (e.g., ", halved lengthwise", ", cut into wedges", ", toasted")
+                const commaIdx = text.indexOf(',');
+                if (commaIdx > 2) {
+                    const beforeComma = text.slice(0, commaIdx).trim();
+                    const afterComma = text.slice(commaIdx + 1).trim();
+                    const isPrepClause = /^(?:halved|cut|chopped|diced|sliced|peeled|minced|crumbled|cooked|toasted|cooled|warm|cold|melted|grated|shredded|whisked|beaten|divided|optional|for\s+)/i.test(afterComma);
+                    if (isPrepClause) {
+                        text = beforeComma;
+                    }
+                }
+
+                // Clean stray whitespace & punctuation
+                text = text.replace(/\s+/g, ' ').replace(/^[,;:\-–\s]+|[,;:\-–\s]+$/g, '').trim();
+                if (!text) return '';
+
+                // Capitalize first letter cleanly
+                return text.charAt(0).toUpperCase() + text.slice(1);
+            }
+
+            function guessAisle(itemName) {
+                const lower = itemName.toLowerCase();
+                if (/tomato|onion|garlic|potato|basil|spinach|lettuce|berry|berries|banana|apple|lemon|lime|pepper(?!\s*$)|avocado|broccoli|carrot|cucumber|herb|cilantro|parsley/.test(lower)) {
+                    return 'Produce';
+                }
+                if (/chicken|bacon|beef|turkey|pork|salmon|tuna|shrimp|steak|sausage|ham|protein powder|whey|casein/.test(lower)) {
+                    return 'Meat & Protein';
+                }
+                if (/egg|milk|yogurt|cheddar|cheese|butter|cream|creamer|cottage|mozzarella|parmesan/.test(lower)) {
+                    return 'Dairy & Eggs';
+                }
+                if (/salt|black pepper|cinnamon|vanilla|paprika|garlic powder|oregano|ranch|olive oil|cooking spray|oil|vinegar|sauce|mustard|ketchup|honey|syrup|seasoning|spice|nutella|peanut butter/.test(lower)) {
+                    return 'Spices & Condiments';
+                }
+                if (/bread|toast|oat|flour|sugar|coffee|nescaf|stock|broth|rice|pasta|tortilla|wrap|breadcrumb|cornflake|water|tea|cocoa/.test(lower)) {
+                    return 'Bakery & Pantry';
+                }
+                return 'Other';
+            }
+
+            // Build simplified grocery list with compact meal-slot counters (e.g., Breakfast x3, Dinner x2)
+            function buildGroceriesFromDays(dayList) {
+                const map = new Map();
+
+                dayList.forEach(dayName => {
+                    const dayObj = state.plan[dayName] || createEmptyDay();
+                    MEAL_SLOTS.forEach(slot => {
+                        (dayObj[slot.key] || []).forEach(entry => {
+                            const rec = getRecipeById(entry.recipeId);
+                            if (!rec) return;
+                            (rec.ingredients || []).forEach(line => {
+                                if (!line || line.trim().startsWith('##')) return;
+                                // Skip plain tap water from shopping list
+                                if (/^hot\s+water\b|^water\b/i.test(line.trim())) return;
+
+                                const cleanName = simplifyIngredientName(line);
+                                if (!cleanName) return;
+
+                                const normKey = cleanName.toLowerCase();
+                                if (!map.has(normKey)) {
+                                    map.set(normKey, {
+                                        id: uid('groc'),
+                                        name: cleanName,
+                                        aisle: guessAisle(cleanName),
+                                        checked: false,
+                                        slotCounts: {}
+                                    });
+                                }
+                                const item = map.get(normKey);
+                                item.slotCounts[slot.key] = (item.slotCounts[slot.key] || 0) + 1;
+                            });
+                        });
+                    });
+                });
+
+                return Array.from(map.values());
+            }
+
+            function syncGroceriesFromDays(dayList, label) {
+                const generated = buildGroceriesFromDays(dayList);
+                // Preserve checked state of existing items & keep manually added items
+                const prevChecked = new Map();
+                const manualItems = [];
+
+                state.groceries.forEach(g => {
+                    prevChecked.set(g.name.toLowerCase(), !!g.checked);
+                    if (g.manual) {
+                        manualItems.push(g);
+                    }
+                });
+
+                const merged = generated.map(item => ({
+                    ...item,
+                    checked: prevChecked.get(item.name.toLowerCase()) || false
+                }));
+
+                manualItems.forEach(m => {
+                    const exists = merged.find(x => x.name.toLowerCase() === m.name.toLowerCase());
+                    if (!exists) {
+                        merged.push(m);
+                    }
+                });
+
+                state.groceries = merged;
+                saveState();
+                renderGroceries();
+                updateGroceryBadge();
+                showToast(`Synced groceries from ${label}`);
+            }
+
+            // =================================================================
+            // 4. UI FEEDBACK: TOAST, MODALS & CONFIRMATION
+            // =================================================================
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-message');
+                if (!toast || !msgEl) return;
+
+                msgEl.textContent = msg;
+                toast.classList.remove('opacity-0', 'translate-y-3');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-3');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 2400);
+            }
+
+            function openModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+                const anyOpen = Array.from(document.querySelectorAll('[id^="modal-"]')).some(
+                    m => !m.classList.contains('hidden')
+                );
+                if (!anyOpen) {
+                    document.body.classList.remove('overflow-hidden');
+                }
+            }
+
+            function openConfirm(title, message, onConfirm) {
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-message').textContent = message;
+                confirmCallback = onConfirm;
+                openModal('modal-confirm');
+            }
+
+            // =================================================================
+            // 5. NAVIGATION & RENDERERS
+            // =================================================================
             function switchTab(tabName) {
                 state.activeTab = tabName;
 
@@ -380,10 +1242,626 @@
                 renderAll();
             }
 
-            // =========================================================================
-            // 5. RENDERERS: HEADER, COOKBOOK, DAILY, WEEKLY, GROCERIES
-            // =========================================================================
-<!-- ... existing code ... -->
+            function renderHeaderSummary() {
+                const t = state.targets;
+                const el = document.getElementById('header-target-summary');
+                if (el) {
+                    el.textContent = `Target: ${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal · ${t.proMin}–${t.proMax}g Protein`;
+                }
+                updateGroceryBadge();
+            }
+
+            function updateGroceryBadge() {
+                const badge = document.getElementById('grocery-badge');
+                if (!badge) return;
+                const remaining = state.groceries.filter(g => !g.checked).length;
+                if (remaining > 0) {
+                    badge.textContent = remaining;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            // -----------------------------------------------------------------
+            // TAB 1: COOKBOOK RENDERER
+            // -----------------------------------------------------------------
+            function renderCookbook() {
+                const filterWrap = document.getElementById('category-filters');
+                const categories = ['All', ...MEAL_SLOTS.map(s => s.category)];
+
+                filterWrap.innerHTML = categories.map(cat => {
+                    const active = state.activeCategory === cat;
+                    if (cat === 'All') {
+                        const cls = active
+                            ? 'bg-merlot text-blush border-crimson'
+                            : 'bg-obsidian/80 text-mutedrose border-bordeaux/70 hover:text-blush';
+                        return `<button type="button" data-cat="All" class="cat-filter-btn px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${cls}">All</button>`;
+                    }
+                    const meta = getSlotMeta(cat);
+                    const cls = active
+                        ? meta.filterActive
+                        : 'bg-obsidian/80 text-mutedrose border-bordeaux/70 hover:text-blush';
+                    return `
+                        <button type="button" data-cat="${escapeHtml(cat)}" class="cat-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${cls}">
+                            <span class="w-2 h-2 rounded-full ${meta.dot}"></span>
+                            <span>${escapeHtml(cat)}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                filterWrap.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.activeCategory = btn.dataset.cat;
+                        renderCookbook();
+                    });
+                });
+
+                const q = state.searchQuery.trim().toLowerCase();
+                const filtered = state.recipes.filter(rec => {
+                    const matchesCat = state.activeCategory === 'All' || rec.category === state.activeCategory;
+                    if (!matchesCat) return false;
+                    if (!q) return true;
+                    const haystack = `${rec.title} ${rec.category} ${rec.notes || ''} ${(rec.ingredients || []).join(' ')}`.toLowerCase();
+                    return haystack.includes(q);
+                });
+
+                const grid = document.getElementById('recipes-grid');
+                if (!filtered.length) {
+                    grid.innerHTML = `
+                        <div class="col-span-full bg-cellar/80 border border-bordeaux/60 rounded-2xl p-10 text-center space-y-2">
+                            <p class="text-base font-semibold text-blush">No recipes match your filter</p>
+                            <p class="text-xs text-mutedrose">Try clearing your search or add a new recipe to your cookbook.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = filtered.map(rec => {
+                    const meta = getSlotMeta(rec.category);
+                    const ingCount = (rec.ingredients || []).filter(i => i.trim() && !i.trim().startsWith('##')).length;
+                    return `
+                        <article class="bg-cellar/95 border border-bordeaux/70 hover:border-merlot rounded-2xl p-4 sm:p-5 shadow-card flex flex-col justify-between gap-4 transition group border-l-4 ${meta.accentBorder}">
+                            <div class="space-y-2.5 cursor-pointer recipe-card-open" data-id="${escapeHtml(rec.id)}">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${meta.pill}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${meta.dot}"></span>
+                                        ${escapeHtml(rec.category)}
+                                    </span>
+                                    <span class="text-[11px] text-mutedrose">${escapeHtml(rec.time || '10 min')}</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-blush group-hover:text-rosewood transition leading-snug">
+                                    ${escapeHtml(rec.title)}
+                                </h3>
+                                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-obsidian/90 border border-bordeaux/60 text-xs font-semibold text-blush">
+                                        ${rec.calories} kcal
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-obsidian/90 border border-bordeaux/60 text-xs font-semibold text-champagne">
+                                        ${rec.protein}g protein
+                                    </span>
+                                    <span class="text-[11px] text-mutedrose ml-auto">${ingCount} items</span>
+                                </div>
+                                ${rec.notes ? `<p class="text-xs text-mutedrose line-clamp-2 leading-relaxed">${escapeHtml(rec.notes)}</p>` : ''}
+                            </div>
+
+                            <div class="pt-3 border-t border-bordeaux/50 flex items-center gap-2">
+                                <button type="button" data-action="view" data-id="${escapeHtml(rec.id)}" class="recipe-btn flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-obsidian/90 hover:bg-velvet border border-bordeaux/70 text-xs font-semibold text-blush transition">
+                                    View
+                                </button>
+                                <button type="button" data-action="edit" data-id="${escapeHtml(rec.id)}" class="recipe-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-obsidian/90 hover:bg-velvet border border-bordeaux/70 text-xs font-semibold text-mutedrose hover:text-blush transition">
+                                    Edit
+                                </button>
+                                <button type="button" data-action="plan" data-id="${escapeHtml(rec.id)}" class="recipe-btn min-h-[38px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-merlot border border-merlot/70 text-xs font-semibold text-rosewood hover:text-blush transition">
+                                    + Plan
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('.recipe-card-open').forEach(el => {
+                    el.addEventListener('click', () => openRecipeView(el.dataset.id));
+                });
+                grid.querySelectorAll('.recipe-btn').forEach(btn => {
+                    btn.addEventListener('click', e => {
+                        e.stopPropagation();
+                        const id = btn.dataset.id;
+                        const action = btn.dataset.action;
+                        if (action === 'view') openRecipeView(id);
+                        if (action === 'edit') openRecipeEditor(id);
+                        if (action === 'plan') openAddPlanModal({ recipeId: id, day: state.activeDay });
+                    });
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // TAB 2: DAILY PLAN RENDERER (Top Stats, Centered Day Bar, Single Card)
+            // -----------------------------------------------------------------
+            function renderDailyPlan() {
+                const today = getTodayDayName();
+                const totals = getDayTotals(state.activeDay);
+                const t = state.targets;
+
+                // 1. Update Macro Stats
+                document.getElementById('daily-cal-total').textContent = totals.calories.toLocaleString();
+                document.getElementById('daily-cal-target').textContent = `/ ${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal`;
+                document.getElementById('daily-pro-total').textContent = `${totals.protein}g`;
+                document.getElementById('daily-pro-target').textContent = `/ ${t.proMin}–${t.proMax}g`;
+
+                const calPct = Math.min(100, Math.round((totals.calories / Math.max(1, t.calMax)) * 100));
+                const proPct = Math.min(100, Math.round((totals.protein / Math.max(1, t.proMin)) * 100));
+                document.getElementById('daily-cal-bar').style.width = `${calPct}%`;
+                document.getElementById('daily-pro-bar').style.width = `${proPct}%`;
+
+                const calBadge = document.getElementById('daily-cal-status');
+                if (totals.calories === 0) {
+                    calBadge.textContent = 'Empty';
+                    calBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-obsidian text-mutedrose border-bordeaux';
+                } else if (totals.calories < t.calMin) {
+                    calBadge.textContent = `${t.calMin - totals.calories} kcal left`;
+                    calBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-velvet text-mutedrose border-bordeaux';
+                } else if (totals.calories <= t.calMax) {
+                    calBadge.textContent = 'On Target';
+                    calBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-merlot/35 text-champagne border-rosewood/60';
+                } else {
+                    calBadge.textContent = `+${totals.calories - t.calMax} over`;
+                    calBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-crimson/35 text-rosewood border-crimson';
+                }
+
+                const proBadge = document.getElementById('daily-pro-status');
+                if (totals.protein === 0) {
+                    proBadge.textContent = '0g logged';
+                    proBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-obsidian text-mutedrose border-bordeaux';
+                } else if (totals.protein < t.proMin) {
+                    proBadge.textContent = `${t.proMin - totals.protein}g to goal`;
+                    proBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-velvet text-mutedrose border-bordeaux';
+                } else {
+                    proBadge.textContent = 'Goal Met';
+                    proBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-merlot/35 text-champagne border-rosewood/60';
+                }
+
+                // 2. Centered Condensed Day Selector Pills
+                const pillWrap = document.getElementById('daily-day-pills');
+                pillWrap.innerHTML = DAYS.map((day, idx) => {
+                    const active = day === state.activeDay;
+                    const isToday = day === today;
+                    const cls = active
+                        ? 'bg-gradient-to-r from-merlot to-crimson text-blush shadow-wine border-crimson/60'
+                        : isToday
+                            ? 'bg-velvet/90 text-rosewood border-rosewood/50 hover:text-blush'
+                            : 'bg-transparent text-mutedrose border-transparent hover:bg-velvet/70 hover:text-blush';
+                    return `
+                        <button type="button" data-day="${day}" class="daily-day-btn min-h-[38px] py-1.5 px-1 rounded-xl border text-xs font-semibold transition flex flex-col items-center justify-center ${cls}">
+                            <span>${DAY_SHORT[idx]}</span>
+                            ${isToday ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5 ${active ? 'bg-champagne' : 'bg-rosewood'}"></span>` : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                pillWrap.querySelectorAll('.daily-day-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.activeDay = btn.dataset.day;
+                        renderDailyPlan();
+                    });
+                });
+
+                // 3. Single Consolidated Meals Card
+                document.getElementById('daily-card-heading').textContent = `${state.activeDay} Meals`;
+                document.getElementById('daily-today-badge').classList.toggle('hidden', state.activeDay !== today);
+
+                const dayObj = state.plan[state.activeDay] || createEmptyDay();
+                const listEl = document.getElementById('daily-meals-list');
+
+                listEl.innerHTML = MEAL_SLOTS.map(slot => {
+                    const entries = dayObj[slot.key] || [];
+                    let slotCal = 0;
+                    let slotPro = 0;
+                    entries.forEach(entry => {
+                        const r = getRecipeById(entry.recipeId);
+                        if (r) {
+                            const m = Number(entry.mult) || 1;
+                            slotCal += Math.round(r.calories * m);
+                            slotPro += Math.round(r.protein * m);
+                        }
+                    });
+
+                    const itemsHtml = entries.length
+                        ? entries.map(entry => {
+                            const rec = getRecipeById(entry.recipeId);
+                            if (!rec) return '';
+                            const mult = Number(entry.mult) || 1;
+                            const cal = Math.round(rec.calories * mult);
+                            const pro = Math.round(rec.protein * mult);
+                            return `
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-obsidian/70 border border-bordeaux/50 border-l-2 ${slot.accentBorder}">
+                                    <button type="button" data-view-recipe="${escapeHtml(rec.id)}" class="daily-view-rec text-left min-w-0 flex-1 group">
+                                        <p class="text-sm font-semibold text-blush group-hover:text-rosewood transition truncate">${escapeHtml(rec.title)}</p>
+                                        <p class="text-[11px] text-mutedrose">${cal} kcal · <span class="text-champagne">${pro}g protein</span> · ${escapeHtml(rec.time || '10 min')}</p>
+                                    </button>
+                                    <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                                        <select data-day="${state.activeDay}" data-slot="${slot.key}" data-uid="${escapeHtml(entry.uid)}" class="daily-mult-select px-2 py-1 rounded-lg bg-velvet border border-bordeaux text-xs font-semibold text-blush focus:outline-none focus:border-crimson">
+                                            ${[0.5, 1, 1.5, 2].map(v => `<option value="${v}" ${mult === v ? 'selected' : ''}>${v}×</option>`).join('')}
+                                        </select>
+                                        <button type="button" data-day="${state.activeDay}" data-slot="${slot.key}" data-uid="${escapeHtml(entry.uid)}" class="daily-remove-btn min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg bg-velvet hover:bg-crimson/40 border border-bordeaux text-mutedrose hover:text-blush transition" title="Remove meal">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')
+                        : `<p class="text-xs text-mutedrose/70 italic pl-1">No meals scheduled.</p>`;
+
+                    return `
+                        <div class="p-4 sm:px-5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="w-2.5 h-2.5 rounded-full ${slot.dot} shrink-0"></span>
+                                    <h3 class="text-sm font-bold ${slot.text}">${slot.label}</h3>
+                                    ${entries.length ? `<span class="text-[11px] text-mutedrose">· ${slotCal} kcal · ${slotPro}g pro</span>` : ''}
+                                </div>
+                                <button type="button" data-slot="${slot.key}" class="daily-add-slot-btn px-2.5 py-1 rounded-lg bg-velvet hover:bg-merlot border border-bordeaux text-[11px] font-semibold text-blush transition shrink-0">
+                                    + Add
+                                </button>
+                            </div>
+                            <div class="space-y-2">${itemsHtml}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                listEl.querySelectorAll('.daily-add-slot-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        openAddPlanModal({ day: state.activeDay, slot: btn.dataset.slot });
+                    });
+                });
+                listEl.querySelectorAll('.daily-view-rec').forEach(btn => {
+                    btn.addEventListener('click', () => openRecipeView(btn.dataset.viewRecipe));
+                });
+                listEl.querySelectorAll('.daily-mult-select').forEach(sel => {
+                    sel.addEventListener('change', () => {
+                        updateMealMultiplier(sel.dataset.day, sel.dataset.slot, sel.dataset.uid, parseFloat(sel.value));
+                    });
+                });
+                listEl.querySelectorAll('.daily-remove-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        removeMealFromPlan(btn.dataset.day, btn.dataset.slot, btn.dataset.uid);
+                    });
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // TAB 3: WEEKLY PLAN RENDERER (7 Equal Side-by-Side Cards, Today Highlighted)
+            // -----------------------------------------------------------------
+            function renderWeeklyPlan() {
+                const today = getTodayDayName();
+                let sumCal = 0;
+                let sumPro = 0;
+                let activeDays = 0;
+                let onTargetDays = 0;
+
+                DAYS.forEach(day => {
+                    const tot = getDayTotals(day);
+                    if (tot.mealCount > 0) {
+                        sumCal += tot.calories;
+                        sumPro += tot.protein;
+                        activeDays += 1;
+                    }
+                    if (tot.onTarget) onTargetDays += 1;
+                });
+
+                const avgCal = activeDays ? Math.round(sumCal / activeDays) : 0;
+                const avgPro = activeDays ? Math.round(sumPro / activeDays) : 0;
+
+                document.getElementById('weekly-avg-cal').textContent = `${avgCal.toLocaleString()} kcal`;
+                document.getElementById('weekly-avg-pro').textContent = `${avgPro}g`;
+                document.getElementById('weekly-on-target').textContent = `${onTargetDays} / 7`;
+
+                // Color-coded legend
+                const legendEl = document.getElementById('weekly-color-legend');
+                legendEl.innerHTML = MEAL_SLOTS.map(s => `
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full ${s.dot}"></span>
+                        <span class="font-medium">${s.label}</span>
+                    </span>
+                `).join('');
+
+                // 7 Equal-Sized Cards Side by Side
+                const grid = document.getElementById('weekly-grid');
+                grid.innerHTML = DAYS.map((day, idx) => {
+                    const tot = getDayTotals(day);
+                    const isToday = day === today;
+                    const dayObj = state.plan[day] || createEmptyDay();
+
+                    // Wine-red palette highlight for Today & On-Target (NO green strokes)
+                    const cardStyle = isToday
+                        ? 'bg-gradient-to-b from-merlot/30 via-velvet/95 to-cellar border-crimson ring-1 ring-rosewood/50 shadow-wine'
+                        : tot.onTarget
+                            ? 'bg-gradient-to-b from-velvet/90 to-cellar border-rosewood/50 shadow-card'
+                            : 'bg-cellar/95 border-bordeaux/70 shadow-card';
+
+                    const allMealsHtml = MEAL_SLOTS.map(slot => {
+                        const entries = dayObj[slot.key] || [];
+                        if (!entries.length) return '';
+                        return entries.map(entry => {
+                            const rec = getRecipeById(entry.recipeId);
+                            if (!rec) return '';
+                            const mult = Number(entry.mult) || 1;
+                            const cal = Math.round(rec.calories * mult);
+                            const pro = Math.round(rec.protein * mult);
+                            const multTag = mult !== 1 ? ` · ${mult}×` : '';
+                            return `
+                                <div class="group relative rounded-xl bg-obsidian/75 border border-bordeaux/50 border-l-2 ${slot.accentBorder} px-2.5 py-2 hover:border-merlot/80 transition">
+                                    <button type="button" data-view-recipe="${escapeHtml(rec.id)}" class="weekly-view-rec text-left w-full pr-4">
+                                        <p class="text-[11px] font-semibold text-blush group-hover:text-rosewood leading-snug line-clamp-2 transition">
+                                            ${escapeHtml(rec.title)}
+                                        </p>
+                                        <p class="text-[10px] text-mutedrose mt-0.5 leading-tight">
+                                            ${cal} kcal · <span class="text-champagne">${pro}g</span> · ${escapeHtml(rec.time || '10m')}${multTag}
+                                        </p>
+                                    </button>
+                                    <button type="button" data-day="${day}" data-slot="${slot.key}" data-uid="${escapeHtml(entry.uid)}" class="weekly-remove-btn absolute top-1.5 right-1.5 w-5 h-5 rounded-md flex items-center justify-center text-mutedrose/70 hover:text-blush hover:bg-crimson/40 transition" title="Remove">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            `;
+                        }).join('');
+                    }).join('');
+
+                    return `
+                        <div class="rounded-2xl border p-3 flex flex-col justify-between gap-2.5 min-w-0 ${cardStyle}">
+                            <div class="space-y-2.5">
+                                <!-- Day Header -->
+                                <div class="pb-2 border-b border-bordeaux/60">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <button type="button" data-jump-day="${day}" class="weekly-jump-day text-sm font-bold text-blush hover:text-rosewood transition truncate">
+                                            ${DAY_SHORT[idx]}
+                                        </button>
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            ${isToday ? '<span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-crimson text-blush">Today</span>' : ''}
+                                            ${!isToday && tot.onTarget ? '<span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-merlot/40 text-champagne border border-rosewood/40">Target</span>' : ''}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[11px] mt-1">
+                                        <span class="font-semibold text-blush">${tot.calories} kcal</span>
+                                        <span class="font-semibold text-champagne">${tot.protein}g pro</span>
+                                    </div>
+                                </div>
+
+                                <!-- Scheduled Meals -->
+                                <div class="space-y-1.5">
+                                    ${allMealsHtml || '<p class="text-[11px] text-mutedrose/60 italic py-2 text-center">No meals yet</p>'}
+                                </div>
+                            </div>
+
+                            <!-- Add Meal Footer -->
+                            <button type="button" data-add-day="${day}" class="weekly-add-day w-full min-h-[34px] py-1.5 rounded-xl bg-obsidian/70 hover:bg-merlot/60 border border-bordeaux/70 hover:border-crimson text-[11px] font-semibold text-rosewood hover:text-blush transition">
+                                + Meal
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('.weekly-jump-day').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.activeDay = btn.dataset.jumpDay;
+                        switchTab('daily');
+                    });
+                });
+                grid.querySelectorAll('.weekly-add-day').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        openAddPlanModal({ day: btn.dataset.addDay });
+                    });
+                });
+                grid.querySelectorAll('.weekly-view-rec').forEach(btn => {
+                    btn.addEventListener('click', () => openRecipeView(btn.dataset.viewRecipe));
+                });
+                grid.querySelectorAll('.weekly-remove-btn').forEach(btn => {
+                    btn.addEventListener('click', e => {
+                        e.stopPropagation();
+                        removeMealFromPlan(btn.dataset.day, btn.dataset.slot, btn.dataset.uid);
+                    });
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // TAB 4: GROCERIES RENDERER (Simplified Names + Short Slot Tags)
+            // -----------------------------------------------------------------
+            function renderGroceries() {
+                const container = document.getElementById('groceries-container');
+                const summaryEl = document.getElementById('grocery-summary');
+                const total = state.groceries.length;
+                const remaining = state.groceries.filter(g => !g.checked).length;
+
+                summaryEl.textContent = `${remaining} of ${total} items remaining · Simplified ingredient names & meal-slot counts`;
+                updateGroceryBadge();
+
+                if (!total) {
+                    container.innerHTML = `
+                        <div class="col-span-full bg-cellar/80 border border-bordeaux/60 rounded-2xl p-10 text-center space-y-2">
+                            <p class="text-base font-semibold text-blush">Your grocery list is empty</p>
+                            <p class="text-xs text-mutedrose">Tap "Sync Weekly Plan" above or add custom items to get started.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Group by aisle
+                const groups = {};
+                AISLE_ORDER.forEach(a => { groups[a] = []; });
+                state.groceries.forEach(item => {
+                    const aisle = AISLE_ORDER.includes(item.aisle) ? item.aisle : 'Other';
+                    groups[aisle].push(item);
+                });
+
+                container.innerHTML = AISLE_ORDER.filter(a => groups[a].length > 0).map(aisle => {
+                    const items = groups[aisle].sort((a, b) => Number(a.checked) - Number(b.checked) || a.name.localeCompare(b.name));
+                    const aisleRem = items.filter(i => !i.checked).length;
+
+                    const rowsHtml = items.map(item => {
+                        // Build short color-coded slot count tags e.g. "Breakfast ×3", "Dinner ×1"
+                        const slotCounts = item.slotCounts || {};
+                        const tagsHtml = MEAL_SLOTS
+                            .filter(slot => slotCounts[slot.key] > 0)
+                            .map(slot => `
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${slot.pill}">
+                                    <span class="w-1.5 h-1.5 rounded-full ${slot.dot}"></span>
+                                    ${slot.shortLabel} ×${slotCounts[slot.key]}
+                                </span>
+                            `).join('');
+
+                        const manualTag = item.manual && !tagsHtml
+                            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-velvet text-mutedrose border-bordeaux">Custom</span>`
+                            : '';
+
+                        return `
+                            <div class="flex items-start gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-bordeaux/50 hover:border-merlot/70 transition ${item.checked ? 'opacity-55' : ''}">
+                                <button type="button" data-toggle-groc="${escapeHtml(item.id)}" class="groc-toggle-btn mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${item.checked ? 'bg-crimson border-crimson text-blush' : 'bg-cellar border-bordeaux hover:border-rosewood'}">
+                                    ${item.checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>' : ''}
+                                </button>
+                                <div class="flex-1 min-w-0 cursor-pointer groc-toggle-btn" data-toggle-groc="${escapeHtml(item.id)}">
+                                    <p class="text-sm font-medium leading-snug ${item.checked ? 'line-through text-mutedrose' : 'text-blush'}">
+                                        ${escapeHtml(item.name)}
+                                    </p>
+                                    <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                                        ${tagsHtml}${manualTag}
+                                    </div>
+                                </div>
+                                <button type="button" data-del-groc="${escapeHtml(item.id)}" class="groc-del-btn w-7 h-7 rounded-lg flex items-center justify-center text-mutedrose/70 hover:text-blush hover:bg-bordeaux/60 transition shrink-0" title="Remove item">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="bg-cellar/95 border border-bordeaux/70 rounded-2xl p-4 shadow-card flex flex-col gap-3">
+                            <div class="flex items-center justify-between pb-2.5 border-b border-bordeaux/60">
+                                <h3 class="text-sm font-bold text-rosewood tracking-wide">${escapeHtml(aisle)}</h3>
+                                <span class="text-[11px] font-semibold text-mutedrose">${aisleRem}/${items.length}</span>
+                            </div>
+                            <div class="space-y-2">${rowsHtml}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.groc-toggle-btn').forEach(el => {
+                    el.addEventListener('click', () => {
+                        const target = state.groceries.find(g => g.id === el.dataset.toggleGroc);
+                        if (target) {
+                            target.checked = !target.checked;
+                            saveState();
+                            renderGroceries();
+                        }
+                    });
+                });
+
+                container.querySelectorAll('.groc-del-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.groceries = state.groceries.filter(g => g.id !== btn.dataset.delGroc);
+                        saveState();
+                        renderGroceries();
+                    });
+                });
+            }
+
+            function renderAll() {
+                renderHeaderSummary();
+                if (state.activeTab === 'cookbook') renderCookbook();
+                if (state.activeTab === 'daily') renderDailyPlan();
+                if (state.activeTab === 'weekly') renderWeeklyPlan();
+                if (state.activeTab === 'groceries') renderGroceries();
+            }
+
+            // =================================================================
+            // 6. RECIPE & MEAL PLAN ACTIONS
+            // =================================================================
+            function openRecipeView(recipeId) {
+                const rec = getRecipeById(recipeId);
+                if (!rec) return;
+                state.viewingRecipeId = recipeId;
+
+                const meta = getSlotMeta(rec.category);
+                const catEl = document.getElementById('view-recipe-category');
+                catEl.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border mb-2 ${meta.pill}`;
+                catEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${meta.dot}"></span>${escapeHtml(rec.category)}`;
+
+                document.getElementById('view-recipe-title').textContent = rec.title;
+                document.getElementById('view-recipe-cal').textContent = `${rec.calories} kcal`;
+                document.getElementById('view-recipe-pro').textContent = `${rec.protein}g`;
+                document.getElementById('view-recipe-servings').textContent = rec.servings || '1 serving';
+                document.getElementById('view-recipe-time').textContent = rec.time || '10 min';
+
+                const notesWrap = document.getElementById('view-recipe-notes-wrap');
+                if (rec.notes) {
+                    notesWrap.textContent = rec.notes;
+                    notesWrap.classList.remove('hidden');
+                } else {
+                    notesWrap.classList.add('hidden');
+                }
+
+                // Interactive ingredient checklist
+                const ingWrap = document.getElementById('view-recipe-ingredients');
+                ingWrap.innerHTML = (rec.ingredients || []).map((line, idx) => {
+                    const trimmed = line.trim();
+                    if (!trimmed) return '';
+                    if (trimmed.startsWith('##')) {
+                        return `<p class="text-xs font-bold text-champagne pt-2 pb-0.5">${escapeHtml(trimmed.replace(/^##\s*/, ''))}</p>`;
+                    }
+                    return `
+                        <label class="flex items-start gap-2.5 p-2 rounded-xl bg-obsidian/65 border border-bordeaux/40 cursor-pointer hover:border-merlot/70 transition">
+                            <input type="checkbox" id="ing-chk-${idx}" class="mt-0.5 accent-[#a12548] w-4 h-4 rounded shrink-0" />
+                            <span class="text-sm text-blush leading-snug">${escapeHtml(trimmed)}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                // Numbered steps (resets counter per ## section)
+                const instWrap = document.getElementById('view-recipe-instructions');
+                let stepNum = 0;
+                instWrap.innerHTML = (rec.instructions || []).map(line => {
+                    const trimmed = line.trim();
+                    if (!trimmed) return '';
+                    if (trimmed.startsWith('##')) {
+                        stepNum = 0;
+                        return `<p class="text-xs font-bold text-champagne pt-2 pb-0.5">${escapeHtml(trimmed.replace(/^##\s*/, ''))}</p>`;
+                    }
+                    stepNum += 1;
+                    return `
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-obsidian/65 border border-bordeaux/40">
+                            <span class="w-6 h-6 rounded-lg bg-merlot/40 border border-crimson/50 text-xs font-bold text-rosewood flex items-center justify-center shrink-0">${stepNum}</span>
+                            <p class="text-sm text-blush leading-relaxed">${escapeHtml(trimmed)}</p>
+                        </div>
+                    `;
+                }).join('');
+
+                openModal('modal-recipe-view');
+            }
+
+            function openRecipeEditor(recipeId) {
+                const isEdit = Boolean(recipeId);
+                const rec = isEdit ? getRecipeById(recipeId) : null;
+
+                document.getElementById('editor-modal-title').textContent = isEdit ? 'Edit Recipe' : 'Add New Recipe';
+                document.getElementById('edit-recipe-id').value = rec ? rec.id : '';
+                document.getElementById('edit-recipe-title').value = rec ? rec.title : '';
+                document.getElementById('edit-recipe-category').value = rec ? rec.category : 'Breakfast';
+                document.getElementById('edit-recipe-cal').value = rec ? rec.calories : '';
+                document.getElementById('edit-recipe-pro').value = rec ? rec.protein : '';
+                document.getElementById('edit-recipe-servings').value = rec ? (rec.servings || '') : '1 serving';
+                document.getElementById('edit-recipe-time').value = rec ? (rec.time || '') : '10 min';
+                document.getElementById('edit-recipe-notes').value = rec ? (rec.notes || '') : '';
+                document.getElementById('edit-recipe-ingredients').value = rec ? (rec.ingredients || []).join('\n') : '';
+                document.getElementById('edit-recipe-instructions').value = rec ? (rec.instructions || []).join('\n') : '';
+
+                openModal('modal-recipe-editor');
+            }
+
             function setMultiplier(val) {
                 document.getElementById('plan-select-mult').value = String(val);
                 document.querySelectorAll('.mult-btn').forEach(btn => {
@@ -394,68 +1872,392 @@
                 });
             }
 
-            function mergeItemsIntoGroceries(newItems) {
-<!-- ... existing code ... -->
-            // Generate PNG App Icon & Web App Manifest dynamically for iOS & Android Home Screen install
+            function openAddPlanModal(opts) {
+                const options = opts || {};
+                const recSelect = document.getElementById('plan-select-recipe');
+                recSelect.innerHTML = state.recipes
+                    .map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.title)} (${r.calories} kcal · ${r.protein}g)</option>`)
+                    .join('');
+
+                if (options.recipeId && getRecipeById(options.recipeId)) {
+                    recSelect.value = options.recipeId;
+                }
+
+                const daySelect = document.getElementById('plan-select-day');
+                daySelect.innerHTML = DAYS.map(d => `<option value="${d}">${d}</option>`).join('');
+                daySelect.value = options.day || state.activeDay;
+
+                const slotSelect = document.getElementById('plan-select-slot');
+                if (options.slot) {
+                    slotSelect.value = options.slot;
+                } else if (options.recipeId) {
+                    const rec = getRecipeById(options.recipeId);
+                    slotSelect.value = rec ? getSlotMeta(rec.category).key : 'breakfast';
+                }
+
+                setMultiplier(1);
+                openModal('modal-add-plan');
+            }
+
+            function updateMealMultiplier(day, slotKey, entryUid, mult) {
+                const list = state.plan[day] && state.plan[day][slotKey];
+                if (!list) return;
+                const entry = list.find(e => e.uid === entryUid);
+                if (entry) {
+                    entry.mult = mult;
+                    saveState();
+                    renderAll();
+                }
+            }
+
+            function removeMealFromPlan(day, slotKey, entryUid) {
+                if (!state.plan[day] || !state.plan[day][slotKey]) return;
+                state.plan[day][slotKey] = state.plan[day][slotKey].filter(e => e.uid !== entryUid);
+                saveState();
+                renderAll();
+                showToast('Removed meal from plan');
+            }
+
+            function copyGroceriesToClipboard() {
+                if (!state.groceries.length) {
+                    showToast('Grocery list is empty');
+                    return;
+                }
+                const lines = [];
+                AISLE_ORDER.forEach(aisle => {
+                    const items = state.groceries.filter(g => (g.aisle || 'Other') === aisle && !g.checked);
+                    if (!items.length) return;
+                    lines.push(`${aisle.toUpperCase()}`);
+                    items.forEach(item => {
+                        const counts = MEAL_SLOTS
+                            .filter(s => item.slotCounts && item.slotCounts[s.key] > 0)
+                            .map(s => `${s.shortLabel} x${item.slotCounts[s.key]}`)
+                            .join(', ');
+                        lines.push(`- ${item.name}${counts ? ` (${counts})` : ''}`);
+                    });
+                    lines.push('');
+                });
+
+                const text = lines.join('\n').trim() || 'All grocery items are checked off!';
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('Copied grocery list to clipboard');
+                } catch (e) {
+                    showToast('Could not copy automatically');
+                }
+            }
+
+            // =================================================================
+            // 7. EVENT LISTENERS
+            // =================================================================
+            function bindEvents() {
+                // Navigation Tabs
+                document.querySelectorAll('.nav-tab').forEach(btn => {
+                    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+                });
+
+                // Cookbook Search & New Recipe
+                document.getElementById('recipe-search').addEventListener('input', e => {
+                    state.searchQuery = e.target.value;
+                    renderCookbook();
+                });
+                document.getElementById('btn-new-recipe').addEventListener('click', () => openRecipeEditor(null));
+
+                // Close Modal Buttons & Backdrop Click
+                document.querySelectorAll('[data-close-modal]').forEach(btn => {
+                    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+                });
+                document.querySelectorAll('[id^="modal-"]').forEach(modal => {
+                    modal.addEventListener('click', e => {
+                        if (e.target === modal) closeModal(modal.id);
+                    });
+                });
+
+                // Recipe View Modal Actions
+                document.getElementById('btn-view-edit').addEventListener('click', () => {
+                    const id = state.viewingRecipeId;
+                    closeModal('modal-recipe-view');
+                    openRecipeEditor(id);
+                });
+                document.getElementById('btn-view-plan').addEventListener('click', () => {
+                    const id = state.viewingRecipeId;
+                    closeModal('modal-recipe-view');
+                    openAddPlanModal({ recipeId: id, day: state.activeDay });
+                });
+                document.getElementById('btn-view-delete').addEventListener('click', () => {
+                    const rec = getRecipeById(state.viewingRecipeId);
+                    if (!rec) return;
+                    openConfirm(
+                        'Delete Recipe?',
+                        `Remove "${rec.title}" from your cookbook and any scheduled meals?`,
+                        () => {
+                            state.recipes = state.recipes.filter(r => r.id !== rec.id);
+                            DAYS.forEach(d => {
+                                MEAL_SLOTS.forEach(s => {
+                                    state.plan[d][s.key] = state.plan[d][s.key].filter(e => e.recipeId !== rec.id);
+                                });
+                            });
+                            saveState();
+                            closeModal('modal-recipe-view');
+                            renderAll();
+                            showToast('Recipe deleted');
+                        }
+                    );
+                });
+
+                // Save Recipe Form
+                document.getElementById('recipe-editor-form').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const id = document.getElementById('edit-recipe-id').value;
+                    const payload = {
+                        id: id || uid('rec'),
+                        title: document.getElementById('edit-recipe-title').value.trim(),
+                        category: document.getElementById('edit-recipe-category').value,
+                        calories: Math.max(0, parseInt(document.getElementById('edit-recipe-cal').value, 10) || 0),
+                        protein: Math.max(0, parseInt(document.getElementById('edit-recipe-pro').value, 10) || 0),
+                        servings: document.getElementById('edit-recipe-servings').value.trim() || '1 serving',
+                        time: document.getElementById('edit-recipe-time').value.trim() || '10 min',
+                        notes: document.getElementById('edit-recipe-notes').value.trim(),
+                        ingredients: document.getElementById('edit-recipe-ingredients').value
+                            .split('\n').map(s => s.trim()).filter(Boolean),
+                        instructions: document.getElementById('edit-recipe-instructions').value
+                            .split('\n').map(s => s.trim()).filter(Boolean)
+                    };
+
+                    if (id) {
+                        const idx = state.recipes.findIndex(r => r.id === id);
+                        if (idx !== -1) state.recipes[idx] = payload;
+                        showToast('Recipe updated');
+                    } else {
+                        state.recipes.unshift(payload);
+                        showToast('New recipe added');
+                    }
+
+                    saveState();
+                    closeModal('modal-recipe-editor');
+                    renderAll();
+                });
+
+                // Add to Plan Form & Multiplier Buttons
+                document.querySelectorAll('.mult-btn').forEach(btn => {
+                    btn.addEventListener('click', () => setMultiplier(btn.dataset.mult));
+                });
+
+                document.getElementById('add-plan-form').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const recipeId = document.getElementById('plan-select-recipe').value;
+                    const day = document.getElementById('plan-select-day').value;
+                    const slot = document.getElementById('plan-select-slot').value;
+                    const mult = parseFloat(document.getElementById('plan-select-mult').value) || 1;
+
+                    if (!state.plan[day]) state.plan[day] = createEmptyDay();
+                    state.plan[day][slot].push({ uid: uid('meal'), recipeId, mult });
+                    saveState();
+                    closeModal('modal-add-plan');
+                    renderAll();
+                    showToast(`Added to ${day}`);
+                });
+
+                // Daily Plan Buttons
+                document.getElementById('btn-daily-to-groceries').addEventListener('click', () => {
+                    syncGroceriesFromDays([state.activeDay], state.activeDay);
+                    switchTab('groceries');
+                });
+                document.getElementById('btn-clear-day').addEventListener('click', () => {
+                    openConfirm(
+                        `Clear ${state.activeDay}?`,
+                        `Remove all scheduled meals for ${state.activeDay}?`,
+                        () => {
+                            state.plan[state.activeDay] = createEmptyDay();
+                            saveState();
+                            renderAll();
+                            showToast(`Cleared ${state.activeDay}`);
+                        }
+                    );
+                });
+
+                // Weekly Plan Buttons
+                document.getElementById('btn-autofill-week').addEventListener('click', () => {
+                    openConfirm(
+                        'Auto-Fill Balanced Week?',
+                        'Replace your 7-day schedule with a balanced ~1,285–1,290 kcal / 118–120g protein rotation using your recipes?',
+                        () => {
+                            state.plan = createDefaultPlan();
+                            saveState();
+                            renderAll();
+                            showToast('Balanced week loaded');
+                        }
+                    );
+                });
+                document.getElementById('btn-weekly-to-groceries').addEventListener('click', () => {
+                    syncGroceriesFromDays(DAYS, 'Weekly Plan');
+                    switchTab('groceries');
+                });
+
+                // Grocery Buttons
+                document.getElementById('btn-sync-week-groceries').addEventListener('click', () => {
+                    syncGroceriesFromDays(DAYS, 'Weekly Plan');
+                });
+                document.getElementById('btn-sync-day-groceries').addEventListener('click', () => {
+                    syncGroceriesFromDays([state.activeDay], state.activeDay);
+                });
+                document.getElementById('btn-copy-groceries').addEventListener('click', copyGroceriesToClipboard);
+                document.getElementById('btn-clear-checked').addEventListener('click', () => {
+                    state.groceries = state.groceries.filter(g => !g.checked);
+                    saveState();
+                    renderGroceries();
+                    showToast('Cleared checked items');
+                });
+                document.getElementById('btn-clear-groceries').addEventListener('click', () => {
+                    openConfirm('Clear Grocery List?', 'Remove all items from your grocery list?', () => {
+                        state.groceries = [];
+                        saveState();
+                        renderGroceries();
+                        showToast('Grocery list cleared');
+                    });
+                });
+
+                document.getElementById('manual-grocery-form').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const input = document.getElementById('manual-grocery-input');
+                    const aisle = document.getElementById('manual-grocery-aisle').value;
+                    const clean = simplifyIngredientName(input.value) || input.value.trim();
+                    if (!clean) return;
+
+                    state.groceries.unshift({
+                        id: uid('groc'),
+                        name: clean,
+                        aisle,
+                        checked: false,
+                        manual: true,
+                        slotCounts: {}
+                    });
+                    input.value = '';
+                    saveState();
+                    renderGroceries();
+                    showToast(`Added "${clean}"`);
+                });
+
+                // Targets Modal
+                const openTargets = () => {
+                    document.getElementById('target-cal-min').value = state.targets.calMin;
+                    document.getElementById('target-cal-max').value = state.targets.calMax;
+                    document.getElementById('target-pro-min').value = state.targets.proMin;
+                    document.getElementById('target-pro-max').value = state.targets.proMax;
+                    openModal('modal-targets');
+                };
+                document.getElementById('btn-targets-desktop').addEventListener('click', openTargets);
+                document.getElementById('btn-targets-mobile').addEventListener('click', openTargets);
+
+                document.getElementById('targets-form').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const calMin = parseInt(document.getElementById('target-cal-min').value, 10) || 1250;
+                    const calMax = Math.max(calMin, parseInt(document.getElementById('target-cal-max').value, 10) || 1350);
+                    const proMin = parseInt(document.getElementById('target-pro-min').value, 10) || 95;
+                    const proMax = Math.max(proMin, parseInt(document.getElementById('target-pro-max').value, 10) || 115);
+
+                    state.targets = { calMin, calMax, proMin, proMax };
+                    saveState();
+                    closeModal('modal-targets');
+                    renderAll();
+                    showToast('Daily macro targets saved');
+                });
+
+                document.getElementById('btn-restore-defaults').addEventListener('click', () => {
+                    const existingIds = new Set(state.recipes.map(r => r.id));
+                    let added = 0;
+                    DEFAULT_RECIPES.forEach(def => {
+                        if (!existingIds.has(def.id)) {
+                            state.recipes.push(deepClone(def));
+                            added++;
+                        }
+                    });
+                    saveState();
+                    renderAll();
+                    showToast(added ? `Restored ${added} original recipe(s)` : 'All 5 original recipes are already in your cookbook');
+                });
+
+                // Confirm Modal Actions
+                document.getElementById('btn-confirm-cancel').addEventListener('click', () => {
+                    confirmCallback = null;
+                    closeModal('modal-confirm');
+                });
+                document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+                    const fn = confirmCallback;
+                    confirmCallback = null;
+                    closeModal('modal-confirm');
+                    if (typeof fn === 'function') fn();
+                });
+            }
+
+            // =================================================================
+            // 8. MOBILE PWA ICON & MANIFEST GENERATION
+            // =================================================================
             function initMobilePwaAssets() {
                 try {
                     const canvas = document.createElement('canvas');
                     canvas.width = 512;
                     canvas.height = 512;
                     const ctx = canvas.getContext('2d');
-                    if (ctx) {
-                        const grad = ctx.createLinearGradient(0, 0, 512, 512);
-                        grad.addColorStop(0, '#a12548');
-                        grad.addColorStop(1, '#211218');
-                        ctx.fillStyle = grad;
-                        ctx.fillRect(0, 0, 512, 512);
+                    if (!ctx) return;
 
-                        ctx.strokeStyle = '#f7ebf0';
-                        ctx.lineWidth = 28;
-                        ctx.lineCap = 'round';
-                        ctx.lineJoin = 'round';
-                        ctx.beginPath();
-                        ctx.moveTo(256, 152);
-                        ctx.bezierCurveTo(226, 134, 190, 124, 152, 124);
-                        ctx.bezierCurveTo(116, 124, 82, 134, 64, 152);
-                        ctx.lineTo(64, 384);
-                        ctx.bezierCurveTo(82, 366, 116, 356, 152, 356);
-                        ctx.bezierCurveTo(190, 356, 226, 366, 256, 384);
-                        ctx.moveTo(256, 152);
-                        ctx.bezierCurveTo(286, 134, 322, 124, 360, 124);
-                        ctx.bezierCurveTo(396, 124, 430, 134, 448, 152);
-                        ctx.lineTo(448, 384);
-                        ctx.bezierCurveTo(430, 366, 396, 356, 360, 356);
-                        ctx.bezierCurveTo(322, 356, 286, 366, 256, 384);
-                        ctx.moveTo(256, 152);
-                        ctx.lineTo(256, 384);
-                        ctx.stroke();
+                    const grad = ctx.createLinearGradient(0, 0, 512, 512);
+                    grad.addColorStop(0, '#a12548');
+                    grad.addColorStop(1, '#211218');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, 512, 512);
 
-                        const iconPng = canvas.toDataURL('image/png');
-                        const appleIcon = document.getElementById('apple-touch-icon');
-                        if (appleIcon) appleIcon.href = iconPng;
+                    ctx.strokeStyle = '#f7ebf0';
+                    ctx.lineWidth = 28;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(256, 152);
+                    ctx.bezierCurveTo(226, 134, 190, 124, 152, 124);
+                    ctx.bezierCurveTo(116, 124, 82, 134, 64, 152);
+                    ctx.lineTo(64, 384);
+                    ctx.bezierCurveTo(82, 366, 116, 356, 152, 356);
+                    ctx.bezierCurveTo(190, 356, 226, 366, 256, 384);
+                    ctx.moveTo(256, 152);
+                    ctx.bezierCurveTo(286, 134, 322, 124, 360, 124);
+                    ctx.bezierCurveTo(396, 124, 430, 134, 448, 152);
+                    ctx.lineTo(448, 384);
+                    ctx.bezierCurveTo(430, 366, 396, 356, 360, 356);
+                    ctx.bezierCurveTo(322, 356, 286, 366, 256, 384);
+                    ctx.moveTo(256, 152);
+                    ctx.lineTo(256, 384);
+                    ctx.stroke();
 
-                        const manifest = {
-                            name: 'Velvet Macro Cookbook',
-                            short_name: 'Velvet Macro',
-                            start_url: '.',
-                            display: 'standalone',
-                            background_color: '#0b0608',
-                            theme_color: '#0b0608',
-                            icons: [
-                                { src: iconPng, sizes: '512x512', type: 'image/png' }
-                            ]
-                        };
-                        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                        const manifestLink = document.getElementById('pwa-manifest');
-                        if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
-                    }
+                    const iconPng = canvas.toDataURL('image/png');
+                    const appleIcon = document.getElementById('apple-touch-icon');
+                    if (appleIcon) appleIcon.href = iconPng;
+
+                    const manifest = {
+                        name: 'Velvet Macro Cookbook',
+                        short_name: 'Velvet Macro',
+                        start_url: '.',
+                        display: 'standalone',
+                        background_color: '#0b0608',
+                        theme_color: '#0b0608',
+                        icons: [{ src: iconPng, sizes: '512x512', type: 'image/png' }]
+                    };
+                    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                    const manifestLink = document.getElementById('pwa-manifest');
+                    if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
                 } catch (e) {
                     console.warn('PWA icon setup skipped:', e);
                 }
             }
 
-            // Boot application
+            // Boot Application
             initMobilePwaAssets();
             loadState();
             bindEvents();
