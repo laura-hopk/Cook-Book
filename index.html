@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="app-version" content="2026.12.03.2" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="The Cookbook" />
@@ -47,10 +51,15 @@
             --c-mutedrose: 194 156 170;
 
             --slot-breakfast: #F59E0B;
+            --slot-breakfast-rgb: 245, 158, 11;
             --slot-coffee: #38BDF8;
+            --slot-coffee-rgb: 56, 189, 248;
             --slot-lunch: #10B981;
+            --slot-lunch-rgb: 16, 185, 129;
             --slot-dinner: #F43F5E;
+            --slot-dinner-rgb: 244, 63, 94;
             --slot-snacks: #A855F7;
+            --slot-snacks-rgb: 168, 85, 247;
         }
 
         html, body {
@@ -77,31 +86,38 @@
             scrollbar-width: none;
         }
 
+        /* Cross-browser & Android WebView safe meal-slot badge tints */
         .slot-badge-breakfast {
-            background-color: color-mix(in srgb, var(--slot-breakfast) 16%, transparent);
+            background-color: rgba(var(--slot-breakfast-rgb), 0.16);
             color: var(--slot-breakfast);
-            border-color: color-mix(in srgb, var(--slot-breakfast) 40%, transparent);
+            border-color: rgba(var(--slot-breakfast-rgb), 0.42);
         }
         .slot-badge-coffee {
-            background-color: color-mix(in srgb, var(--slot-coffee) 16%, transparent);
+            background-color: rgba(var(--slot-coffee-rgb), 0.16);
             color: var(--slot-coffee);
-            border-color: color-mix(in srgb, var(--slot-coffee) 40%, transparent);
+            border-color: rgba(var(--slot-coffee-rgb), 0.42);
         }
         .slot-badge-lunch {
-            background-color: color-mix(in srgb, var(--slot-lunch) 16%, transparent);
+            background-color: rgba(var(--slot-lunch-rgb), 0.16);
             color: var(--slot-lunch);
-            border-color: color-mix(in srgb, var(--slot-lunch) 40%, transparent);
+            border-color: rgba(var(--slot-lunch-rgb), 0.42);
         }
         .slot-badge-dinner {
-            background-color: color-mix(in srgb, var(--slot-dinner) 16%, transparent);
+            background-color: rgba(var(--slot-dinner-rgb), 0.16);
             color: var(--slot-dinner);
-            border-color: color-mix(in srgb, var(--slot-dinner) 40%, transparent);
+            border-color: rgba(var(--slot-dinner-rgb), 0.42);
         }
         .slot-badge-snacks {
-            background-color: color-mix(in srgb, var(--slot-snacks) 16%, transparent);
+            background-color: rgba(var(--slot-snacks-rgb), 0.16);
             color: var(--slot-snacks);
-            border-color: color-mix(in srgb, var(--slot-snacks) 40%, transparent);
+            border-color: rgba(var(--slot-snacks-rgb), 0.42);
         }
+
+        .slot-dot-breakfast { background-color: var(--slot-breakfast); }
+        .slot-dot-coffee { background-color: var(--slot-coffee); }
+        .slot-dot-lunch { background-color: var(--slot-lunch); }
+        .slot-dot-dinner { background-color: var(--slot-dinner); }
+        .slot-dot-snacks { background-color: var(--slot-snacks); }
 
         .slot-border-breakfast { border-left: 3px solid var(--slot-breakfast); }
         .slot-border-coffee { border-left: 3px solid var(--slot-coffee); }
@@ -134,58 +150,55 @@
                     </div>
                 </div>
 
-                <!-- Action Buttons: Equal-Width Row Below Title on Mobile, Right-Aligned on Tablet/Desktop (md+) -->
+                <!-- Action Buttons: Icon-Only Cloud Sync & Settings + Flexible Macro Targets on Mobile -->
                 <div class="flex items-center gap-2 w-full md:w-auto shrink-0">
-                    <!-- Cloud Sync Button with Status Indicator Light -->
+                    <!-- Cloud Sync Icon Button with Status Indicator Light -->
                     <button id="btn-open-sync" type="button" aria-label="GitHub Cloud Sync" title="GitHub Cloud Sync"
-                        class="relative flex-1 md:flex-initial min-h-[38px] md:min-h-[40px] md:min-w-[40px] px-3 md:px-2.5 py-1.5 md:py-2 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-xs font-semibold text-blush flex items-center justify-center gap-1.5 transition">
+                        class="relative w-10 h-10 shrink-0 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-blush flex items-center justify-center transition">
                         <svg class="w-4 h-4 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                         </svg>
-                        <span class="md:hidden">Sync</span>
                         <span id="sync-status-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-mutedrose/50 ring-2 ring-obsidian"></span>
                     </button>
 
                     <!-- Macro Targets Button -->
                     <button id="btn-open-targets" type="button"
-                        class="flex-1 md:flex-initial justify-center min-h-[38px] md:min-h-[40px] px-3 md:px-3.5 py-1.5 md:py-2 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-xs font-semibold text-blush flex items-center gap-1.5 transition">
+                        class="flex-1 md:flex-initial justify-center h-10 px-3.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-xs font-semibold text-blush flex items-center gap-1.5 transition">
                         <svg class="w-4 h-4 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
                         </svg>
-                        <span class="hidden md:inline">Macro Targets</span>
-                        <span class="md:hidden">Targets</span>
+                        <span>Macro Targets</span>
                     </button>
 
-                    <!-- Settings Button -->
+                    <!-- Settings Icon Button -->
                     <button id="btn-open-settings" type="button" aria-label="App Settings & Themes" title="Settings & Themes"
-                        class="flex-1 md:flex-initial min-h-[38px] md:min-h-[40px] md:min-w-[40px] px-3 md:p-2 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-xs font-semibold text-blush flex items-center justify-center gap-1.5 transition">
+                        class="w-10 h-10 shrink-0 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-blush flex items-center justify-center transition">
                         <svg class="w-4 h-4 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
-                        <span class="md:hidden">Settings</span>
                     </button>
                 </div>
             </div>
 
             <!-- Navigation Tabs -->
-            <nav class="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-velvet/90 border border-bordeaux/60">
+            <nav class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-velvet/90 border border-bordeaux/60">
                 <button type="button" data-tab="recipes"
-                    class="nav-tab min-h-[38px] px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                    class="nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1">
                     <span>Cookbook</span>
                 </button>
                 <button type="button" data-tab="daily"
-                    class="nav-tab min-h-[38px] px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                    class="nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1">
                     <span>Daily Plan</span>
                 </button>
                 <button type="button" data-tab="weekly"
-                    class="nav-tab min-h-[38px] px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                    class="nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1">
                     <span>Weekly</span>
                 </button>
                 <button type="button" data-tab="groceries"
-                    class="nav-tab min-h-[38px] px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                    class="nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1">
                     <span>Groceries</span>
-                    <span id="grocery-count-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-crimson text-blush font-bold">0</span>
+                    <span id="grocery-count-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-crimson text-blush font-bold leading-none">0</span>
                 </button>
             </nav>
         </div>
@@ -230,9 +243,9 @@
         <!-- ==================== TAB 2: DAILY PLAN ==================== -->
         <section id="view-daily" class="hidden space-y-5">
             <!-- Day Selector Bar -->
-            <div class="flex items-center justify-between gap-3 flex-wrap">
-                <div id="daily-day-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1"></div>
-                <div class="flex items-center gap-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div id="daily-day-pills" class="grid grid-cols-7 sm:flex sm:items-center gap-1 sm:gap-1.5 w-full sm:w-auto"></div>
+                <div class="flex items-center gap-2 self-end sm:self-auto">
                     <button id="btn-copy-day" type="button"
                         class="min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
                         Copy Day
@@ -337,8 +350,8 @@
     </main>
 
     <!-- ==================== MODAL 1: RECIPE DETAIL ==================== -->
-    <div id="modal-recipe-detail" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-5">
+    <div id="modal-recipe-detail" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4">
+        <div class="w-full max-w-xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-5">
             <div class="flex items-start justify-between gap-3">
                 <div class="space-y-1.5 min-w-0">
                     <span id="detail-category-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border">Category</span>
@@ -399,8 +412,8 @@
     </div>
 
     <!-- ==================== MODAL 2: ADD / EDIT RECIPE ==================== -->
-    <div id="modal-recipe-form" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <form id="form-recipe" class="w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-4">
+    <div id="modal-recipe-form" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4">
+        <form id="form-recipe" class="w-full max-w-xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 id="recipe-form-heading" class="text-base sm:text-lg font-extrabold text-blush">Add New Recipe</h3>
                 <button id="btn-close-recipe-form" type="button" aria-label="Close"
@@ -419,10 +432,10 @@
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div class="col-span-2 sm:col-span-1">
+                    <div>
                         <label class="block text-xs font-semibold text-mutedrose mb-1">Meal Type</label>
                         <select id="recipe-form-category"
-                            class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush">
+                            class="w-full min-h-[40px] px-2.5 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush">
                             <option value="Breakfast">Breakfast</option>
                             <option value="Coffee & Shakes">Coffee &amp; Shakes</option>
                             <option value="Lunch">Lunch</option>
@@ -474,8 +487,8 @@
     </div>
 
     <!-- ==================== MODAL 3: ADD TO MEAL PLAN PICKER ==================== -->
-    <div id="modal-plan-picker" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-lg max-h-[85vh] flex flex-col rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 space-y-4">
+    <div id="modal-plan-picker" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4">
+        <div class="w-full max-w-lg max-h-[88dvh] flex flex-col overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 space-y-4">
             <div class="flex items-center justify-between">
                 <div>
                     <h3 id="picker-heading" class="text-base font-extrabold text-blush">Add to Meal Plan</h3>
@@ -583,8 +596,8 @@
     </div>
 
     <!-- ==================== MODAL 6: GITHUB CLOUD SYNC ==================== -->
-    <div id="modal-sync" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-4">
+    <div id="modal-sync" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4">
+        <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between">
                 <div>
                     <h3 class="text-base sm:text-lg font-extrabold text-blush">GitHub Cloud Sync</h3>
@@ -640,8 +653,8 @@
     </div>
 
     <!-- ==================== MODAL 7: SETTINGS & THEMES ==================== -->
-    <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-5">
+    <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4">
+        <div class="w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-5">
             <div class="flex items-center justify-between">
                 <h3 class="text-base sm:text-lg font-extrabold text-blush">Settings &amp; Themes</h3>
                 <button id="btn-close-settings" type="button"
@@ -653,7 +666,7 @@
                 <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">Cookbook Name</label>
                 <div class="flex gap-2">
                     <input id="settings-title-input" type="text" maxlength="60" placeholder="The Cookbook"
-                        class="flex-1 min-h-[40px] px-3.5 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                        class="flex-1 min-w-0 min-h-[40px] px-3.5 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
                     <button id="btn-save-title" type="button"
                         class="min-h-[40px] px-4 py-2 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
                         Save
@@ -662,46 +675,66 @@
             </div>
 
             <!-- Theme App Icon & Favicon Preview + Exporters -->
-            <div class="p-4 rounded-2xl bg-obsidian/80 border border-bordeaux/70 space-y-3">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                    <div class="flex items-center gap-3">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-obsidian/80 border border-bordeaux/70 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
                         <img id="settings-icon-preview" src="" alt="Theme App Icon Preview" class="w-12 h-12 rounded-2xl border border-bordeaux shadow-card shrink-0" />
-                        <div class="space-y-0.5">
+                        <div class="space-y-0.5 min-w-0">
                             <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-blush">Theme App Icon &amp; Favicon</span>
-                                <img id="settings-favicon-preview" src="" alt="Favicon" class="w-4 h-4 rounded" />
+                                <span class="text-xs font-extrabold text-blush truncate">Theme App Icon &amp; Favicon</span>
+                                <img id="settings-favicon-preview" src="" alt="Favicon" class="w-4 h-4 rounded shrink-0" />
                             </div>
-                            <p id="settings-native-status" class="text-[11px] text-mutedrose">
+                            <p id="settings-native-status" class="text-[11px] text-mutedrose leading-snug">
                                 Web / PWA mode — tap Save Current Icon for Shortcuts
                             </p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 flex-wrap">
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
                         <button id="btn-download-current-icon" type="button"
                             class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
-                            Save Current Icon
+                            Save Icon
                         </button>
                         <button id="btn-download-all-icons" type="button"
                             class="min-h-[36px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
-                            All 16 Icons (.zip)
+                            All 16 (.zip)
                         </button>
                     </div>
                 </div>
             </div>
 
+            <!-- Active Theme Recipe Label Colors Preview -->
+            <div class="space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">Active Recipe Label Colors</label>
+                <div id="settings-slot-preview" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
             <!-- 16 Color Themes -->
-            <div class="space-y-2.5">
-                <div class="flex items-center justify-between">
+            <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
                     <label class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Color Theme (16 Palettes)</label>
                     <span class="text-[11px] text-mutedrose">Each theme includes 5 meal colors</span>
                 </div>
+
+                <!-- Live Active Recipe Label Colors Preview -->
+                <div class="p-3 rounded-xl bg-obsidian/80 border border-bordeaux/70 space-y-2">
+                    <p class="text-[11px] font-bold text-mutedrose">Active Recipe Label Colors</p>
+                    <div id="active-meal-colors-preview" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
                 <div id="theme-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             </div>
 
-            <!-- Cookbook Data Management -->
+            <!-- Cookbook Data & App Updates -->
             <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">Cookbook Data</label>
-                <div class="flex items-center gap-2.5 flex-wrap">
+                <div class="flex items-center justify-between gap-2">
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</label>
+                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.03.2</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="btn-check-update" type="button"
+                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
+                        Check for App Update
+                    </button>
                     <button id="btn-start-blank" type="button"
                         class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-obsidian hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
                         Start Blank Cookbook
@@ -728,6 +761,8 @@
             const STORAGE_KEY = 'velvet_macro_cookbook_v1';
             const SYNC_CONFIG_KEY = 'velvet_macro_github_sync_v1';
             const NATIVE_ICON_KEY = 'velvet_macro_native_icon_v1';
+            const BUILD_HASH_KEY = 'velvet_macro_build_hash_v1';
+            const APP_VERSION = '2026.12.03.2';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -754,7 +789,7 @@
                         obsidian: '9 15 28', velvet: '17 27 48', bordeaux: '33 53 92', merlot: '46 77 132',
                         crimson: '59 130 246', rosewood: '125 211 252', blush: '239 246 255', mutedrose: '156 176 209'
                     },
-                    slots: { breakfast: '#FBBF24', coffee: '#38BDF8', lunch: '#34D399', dinner: '#FB7185', snacks: '#C084FC' }
+                    slots: { breakfast: '#FBBF24', coffee: '#60A5FA', lunch: '#2DD4BF', dinner: '#FB7185', snacks: '#A78BFA' }
                 },
                 {
                     id: 'botanical-pine',
@@ -765,7 +800,7 @@
                         obsidian: '9 20 16', velvet: '16 36 29', bordeaux: '31 68 55', merlot: '45 98 79',
                         crimson: '16 185 129', rosewood: '110 231 183', blush: '236 253 245', mutedrose: '156 196 180'
                     },
-                    slots: { breakfast: '#F59E0B', coffee: '#38BDF8', lunch: '#34D399', dinner: '#F43F5E', snacks: '#C084FC' }
+                    slots: { breakfast: '#F59E0B', coffee: '#22D3EE', lunch: '#34D399', dinner: '#FB923C', snacks: '#C084FC' }
                 },
                 {
                     id: 'roasted-espresso',
@@ -776,7 +811,7 @@
                         obsidian: '20 14 10', velvet: '38 26 19', bordeaux: '77 53 38', merlot: '115 79 56',
                         crimson: '217 119 6', rosewood: '251 191 36', blush: '254 248 240', mutedrose: '199 175 156'
                     },
-                    slots: { breakfast: '#FBBF24', coffee: '#38BDF8', lunch: '#34D399', dinner: '#FB7185', snacks: '#C084FC' }
+                    slots: { breakfast: '#FBBF24', coffee: '#D97706', lunch: '#84CC16', dinner: '#F97316', snacks: '#F472B6' }
                 },
                 {
                     id: 'royal-amethyst',
@@ -787,7 +822,7 @@
                         obsidian: '18 11 28', velvet: '33 20 51', bordeaux: '67 41 102', merlot: '98 60 148',
                         crimson: '147 51 234', rosewood: '216 180 254', blush: '250 245 255', mutedrose: '185 164 212'
                     },
-                    slots: { breakfast: '#FBBF24', coffee: '#38BDF8', lunch: '#34D399', dinner: '#FB7185', snacks: '#E879F9' }
+                    slots: { breakfast: '#FDE047', coffee: '#38BDF8', lunch: '#4ADE80', dinner: '#F472B6', snacks: '#E879F9' }
                 },
                 {
                     id: 'porcelain-rose',
@@ -798,7 +833,7 @@
                         obsidian: '253 244 247', velvet: '255 255 255', bordeaux: '235 204 215', merlot: '217 167 185',
                         crimson: '190 24 93', rosewood: '157 23 77', blush: '54 18 33', mutedrose: '125 76 96'
                     },
-                    slots: { breakfast: '#D97706', coffee: '#0284C7', lunch: '#059669', dinner: '#E11D48', snacks: '#7C3AED' }
+                    slots: { breakfast: '#B45309', coffee: '#0369A1', lunch: '#047857', dinner: '#BE123C', snacks: '#7E22CE' }
                 },
                 {
                     id: 'bioluminescent-reef',
@@ -809,7 +844,7 @@
                         obsidian: '7 21 25', velvet: '13 38 46', bordeaux: '25 74 89', merlot: '36 108 130',
                         crimson: '6 182 212', rosewood: '103 232 249', blush: '236 254 255', mutedrose: '148 193 204'
                     },
-                    slots: { breakfast: '#FBBF24', coffee: '#38BDF8', lunch: '#34D399', dinner: '#FB7185', snacks: '#C084FC' }
+                    slots: { breakfast: '#FACC15', coffee: '#22D3EE', lunch: '#2DD4BF', dinner: '#FB7185', snacks: '#818CF8' }
                 },
                 {
                     id: 'smoked-terracotta',
@@ -820,7 +855,7 @@
                         obsidian: '23 13 10', velvet: '43 24 19', bordeaux: '87 48 38', merlot: '128 70 55',
                         crimson: '234 88 12', rosewood: '253 186 116', blush: '255 247 237', mutedrose: '204 168 157'
                     },
-                    slots: { breakfast: '#FBBF24', coffee: '#38BDF8', lunch: '#34D399', dinner: '#F43F5E', snacks: '#C084FC' }
+                    slots: { breakfast: '#FBBF24', coffee: '#38BDF8', lunch: '#A3E635', dinner: '#FB7185', snacks: '#F97316' }
                 },
                 {
                     id: 'obsidian-gold',
@@ -831,7 +866,7 @@
                         obsidian: '17 16 12', velvet: '31 29 22', bordeaux: '66 61 45', merlot: '99 91 66',
                         crimson: '202 138 4', rosewood: '253 224 71', blush: '254 252 232', mutedrose: '189 182 158'
                     },
-                    slots: { breakfast: '#FACC15', coffee: '#38BDF8', lunch: '#34D399', dinner: '#FB7185', snacks: '#C084FC' }
+                    slots: { breakfast: '#FDE047', coffee: '#7DD3FC', lunch: '#4ADE80', dinner: '#FCA5A5', snacks: '#D8B4FE' }
                 },
                 {
                     id: 'tokyo-neon',
@@ -842,7 +877,7 @@
                         obsidian: '13 9 26', velvet: '24 17 48', bordeaux: '52 36 102', merlot: '78 54 150',
                         crimson: '236 72 153', rosewood: '244 114 182', blush: '253 242 248', mutedrose: '176 160 214'
                     },
-                    slots: { breakfast: '#FBBF24', coffee: '#22D3EE', lunch: '#34D399', dinner: '#F43F5E', snacks: '#C084FC' }
+                    slots: { breakfast: '#FDE047', coffee: '#00F5D4', lunch: '#38BDF8', dinner: '#FF4D8D', snacks: '#C084FC' }
                 },
                 {
                     id: 'nordic-glacier',
@@ -853,7 +888,7 @@
                         obsidian: '241 246 250', velvet: '255 255 255', bordeaux: '197 215 230', merlot: '158 186 209',
                         crimson: '2 132 199', rosewood: '3 105 161', blush: '15 35 54', mutedrose: '78 106 130'
                     },
-                    slots: { breakfast: '#D97706', coffee: '#0284C7', lunch: '#059669', dinner: '#E11D48', snacks: '#7C3AED' }
+                    slots: { breakfast: '#C2410C', coffee: '#0284C7', lunch: '#0D9488', dinner: '#BE123C', snacks: '#6D28D9' }
                 },
                 {
                     id: 'spiced-olive',
@@ -864,7 +899,7 @@
                         obsidian: '16 20 11', velvet: '29 36 20', bordeaux: '59 74 41', merlot: '87 110 60',
                         crimson: '101 163 13', rosewood: '190 242 100', blush: '247 254 231', mutedrose: '173 189 153'
                     },
-                    slots: { breakfast: '#FBBF24', coffee: '#38BDF8', lunch: '#4ADE80', dinner: '#FB7185', snacks: '#C084FC' }
+                    slots: { breakfast: '#FACC15', coffee: '#38BDF8', lunch: '#A3E635', dinner: '#FB923C', snacks: '#F472B6' }
                 },
                 {
                     id: 'ember-dusk',
@@ -875,7 +910,7 @@
                         obsidian: '22 11 18', velvet: '41 20 33', bordeaux: '84 41 68', merlot: '125 60 101',
                         crimson: '225 29 72', rosewood: '253 164 175', blush: '255 241 242', mutedrose: '199 157 182'
                     },
-                    slots: { breakfast: '#FBBF24', coffee: '#38BDF8', lunch: '#34D399', dinner: '#FB7185', snacks: '#C084FC' }
+                    slots: { breakfast: '#FBBF24', coffee: '#67E8F9', lunch: '#34D399', dinner: '#FB7185', snacks: '#E879F9' }
                 },
                 {
                     id: 'matcha-oat',
@@ -886,7 +921,7 @@
                         obsidian: '244 247 240', velvet: '255 255 255', bordeaux: '203 217 191', merlot: '166 189 147',
                         crimson: '77 124 15', rosewood: '63 98 18', blush: '26 41 13', mutedrose: '89 112 69'
                     },
-                    slots: { breakfast: '#D97706', coffee: '#0284C7', lunch: '#15803D', dinner: '#E11D48', snacks: '#7C3AED' }
+                    slots: { breakfast: '#B45309', coffee: '#0F766E', lunch: '#3F6212', dinner: '#BE123C', snacks: '#7E22CE' }
                 },
                 {
                     id: 'coastal-linen',
@@ -897,7 +932,7 @@
                         obsidian: '247 245 240', velvet: '255 255 255', bordeaux: '219 213 199', merlot: '186 177 158',
                         crimson: '13 148 136', rosewood: '15 118 110', blush: '28 36 35', mutedrose: '97 107 104'
                     },
-                    slots: { breakfast: '#D97706', coffee: '#0284C7', lunch: '#059669', dinner: '#E11D48', snacks: '#7C3AED' }
+                    slots: { breakfast: '#B45309', coffee: '#0284C7', lunch: '#0F766E', dinner: '#C2410C', snacks: '#6D28D9' }
                 },
                 {
                     id: 'apricot-honey',
@@ -908,7 +943,7 @@
                         obsidian: '253 246 238', velvet: '255 255 255', bordeaux: '235 212 188', merlot: '214 179 144',
                         crimson: '194 65 12', rosewood: '154 52 18', blush: '48 24 11', mutedrose: '122 86 64'
                     },
-                    slots: { breakfast: '#D97706', coffee: '#0284C7', lunch: '#059669', dinner: '#E11D48', snacks: '#7C3AED' }
+                    slots: { breakfast: '#C2410C', coffee: '#0369A1', lunch: '#15803D', dinner: '#BE123C', snacks: '#7E22CE' }
                 }
             ];
 
@@ -1087,6 +1122,7 @@
                 return {
                     cookbookTitle: DEFAULT_TITLE,
                     theme: 'velvet-wine',
+                    updatedAt: 0,
                     targets: { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 },
                     recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
                     week: buildStarterWeek(),
@@ -1106,6 +1142,7 @@
                     return {
                         cookbookTitle: resolvedTitle,
                         theme: THEMES.some(t => t.id === parsed.theme) ? parsed.theme : def.theme,
+                        updatedAt: Number(parsed.updatedAt) || 0,
                         targets: {
                             calMin: Number(parsed.targets?.calMin) || 1250,
                             calMax: Number(parsed.targets?.calMax) || 1350,
@@ -1149,6 +1186,9 @@
             let lastSyncedAt = null;
             let pushDebounceTimer = null;
             let isSyncingNow = false;
+            let pendingCloudPush = false;
+            let localMutationSeq = 0;
+            let lastUpdateCheckAt = 0;
 
             // Deferred Native App Icon State (applies when minimizing/exiting so previewing doesn't close the app)
             let pendingNativeThemeId = null;
@@ -1166,13 +1206,34 @@
                 el._timer = setTimeout(() => el.classList.add('hidden'), 2400);
             }
 
-            function saveState(skipCloudPush = false) {
+            function hexToRgbTriplet(hex) {
+                const clean = String(hex || '').replace('#', '').trim();
+                const full = clean.length === 3
+                    ? clean.split('').map(c => c + c).join('')
+                    : clean.padEnd(6, '0').slice(0, 6);
+                const num = parseInt(full, 16);
+                return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+            }
+
+            function saveState(skipCloudPush = false, immediatePush = false) {
+                if (!skipCloudPush) {
+                    state.updatedAt = Date.now();
+                    localMutationSeq += 1;
+                }
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                 } catch (_) {}
                 if (!skipCloudPush && syncConfig.token && syncConfig.autoSync) {
                     clearTimeout(pushDebounceTimer);
-                    pushDebounceTimer = setTimeout(() => pushToCloud(true), 1500);
+                    pushDebounceTimer = null;
+                    if (immediatePush) {
+                        pushToCloud(true, true);
+                    } else {
+                        pushDebounceTimer = setTimeout(() => {
+                            pushDebounceTimer = null;
+                            pushToCloud(true);
+                        }, 800);
+                    }
                 }
             }
 
@@ -1192,6 +1253,14 @@
                 if (slot === 'Lunch') return 'slot-badge-lunch';
                 if (slot === 'Dinner') return 'slot-badge-dinner';
                 return 'slot-badge-snacks';
+            }
+
+            function slotDotClass(slot) {
+                if (slot === 'Breakfast') return 'slot-dot-breakfast';
+                if (slot === 'Coffee & Shakes') return 'slot-dot-coffee';
+                if (slot === 'Lunch') return 'slot-dot-lunch';
+                if (slot === 'Dinner') return 'slot-dot-dinner';
+                return 'slot-dot-snacks';
             }
 
             function slotBorderClass(slot) {
@@ -1364,6 +1433,17 @@
                 } catch (_) {}
             }
 
+            function renderActiveMealColorsPreview() {
+                const container = document.getElementById('active-meal-colors-preview');
+                if (!container) return;
+                container.innerHTML = MEAL_SLOTS.map(slot => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${slotBadgeClass(slot)}">
+                        <span class="w-2 h-2 rounded-full ${slotDotClass(slot)}"></span>
+                        <span>${slot}</span>
+                    </span>
+                `).join('');
+            }
+
             function applyTheme(themeId) {
                 const theme = THEMES.find(t => t.id === themeId) || THEMES[0];
                 state.theme = theme.id;
@@ -1371,16 +1451,17 @@
                 Object.entries(theme.colors).forEach(([k, v]) => {
                     root.style.setProperty(`--c-${k}`, v);
                 });
-                root.style.setProperty('--slot-breakfast', theme.slots.breakfast);
-                root.style.setProperty('--slot-coffee', theme.slots.coffee);
-                root.style.setProperty('--slot-lunch', theme.slots.lunch);
-                root.style.setProperty('--slot-dinner', theme.slots.dinner);
-                root.style.setProperty('--slot-snacks', theme.slots.snacks);
+                ['breakfast', 'coffee', 'lunch', 'dinner', 'snacks'].forEach(slotKey => {
+                    const hex = theme.slots[slotKey];
+                    root.style.setProperty(`--slot-${slotKey}`, hex);
+                    root.style.setProperty(`--slot-${slotKey}-rgb`, hexToRgbTriplet(hex));
+                });
 
                 const meta = document.getElementById('meta-theme-color');
                 if (meta) meta.setAttribute('content', theme.metaColor);
 
                 updateDynamicIcons(theme);
+                renderActiveMealColorsPreview();
                 renderThemeOptions();
             }
 
@@ -1389,20 +1470,42 @@
                 if (!grid) return;
                 grid.innerHTML = THEMES.map(theme => {
                     const active = theme.id === state.theme;
+                    const bg = `rgb(${theme.colors.obsidian})`;
+                    const surface = `rgb(${theme.colors.velvet})`;
+                    const border = `rgb(${theme.colors.bordeaux})`;
+                    const accent = `rgb(${theme.colors.crimson})`;
+                    const highlight = `rgb(${theme.colors.rosewood})`;
+                    const textPrimary = `rgb(${theme.colors.blush})`;
+                    const textMuted = `rgb(${theme.colors.mutedrose})`;
+
                     const slotDots = Object.values(theme.slots).map(hex =>
-                        `<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${hex}"></span>`
+                        `<span class="w-2.5 h-2.5 rounded-full inline-block ring-1 ring-black/20" style="background:${hex}"></span>`
                     ).join('');
+
                     return `
                         <button type="button" data-theme-id="${theme.id}"
-                            class="text-left p-3 rounded-xl border transition flex items-center justify-between gap-2.5 ${active ? 'bg-merlot/50 border-rosewood ring-1 ring-rosewood' : 'bg-obsidian/80 border-bordeaux/70 hover:border-rosewood/50'}">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-extrabold text-blush truncate">${theme.name}</span>
-                                    ${active ? '<span class="text-[10px] font-bold text-rosewood">Active</span>' : ''}
+                            style="background-color:${bg}; border-color:${active ? highlight : border}; box-shadow:${active ? `0 0 0 2px ${highlight}` : 'none'};"
+                            class="text-left p-3 rounded-xl border transition space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-xs font-extrabold truncate" style="color:${textPrimary}">${theme.name}</span>
+                                        ${active ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold leading-none" style="background:${accent}; color:#fff;">Active</span>` : ''}
+                                    </div>
+                                    <p class="text-[11px] truncate mt-0.5" style="color:${textMuted}">${theme.desc}</p>
                                 </div>
-                                <p class="text-[11px] text-mutedrose truncate">${theme.desc}</p>
+                                <!-- 4-Color Theme Swatch Pill -->
+                                <div class="flex items-center rounded-full overflow-hidden border shrink-0 h-4" style="border-color:${border}">
+                                    <span class="w-3 h-4" style="background:${bg}"></span>
+                                    <span class="w-3 h-4" style="background:${surface}"></span>
+                                    <span class="w-3 h-4" style="background:${accent}"></span>
+                                    <span class="w-3 h-4" style="background:${highlight}"></span>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-1 shrink-0">${slotDots}</div>
+                            <div class="flex items-center justify-between gap-2 pt-1.5 border-t" style="border-color:${border}">
+                                <span class="text-[10px] font-semibold" style="color:${textMuted}">Meal labels</span>
+                                <div class="flex items-center gap-1">${slotDots}</div>
+                            </div>
                         </button>
                     `;
                 }).join('');
@@ -1563,8 +1666,8 @@
                 document.querySelectorAll('.nav-tab').forEach(btn => {
                     const isActive = btn.dataset.tab === tab;
                     btn.className = isActive
-                        ? 'nav-tab min-h-[38px] px-2 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-crimson text-blush shadow-card'
-                        : 'nav-tab min-h-[38px] px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-mutedrose hover:text-blush';
+                        ? 'nav-tab min-h-[38px] px-1 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-bold whitespace-nowrap transition flex items-center justify-center gap-1 bg-crimson text-blush shadow-card'
+                        : 'nav-tab min-h-[38px] px-1 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1 text-mutedrose hover:text-blush';
                 });
 
                 ['recipes', 'daily', 'weekly', 'groceries'].forEach(name => {
@@ -1584,10 +1687,14 @@
                 const cats = ['All', ...MEAL_SLOTS];
                 container.innerHTML = cats.map(cat => {
                     const active = selectedCategory === cat;
+                    const dotHtml = cat !== 'All'
+                        ? `<span class="w-2 h-2 rounded-full ${slotDotClass(cat)} shrink-0"></span>`
+                        : '';
                     return `
                         <button type="button" data-category="${cat}"
-                            class="min-h-[34px] px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${active ? 'bg-crimson text-blush border-rosewood/50' : 'bg-velvet text-mutedrose border-bordeaux/70 hover:text-blush'}">
-                            ${cat}
+                            class="min-h-[34px] px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition inline-flex items-center gap-1.5 ${active ? 'bg-crimson text-blush border-rosewood/50 shadow-card' : 'bg-velvet text-mutedrose border-bordeaux/70 hover:text-blush'}">
+                            ${dotHtml}
+                            <span>${cat}</span>
                         </button>
                     `;
                 }).join('');
@@ -1616,13 +1723,14 @@
                 empty.classList.add('hidden');
                 grid.innerHTML = filtered.map(rec => `
                     <article data-open-recipe="${rec.id}"
-                        class="group cursor-pointer rounded-2xl bg-velvet hover:bg-merlot/35 border border-bordeaux/80 hover:border-rosewood/50 p-4 shadow-card transition flex flex-col justify-between gap-3">
+                        class="group cursor-pointer rounded-2xl bg-velvet hover:bg-merlot/35 border border-bordeaux/80 hover:border-rosewood/50 ${slotBorderClass(rec.category)} p-4 shadow-card transition flex flex-col justify-between gap-3">
                         <div class="space-y-2">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${slotBadgeClass(rec.category)}">
-                                    ${rec.category}
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${slotBadgeClass(rec.category)}">
+                                    <span class="w-1.5 h-1.5 rounded-full ${slotDotClass(rec.category)}"></span>
+                                    <span>${rec.category}</span>
                                 </span>
-                                <span class="text-xs text-mutedrose">${rec.time || '10 min'}</span>
+                                <span class="text-xs text-mutedrose shrink-0">${rec.time || '10 min'}</span>
                             </div>
                             <h3 class="text-sm sm:text-base font-extrabold text-blush group-hover:text-rosewood transition leading-snug">
                                 ${escapeHtml(rec.title)}
@@ -1639,7 +1747,7 @@
                                 <span class="text-rosewood">${rec.protein}g protein</span>
                             </div>
                             <button type="button" data-quick-plan="${rec.id}"
-                                class="min-h-[30px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-crimson text-xs font-bold text-blush border border-bordeaux transition">
+                                class="min-h-[30px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-crimson text-xs font-bold text-blush border border-bordeaux transition shrink-0">
                                 + Plan
                             </button>
                         </div>
@@ -1653,7 +1761,7 @@
                     const active = day === selectedDay;
                     return `
                         <button type="button" data-select-day="${day}"
-                            class="min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition ${active ? 'bg-crimson text-blush border-rosewood/50' : 'bg-velvet text-mutedrose border-bordeaux/70 hover:text-blush'}">
+                            class="min-h-[36px] px-1 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap border transition text-center ${active ? 'bg-crimson text-blush border-rosewood/50 shadow-card' : 'bg-velvet text-mutedrose border-bordeaux/70 hover:text-blush'}">
                             ${day.slice(0, 3)}
                         </button>
                     `;
@@ -1697,7 +1805,10 @@
                     return `
                         <div class="p-4 rounded-2xl bg-velvet border border-bordeaux/80 space-y-3">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${slotBadgeClass(slot)}">${slot}</span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border ${slotBadgeClass(slot)}">
+                                    <span class="w-1.5 h-1.5 rounded-full ${slotDotClass(slot)}"></span>
+                                    <span>${slot}</span>
+                                </span>
                                 <button type="button" data-open-slot-picker="${selectedDay}|${slot}"
                                     class="min-h-[32px] px-3 py-1 rounded-lg bg-obsidian hover:bg-crimson text-xs font-bold text-blush border border-bordeaux transition">
                                     + Add Meal
@@ -1731,7 +1842,8 @@
                             ${items.map(({ slot, rec }) => `
                                 <div data-open-recipe="${rec.id}"
                                     class="cursor-pointer p-2.5 rounded-xl bg-obsidian/85 hover:bg-merlot/40 border border-bordeaux/60 ${slotBorderClass(slot)} transition space-y-1">
-                                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${slotBadgeClass(slot)}">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${slotBadgeClass(slot)}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${slotDotClass(slot)}"></span>
                                         ${slot}
                                     </span>
                                     <p class="text-sm font-bold text-blush leading-snug line-clamp-2">
@@ -1744,8 +1856,8 @@
 
                     return `
                         <div class="p-4 rounded-2xl bg-velvet border border-bordeaux/80 shadow-card space-y-3">
-                            <div class="flex items-center justify-between gap-2 flex-wrap">
-                                <div class="flex items-center gap-2.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex items-baseline gap-2 flex-wrap">
                                     <button type="button" data-jump-day="${day}"
                                         class="text-sm sm:text-base font-extrabold text-blush hover:text-rosewood transition">
                                         ${day}
@@ -1754,13 +1866,13 @@
                                         ${macros.calories.toLocaleString()} kcal · <strong class="text-rosewood">${macros.protein}g protein</strong>
                                     </span>
                                 </div>
-                                <div class="flex items-center gap-1.5">
+                                <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" data-open-slot-picker="${day}|Breakfast"
-                                        class="min-h-[30px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-crimson text-xs font-bold text-blush border border-bordeaux transition">
+                                        class="min-h-[32px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-crimson text-xs font-bold text-blush border border-bordeaux transition">
                                         + Add
                                     </button>
                                     <button type="button" data-jump-day="${day}"
-                                        class="min-h-[30px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-merlot/70 text-xs font-semibold text-mutedrose hover:text-blush border border-bordeaux transition">
+                                        class="min-h-[32px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-merlot/70 text-xs font-semibold text-mutedrose hover:text-blush border border-bordeaux transition">
                                         Edit Day
                                     </button>
                                 </div>
@@ -1831,18 +1943,18 @@
                 container.innerHTML = items.map(item => {
                     const checked = !!state.checkedGroceries[item.key];
                     return `
-                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-velvet border border-bordeaux/70">
-                            <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-3 p-3 rounded-xl bg-velvet border border-bordeaux/70">
+                            <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
                                 <input type="checkbox" data-toggle-grocery="${escapeHtml(item.key)}" ${checked ? 'checked' : ''}
-                                    class="w-4 h-4 rounded border-bordeaux bg-obsidian text-crimson shrink-0" />
-                                <span class="text-sm ${checked ? 'line-through text-mutedrose/60' : 'text-blush'} truncate">
+                                    class="w-4 h-4 mt-0.5 rounded border-bordeaux bg-obsidian text-crimson shrink-0" />
+                                <span class="text-sm leading-snug break-words ${checked ? 'line-through text-mutedrose/60' : 'text-blush'}">
                                     ${escapeHtml(item.label)}
                                 </span>
                                 ${item.count > 1 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-merlot/60 text-rosewood shrink-0">×${item.count}</span>` : ''}
                             </label>
                             ${item.custom ? `
                                 <button type="button" data-delete-custom-grocery="${item.customIdx}"
-                                    class="text-xs text-mutedrose hover:text-rosewood px-2 py-1">✕</button>
+                                    class="text-xs text-mutedrose hover:text-rosewood px-2 py-1 shrink-0">✕</button>
                             ` : ''}
                         </div>
                     `;
@@ -1964,17 +2076,55 @@
                     label.textContent = 'Sync error — check token or Gist ID';
                 } else {
                     dot.className = 'absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-obsidian';
-                    label.textContent = lastSyncedAt ? `Connected · Last synced ${lastSyncedAt}` : 'Connected to GitHub Gist';
+                    const shortGist = syncConfig.gistId ? ` · #${syncConfig.gistId.slice(0, 6)}` : '';
+                    label.textContent = lastSyncedAt
+                        ? `Connected${shortGist} · Last synced ${lastSyncedAt}`
+                        : `Connected${shortGist}`;
                 }
             }
 
-            async function pushToCloud(silent = false) {
-                if (!syncConfig.token || isSyncingNow) return;
+            // Auto-discover an existing Cookbook Gist so multiple devices using the same token share one Gist
+            async function findExistingCookbookGist() {
+                if (!syncConfig.token) return '';
+                try {
+                    const res = await fetch(`https://api.github.com/gists?per_page=100&_t=${Date.now()}`, {
+                        cache: 'no-store',
+                        headers: {
+                            'Authorization': `Bearer ${syncConfig.token}`,
+                            'Accept': 'application/vnd.github+json'
+                        }
+                    });
+                    if (!res.ok) return '';
+                    const gists = await res.json();
+                    if (!Array.isArray(gists)) return '';
+                    const match = gists.find(g => g && g.files && g.files[GIST_FILENAME]);
+                    if (match && match.id) {
+                        syncConfig.gistId = match.id;
+                        saveSyncConfig();
+                        const gistInp = document.getElementById('sync-gist-input');
+                        if (gistInp) gistInp.value = match.id;
+                        return match.id;
+                    }
+                } catch (_) {}
+                return '';
+            }
+
+            async function pushToCloud(silent = false, useKeepalive = false) {
+                if (!syncConfig.token) return;
+                if (isSyncingNow) {
+                    pendingCloudPush = true;
+                    return;
+                }
                 isSyncingNow = true;
+                pendingCloudPush = false;
                 syncStatus = 'syncing';
                 updateSyncIndicators();
 
                 try {
+                    if (!syncConfig.gistId) {
+                        await findExistingCookbookGist();
+                    }
+
                     const payload = {
                         description: 'Velvet Macro Cookbook Sync Data',
                         public: false,
@@ -1991,6 +2141,8 @@
 
                     const res = await fetch(url, {
                         method: syncConfig.gistId ? 'PATCH' : 'POST',
+                        keepalive: useKeepalive,
+                        cache: 'no-store',
                         headers: {
                             'Authorization': `Bearer ${syncConfig.token}`,
                             'Accept': 'application/vnd.github+json',
@@ -2017,17 +2169,36 @@
                 } finally {
                     isSyncingNow = false;
                     updateSyncIndicators();
+                    if (pendingCloudPush) {
+                        pendingCloudPush = false;
+                        pushToCloud(true);
+                    }
                 }
             }
 
             async function pullFromCloud(notify = true, silent = false) {
-                if (!syncConfig.token || !syncConfig.gistId || isSyncingNow) return;
+                if (!syncConfig.token || isSyncingNow) return;
+                // Don't overwrite unsaved local edits during an automatic background pull
+                if (silent && (pushDebounceTimer || pendingCloudPush)) return;
+
                 isSyncingNow = true;
                 syncStatus = 'syncing';
                 updateSyncIndicators();
+                const startSeq = localMutationSeq;
 
                 try {
-                    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`, {
+                    if (!syncConfig.gistId) {
+                        await findExistingCookbookGist();
+                    }
+                    if (!syncConfig.gistId) {
+                        syncStatus = 'idle';
+                        if (!silent) showToast('No existing cloud backup found yet');
+                        return;
+                    }
+
+                    // Cache-bust GitHub's 60s GET cache so theme/recipe updates appear immediately on all devices
+                    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}?_t=${Date.now()}`, {
+                        cache: 'no-store',
                         headers: {
                             'Authorization': `Bearer ${syncConfig.token}`,
                             'Accept': 'application/vnd.github+json'
@@ -2036,11 +2207,17 @@
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     const data = await res.json();
                     const fileObj = data.files && data.files[GIST_FILENAME];
+
+                    // If user edited locally while this background pull was in flight, keep local edits
+                    if (silent && localMutationSeq !== startSeq) return;
+
                     if (fileObj && fileObj.content) {
                         const remote = JSON.parse(fileObj.content);
+                        const resolvedTheme = THEMES.some(t => t.id === remote.theme) ? remote.theme : state.theme;
                         state = {
                             cookbookTitle: remote.cookbookTitle || state.cookbookTitle,
-                            theme: THEMES.some(t => t.id === remote.theme) ? remote.theme : state.theme,
+                            theme: resolvedTheme,
+                            updatedAt: Number(remote.updatedAt) || Date.now(),
                             targets: remote.targets || state.targets,
                             recipes: Array.isArray(remote.recipes) ? remote.recipes : state.recipes,
                             week: normalizeWeek(remote.week),
@@ -2051,19 +2228,104 @@
                         applyTitle(state.cookbookTitle);
                         applyTheme(state.theme);
                         renderHeaderTargets();
+                        renderCategoryPills();
                         switchTab(activeTab);
                         updateGroceryBadge();
                     }
 
                     syncStatus = 'ok';
                     lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                    if (notify && !silent) showToast('Pulled latest data from Cloud!');
+                    if (notify && !silent) showToast('Pulled latest data & theme from Cloud!');
                 } catch (_) {
                     syncStatus = 'error';
                     if (!silent) showToast('Could not pull from Cloud');
                 } finally {
                     isSyncingNow = false;
                     updateSyncIndicators();
+                    if (pendingCloudPush) {
+                        pendingCloudPush = false;
+                        pushToCloud(true);
+                    }
+                }
+            }
+
+            // ==================== MOBILE APP / WEBVIEW AUTO-UPDATER ====================
+
+            function quickStringHash(str) {
+                let hash = 2166136261;
+                for (let i = 0; i < str.length; i++) {
+                    hash ^= str.charCodeAt(i);
+                    hash = Math.imul(hash, 16777619);
+                }
+                return (hash >>> 0).toString(36);
+            }
+
+            async function checkForAppUpdate(manual = false) {
+                if (!location.protocol.startsWith('http')) {
+                    if (manual) showToast(`Current build: v${APP_VERSION}`);
+                    return;
+                }
+                const now = Date.now();
+                if (!manual && now - lastUpdateCheckAt < 45000) return;
+                lastUpdateCheckAt = now;
+
+                try {
+                    const baseUrl = location.origin + location.pathname;
+                    const res = await fetch(`${baseUrl}?_cb=${now}`, { cache: 'no-store' });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const html = await res.text();
+                    if (!html.includes('id="header-cookbook-title"')) {
+                        if (manual) showToast('Could not verify update file');
+                        return;
+                    }
+
+                    const verMatch = html.match(/<meta\s+name="app-version"\s+content="([^"]+)"/i);
+                    const remoteVer = verMatch ? verMatch[1] : '';
+                    const remoteHash = quickStringHash(html);
+                    const savedHash = localStorage.getItem(BUILD_HASH_KEY) || '';
+
+                    const versionChanged = remoteVer && remoteVer !== APP_VERSION;
+                    const hashChanged = savedHash && savedHash !== remoteHash;
+
+                    if (!savedHash && !versionChanged) {
+                        localStorage.setItem(BUILD_HASH_KEY, remoteHash);
+                        if (manual) showToast(`Up to date! (v${APP_VERSION})`);
+                        return;
+                    }
+
+                    if (versionChanged || hashChanged) {
+                        const attemptKey = `${remoteVer}:${remoteHash}`;
+                        if (!manual && sessionStorage.getItem('cookbook_update_attempt') === attemptKey) {
+                            return;
+                        }
+                        localStorage.setItem(BUILD_HASH_KEY, remoteHash);
+                        sessionStorage.setItem('cookbook_update_attempt', attemptKey);
+                        showToast('New GitHub update found — reloading...');
+                        setTimeout(() => {
+                            location.replace(`${baseUrl}?v=${encodeURIComponent(remoteHash)}&_t=${Date.now()}`);
+                        }, 350);
+                    } else if (manual) {
+                        showToast(`Already up to date! (v${APP_VERSION})`);
+                    }
+                } catch (_) {
+                    if (manual) showToast('Update check failed — check internet connection');
+                }
+            }
+
+            function copyTextSafe(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                    return true;
+                } catch (_) {
+                    return false;
                 }
             }
 
@@ -2321,8 +2583,9 @@
 
                 document.getElementById('btn-copy-groceries').addEventListener('click', () => {
                     const lines = compileGroceries().map(i => `${state.checkedGroceries[i.key] ? '[x]' : '[ ]'} ${i.label}${i.count > 1 ? ` (x${i.count})` : ''}`);
-                    if (navigator.clipboard && lines.length) {
-                        navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('Grocery list copied!'));
+                    if (!lines.length) return;
+                    if (copyTextSafe(lines.join('\n'))) {
+                        showToast('Grocery list copied!');
                     }
                 });
 
@@ -2348,7 +2611,7 @@
                         protMin: Number(document.getElementById('target-prot-min').value) || 95,
                         protMax: Number(document.getElementById('target-prot-max').value) || 115
                     };
-                    saveState();
+                    saveState(false, true);
                     renderHeaderTargets();
                     if (activeTab === 'daily') renderDailyView();
                     document.getElementById('modal-targets').classList.add('hidden');
@@ -2396,6 +2659,9 @@
                 // Settings & Themes Modal
                 document.getElementById('btn-open-settings').addEventListener('click', () => {
                     document.getElementById('settings-title-input').value = state.cookbookTitle;
+                    const verEl = document.getElementById('settings-app-version');
+                    if (verEl) verEl.textContent = `v${APP_VERSION}`;
+                    renderActiveMealColorsPreview();
                     renderThemeOptions();
                     document.getElementById('modal-settings').classList.remove('hidden');
                 });
@@ -2404,24 +2670,26 @@
                 });
                 document.getElementById('btn-save-title').addEventListener('click', () => {
                     applyTitle(document.getElementById('settings-title-input').value);
-                    saveState();
+                    saveState(false, true);
                     showToast('Cookbook name updated!');
                 });
                 document.getElementById('theme-options-grid').addEventListener('click', e => {
                     const btn = e.target.closest('[data-theme-id]');
                     if (!btn) return;
                     applyTheme(btn.dataset.themeId);
-                    saveState();
+                    // Push theme immediately so switching devices or minimizing never misses it
+                    saveState(false, true);
                 });
                 document.getElementById('btn-download-current-icon').addEventListener('click', downloadCurrentThemeIcon);
                 document.getElementById('btn-download-all-icons').addEventListener('click', downloadAllThemeIconsZip);
+                document.getElementById('btn-check-update').addEventListener('click', () => checkForAppUpdate(true));
 
                 document.getElementById('btn-start-blank').addEventListener('click', () => {
                     state.recipes = [];
                     state.week = buildEmptyWeek();
                     state.customGroceries = [];
                     state.checkedGroceries = {};
-                    saveState();
+                    saveState(false, true);
                     switchTab(activeTab);
                     updateGroceryBadge();
                     document.getElementById('modal-settings').classList.add('hidden');
@@ -2431,7 +2699,7 @@
                 document.getElementById('btn-reset-defaults').addEventListener('click', () => {
                     state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
                     state.week = buildStarterWeek();
-                    saveState();
+                    saveState(false, true);
                     switchTab(activeTab);
                     updateGroceryBadge();
                     document.getElementById('modal-settings').classList.add('hidden');
@@ -2455,24 +2723,56 @@
                     });
                 });
 
-                // Auto-pull cloud changes when returning to app, or apply queued native icon when minimizing/exiting
+                function flushPendingPushOnExit() {
+                    if ((pushDebounceTimer || pendingCloudPush) && syncConfig.token && syncConfig.autoSync) {
+                        clearTimeout(pushDebounceTimer);
+                        pushDebounceTimer = null;
+                        pushToCloud(true, true);
+                    }
+                }
+
+                // Auto-pull cloud changes & check for GitHub HTML updates when returning to app
                 document.addEventListener('visibilitychange', () => {
                     if (document.visibilityState === 'visible') {
                         if (syncConfig.token && syncConfig.autoSync) {
                             pullFromCloud(false, true);
                         }
+                        checkForAppUpdate(false);
                     } else if (document.visibilityState === 'hidden') {
+                        flushPendingPushOnExit();
                         flushPendingNativeAppIcon();
                     }
                 });
 
+                window.addEventListener('focus', () => {
+                    if (syncConfig.token && syncConfig.autoSync) {
+                        pullFromCloud(false, true);
+                    }
+                    checkForAppUpdate(false);
+                });
+
+                window.addEventListener('online', () => {
+                    if (syncConfig.token && syncConfig.autoSync) {
+                        pullFromCloud(false, true);
+                    }
+                });
+
                 window.addEventListener('pagehide', () => {
+                    flushPendingPushOnExit();
                     flushPendingNativeAppIcon();
                 });
 
                 if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && typeof window.Capacitor.Plugins.App.addListener === 'function') {
                     window.Capacitor.Plugins.App.addListener('appStateChange', ({ isActive }) => {
-                        if (!isActive) flushPendingNativeAppIcon();
+                        if (isActive) {
+                            if (syncConfig.token && syncConfig.autoSync) {
+                                pullFromCloud(false, true);
+                            }
+                            checkForAppUpdate(false);
+                        } else {
+                            flushPendingPushOnExit();
+                            flushPendingNativeAppIcon();
+                        }
                     });
                 }
             }
@@ -2490,6 +2790,7 @@
             if (syncConfig.token && syncConfig.autoSync) {
                 pullFromCloud(false, true);
             }
+            checkForAppUpdate(false);
         })();
     </script>
 </body>
