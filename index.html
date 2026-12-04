@@ -700,7 +700,7 @@
             <div class="flex items-center justify-between gap-3">
                 <div>
                     <h3 class="text-base sm:text-lg font-extrabold text-blush">Settings &amp; Themes</h3>
-                    <p class="text-xs text-mutedrose">Customize your cookbook title, palette, and app icon</p>
+                    <p class="text-xs text-mutedrose">Customize your cookbook title, palette, app icon, and API key</p>
                 </div>
                 <button id="btn-close-settings" type="button" aria-label="Close"
                     class="w-9 h-9 rounded-xl bg-obsidian/70 hover:bg-merlot text-mutedrose hover:text-blush flex items-center justify-center shrink-0">✕</button>
@@ -762,12 +762,63 @@
                 </div>
 
                 <!-- Built-In App Icon Color Selector (16 Android-bundled icons + Auto) -->
-                <div class="pt-3 border-t border-bordeaux/60 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
+                <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
                         <span class="text-[11px] font-bold text-rosewood">Choose Home Screen Icon Color</span>
-                        <span id="settings-icon-active-label" class="text-[11px] text-mutedrose">Auto</span>
+                        <div class="flex items-center gap-2">
+                            <span id="settings-icon-active-label" class="text-[11px] text-mutedrose">Auto</span>
+                            <button id="btn-app-icon-auto" type="button"
+                                class="px-2 py-0.5 rounded-lg border text-[11px] font-bold transition bg-velvet hover:bg-merlot/70 text-blush border-bordeaux">
+                                Match Theme
+                            </button>
+                        </div>
                     </div>
-                    <div id="app-icon-picker-grid" class="flex flex-wrap gap-1.5"></div>
+                    <div id="app-icon-picker-grid" class="flex flex-wrap gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- AI Recipe Importer API Key -->
+            <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">AI Recipe Importer (API Key)</label>
+                <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-bordeaux/80 space-y-2.5">
+                    <div id="gemini-connected-view" class="hidden flex items-center justify-between gap-2.5">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                                <p class="text-xs font-extrabold text-blush truncate">Gemini API Key Saved</p>
+                            </div>
+                            <p class="text-[11px] text-mutedrose mt-0.5 leading-snug">Shared across all cookbooks on this device for AI recipe pasting, photo scans, URL lookups &amp; macro estimates.</p>
+                        </div>
+                        <button id="btn-toggle-gemini-key" type="button" class="text-xs font-bold text-rosewood hover:underline shrink-0">
+                            Change Key
+                        </button>
+                    </div>
+
+                    <div id="gemini-key-form" class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span id="gemini-key-dot" class="w-2 h-2 rounded-full bg-mutedrose/50 shrink-0"></span>
+                                <label for="gemini-key-input" class="text-xs font-extrabold text-blush">Gemini API Key</label>
+                            </div>
+                            <button id="btn-cancel-gemini-key" type="button" class="hidden text-xs text-mutedrose hover:text-blush">Cancel</button>
+                        </div>
+                        <p class="text-[11px] text-mutedrose leading-snug">
+                            Used for <strong>AI Recipe Importer</strong> across all cookbooks. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-rosewood font-semibold underline hover:text-blush">aistudio.google.com/apikey</a>. Kept private on this device.
+                        </p>
+                        <div class="flex gap-2">
+                            <input id="gemini-key-input" type="password" placeholder="AIzaSy..."
+                                class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                            <button id="btn-save-gemini-key" type="button"
+                                class="min-h-[38px] px-4 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
+                                Save Key
+                            </button>
+                        </div>
+                        <div id="gemini-clear-row" class="hidden pt-0.5 flex justify-end">
+                            <button id="btn-clear-gemini-key" type="button" class="text-[11px] font-semibold text-rosewood hover:underline">
+                                Remove API Key
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -855,48 +906,6 @@
                     <div id="cloud-disconnect-row" class="hidden pt-1 flex justify-end">
                         <button id="btn-disconnect-cloud-key" type="button" class="text-[11px] font-semibold text-rosewood hover:underline">
                             Disconnect Cloud Key
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Optional Gemini AI Key Card (right below Cloud Key, stored locally on device) -->
-            <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-bordeaux/80 space-y-2.5">
-                <div id="gemini-connected-view" class="hidden flex items-center justify-between gap-2.5">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                            <p class="text-xs font-extrabold text-blush truncate">Gemini AI Key Saved</p>
-                        </div>
-                        <p class="text-[11px] text-mutedrose mt-0.5 leading-snug">Powers AI recipe pasting, photo scans, URL lookups &amp; macro estimates on this device.</p>
-                    </div>
-                    <button id="btn-toggle-gemini-key" type="button" class="text-xs font-bold text-rosewood hover:underline shrink-0">
-                        Change Key
-                    </button>
-                </div>
-
-                <div id="gemini-key-form" class="space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span id="gemini-key-dot" class="w-2 h-2 rounded-full bg-mutedrose/50 shrink-0"></span>
-                            <label for="gemini-key-input" class="text-xs font-extrabold text-blush">Gemini AI Key (Optional)</label>
-                        </div>
-                        <button id="btn-cancel-gemini-key" type="button" class="hidden text-xs text-mutedrose hover:text-blush">Cancel</button>
-                    </div>
-                    <p class="text-[11px] text-mutedrose leading-snug">
-                        Needed for <strong>AI Import</strong> on GitHub Pages / mobile apps. Get a free key at <span class="text-blush font-semibold">aistudio.google.com</span>. Kept private on this device.
-                    </p>
-                    <div class="flex gap-2">
-                        <input id="gemini-key-input" type="password" placeholder="AIzaSy..."
-                            class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
-                        <button id="btn-save-gemini-key" type="button"
-                            class="min-h-[38px] px-4 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
-                            Save Key
-                        </button>
-                    </div>
-                    <div id="gemini-clear-row" class="hidden pt-0.5 flex justify-end">
-                        <button id="btn-clear-gemini-key" type="button" class="text-[11px] font-semibold text-rosewood hover:underline">
-                            Remove AI Key
                         </button>
                     </div>
                 </div>
@@ -1119,27 +1128,6 @@
                         <span class="block text-[11px] text-mutedrose leading-snug">Tailors ideas to your daily macro targets</span>
                     </span>
                 </label>
-            </div>
-
-            <!-- Inline AI Key Quick Setup -->
-            <div class="p-3 rounded-xl bg-obsidian/65 border border-bordeaux/60 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span id="ai-inline-key-dot" class="w-2 h-2 rounded-full bg-mutedrose/50 shrink-0"></span>
-                        <span id="ai-inline-key-status" class="text-[11px] text-mutedrose truncate">Using built-in preview key (or paste your free Gemini key)</span>
-                    </div>
-                    <button id="btn-ai-key-inline-toggle" type="button" class="text-[11px] font-bold text-rosewood hover:underline shrink-0">
-                        Set AI Key
-                    </button>
-                </div>
-                <div id="ai-key-inline-box" class="hidden flex gap-2 pt-1">
-                    <input id="ai-key-inline-input" type="password" placeholder="Paste free Google AI Studio key (AIzaSy...)"
-                        class="flex-1 min-w-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush" />
-                    <button id="btn-ai-key-inline-save" type="button"
-                        class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-crimson text-xs font-bold text-blush shrink-0">
-                        Save
-                    </button>
-                </div>
             </div>
 
             <!-- Status / Loading / Error Area -->
@@ -1894,13 +1882,22 @@
                             const activeId = accounts.some(a => a.id === parsed.activeAccountId)
                                 ? parsed.activeAccountId
                                 : accounts[0].id;
-                            return { activeAccountId: activeId, cloudToken: firstToken, accounts };
+                            const sharedGeminiKey = String(
+                                parsed.geminiApiKey ||
+                                localStorage.getItem(GEMINI_KEY_STORAGE) ||
+                                ''
+                            ).trim();
+                            return { activeAccountId: activeId, cloudToken: firstToken, geminiApiKey: sharedGeminiKey, accounts };
                         }
                     }
                 } catch (_) {}
 
                 const legacySync = loadLegacySyncConfig();
                 const migratedToken = String(legacySync.token || '').trim();
+                let migratedGeminiKey = '';
+                try {
+                    migratedGeminiKey = String(localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+                } catch (_) {}
                 const migratedAccount = {
                     id: 'acc-personal',
                     name: 'Personal',
@@ -1916,6 +1913,7 @@
                 const initialStore = {
                     activeAccountId: migratedAccount.id,
                     cloudToken: migratedToken,
+                    geminiApiKey: migratedGeminiKey,
                     accounts: [migratedAccount]
                 };
                 try {
@@ -1982,6 +1980,8 @@
             let isAiImporting = false;
 
             function getGeminiApiKey() {
+                const storeKey = String((accountsStore && accountsStore.geminiApiKey) || '').trim();
+                if (storeKey) return storeKey;
                 try {
                     return String(localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
                 } catch (_) {
@@ -1991,6 +1991,10 @@
 
             function setGeminiApiKey(key) {
                 const clean = String(key || '').trim();
+                if (accountsStore) {
+                    accountsStore.geminiApiKey = clean;
+                    saveAccountsStore();
+                }
                 try {
                     if (clean) localStorage.setItem(GEMINI_KEY_STORAGE, clean);
                     else localStorage.removeItem(GEMINI_KEY_STORAGE);
@@ -2017,21 +2021,6 @@
                 }
                 if (keyDot) {
                     keyDot.className = `w-2 h-2 rounded-full ${hasKey ? 'bg-emerald-400' : 'bg-mutedrose/50'} shrink-0`;
-                }
-
-                const inlineDot = document.getElementById('ai-inline-key-dot');
-                const inlineStatus = document.getElementById('ai-inline-key-status');
-                const inlineToggle = document.getElementById('btn-ai-key-inline-toggle');
-                if (inlineDot) {
-                    inlineDot.className = `w-2 h-2 rounded-full ${hasKey ? 'bg-emerald-400' : 'bg-amber-400/80'} shrink-0`;
-                }
-                if (inlineStatus) {
-                    inlineStatus.textContent = hasKey
-                        ? 'Your personal Gemini AI Key is saved on this device'
-                        : 'Optional: paste your free Google AI Studio key for GitHub Pages / mobile';
-                }
-                if (inlineToggle) {
-                    inlineToggle.textContent = hasKey ? 'Change Key' : 'Set AI Key';
                 }
             }
 
@@ -2125,6 +2114,7 @@
                 switchTab(activeTab);
                 updateGroceryBadge();
                 updateSyncIndicators();
+                updateGeminiKeyUI();
                 updateAccountButtonIndicator();
                 renderAccountsModal();
                 showToast(`Switched to ${target.name}`);
@@ -3287,9 +3277,6 @@
 
             function openAiImportModal() {
                 setAiImportStatus('', 'idle');
-                const inlineBox = document.getElementById('ai-key-inline-box');
-                if (inlineBox) inlineBox.classList.add('hidden');
-                updateGeminiKeyUI();
                 document.getElementById('modal-ai-import').classList.remove('hidden');
                 const ta = document.getElementById('ai-import-input');
                 if (ta) setTimeout(() => ta.focus(), 60);
@@ -3452,12 +3439,10 @@
                     if (!res.ok) {
                         const apiErrMsg = result && result.error && result.error.message ? result.error.message : '';
                         if (res.status === 400 || res.status === 401 || res.status === 403) {
-                            const inlineBox = document.getElementById('ai-key-inline-box');
-                            if (inlineBox) inlineBox.classList.remove('hidden');
                             throw new Error(
                                 apiKey
-                                    ? `Gemini rejected your AI Key (${apiErrMsg || res.status}). Double-check it above.`
-                                    : 'To use AI Import outside Preview (on GitHub Pages / mobile), paste a free Google AI Studio key in "Set AI Key" above.'
+                                    ? `Gemini rejected your API key (${apiErrMsg || res.status}). Update it in Settings.`
+                                    : 'To use AI Import, add your free Google AI Studio API key in Settings.'
                             );
                         }
                         throw new Error(apiErrMsg || `Gemini returned error ${res.status}`);
@@ -3577,6 +3562,7 @@
             function renderAppIconPicker() {
                 const grid = document.getElementById('app-icon-picker-grid');
                 const labelEl = document.getElementById('settings-icon-active-label');
+                const autoBtnEl = document.getElementById('btn-app-icon-auto');
                 if (!grid) return;
 
                 const currentChoice = state.appIcon || 'auto';
@@ -3586,37 +3572,31 @@
                         ? `Auto (${effective.name})`
                         : effective.name;
                 }
+                if (autoBtnEl) {
+                    autoBtnEl.className = `px-2 py-0.5 rounded-lg border text-[11px] font-bold transition ${
+                        currentChoice === 'auto'
+                            ? 'bg-crimson text-blush border-rosewood/70 shadow-card'
+                            : 'bg-velvet hover:bg-merlot/70 text-mutedrose hover:text-blush border-bordeaux'
+                    }`;
+                }
 
                 const bundledThemes = THEMES.filter(t => BUNDLED_ICON_IDS.includes(t.id));
-                const autoBtn = `
-                    <button type="button" data-icon-id="auto"
-                        class="min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition ${
-                            currentChoice === 'auto'
-                                ? 'bg-crimson text-blush border-rosewood/70 shadow-card'
-                                : 'bg-velvet hover:bg-merlot/70 text-blush border-bordeaux'
-                        }">
-                        <span>Match Theme</span>
-                    </button>
-                `;
-
-                const swatchBtns = bundledThemes.map(t => {
-                    const isSelected = currentChoice === t.id;
-                    const c1 = rgbStrToHex(t.vars.crimson);
-                    const c2 = t.mode === 'light' ? rgbStrToHex(t.vars.rosewood) : rgbStrToHex(t.vars.obsidian);
+                const iconBtns = bundledThemes.map(t => {
+                    const isSelected = currentChoice === t.id || (currentChoice === 'auto' && effective.id === t.id);
+                    const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildThemeIconSvg(t));
                     return `
-                        <button type="button" data-icon-id="${t.id}"
-                            class="min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1.5 transition ${
+                        <button type="button" data-icon-id="${t.id}" title="${escapeHtml(t.name)}" aria-label="${escapeHtml(t.name)}"
+                            class="w-11 h-11 rounded-2xl p-0.5 flex items-center justify-center transition ${
                                 isSelected
-                                    ? 'bg-crimson text-blush border-rosewood/70 shadow-card'
-                                    : 'bg-velvet hover:bg-merlot/70 text-mutedrose hover:text-blush border-bordeaux'
+                                    ? 'ring-2 ring-rosewood ring-offset-2 ring-offset-obsidian scale-105'
+                                    : 'opacity-85 hover:opacity-100 hover:scale-105'
                             }">
-                            <span class="w-3.5 h-3.5 rounded-md border border-white/25 shrink-0" style="background: linear-gradient(135deg, ${c1}, ${c2});"></span>
-                            <span>${escapeHtml(t.name)}</span>
+                            <img src="${svgDataUrl}" alt="${escapeHtml(t.name)}" class="w-10 h-10 rounded-xl block shadow-card" />
                         </button>
                     `;
                 }).join('');
 
-                grid.innerHTML = autoBtn + swatchBtns;
+                grid.innerHTML = iconBtns;
             }
 
             function renderThemeOptions() {
@@ -4606,22 +4586,6 @@
                     }
                 });
                 document.getElementById('btn-ai-remove-image').addEventListener('click', clearAiImportImage);
-                document.getElementById('btn-ai-key-inline-toggle').addEventListener('click', () => {
-                    const box = document.getElementById('ai-key-inline-box');
-                    box.classList.toggle('hidden');
-                    if (!box.classList.contains('hidden')) {
-                        const inp = document.getElementById('ai-key-inline-input');
-                        inp.value = getGeminiApiKey();
-                        inp.focus();
-                    }
-                });
-                document.getElementById('btn-ai-key-inline-save').addEventListener('click', () => {
-                    const val = document.getElementById('ai-key-inline-input').value.trim();
-                    setGeminiApiKey(val);
-                    document.getElementById('ai-key-inline-box').classList.add('hidden');
-                    setAiImportStatus('', 'idle');
-                    showToast(val ? 'Gemini AI Key saved on this device!' : 'Gemini AI Key cleared');
-                });
                 document.getElementById('btn-run-ai-import').addEventListener('click', runAiRecipeImport);
 
                 // Recipe Detail & Recipe Form Modal events
@@ -5018,20 +4982,17 @@
                 // Unified Cookbooks & Cloud Sync Modal Events
                 document.getElementById('btn-open-accounts').addEventListener('click', () => {
                     isEditingCloudKey = !getCloudToken();
-                    isEditingGeminiKey = !getGeminiApiKey();
                     document.getElementById('cloud-key-input').value = getCloudToken();
-                    document.getElementById('gemini-key-input').value = getGeminiApiKey();
                     document.getElementById('form-account-editor').classList.add('hidden');
                     document.getElementById('accounts-paste-panel').classList.add('hidden');
                     renderAccountsModal();
-                    updateGeminiKeyUI();
                     document.getElementById('modal-accounts').classList.remove('hidden');
                 });
                 document.getElementById('btn-close-accounts').addEventListener('click', () => {
                     document.getElementById('modal-accounts').classList.add('hidden');
                 });
 
-                // Optional Gemini AI Key Controls (inside Cookbooks & Cloud Sync modal)
+                // Gemini API Key Controls (inside Settings modal)
                 document.getElementById('btn-toggle-gemini-key').addEventListener('click', () => {
                     isEditingGeminiKey = true;
                     document.getElementById('gemini-key-input').value = getGeminiApiKey();
@@ -5288,6 +5249,10 @@
                     document.getElementById('settings-title-input').value = state.cookbookTitle;
                     const verEl = document.getElementById('settings-app-version');
                     if (verEl) verEl.textContent = `v${APP_VERSION}`;
+                    isEditingGeminiKey = !getGeminiApiKey();
+                    const geminiInp = document.getElementById('gemini-key-input');
+                    if (geminiInp) geminiInp.value = getGeminiApiKey();
+                    updateGeminiKeyUI();
                     renderActiveMealColorsPreview();
                     renderThemeOptions();
                     renderAppIconPicker();
@@ -5314,9 +5279,13 @@
                     applyAppIcon(btn.dataset.iconId, true);
                     saveState(false, true);
                     const eff = getEffectiveIconTheme();
-                    showToast(btn.dataset.iconId === 'auto'
-                        ? `Icon set to Match Theme (${eff.name})`
-                        : `App icon set to ${eff.name}`);
+                    showToast(`App icon set to ${eff.name}`);
+                });
+                document.getElementById('btn-app-icon-auto').addEventListener('click', () => {
+                    applyAppIcon('auto', true);
+                    saveState(false, true);
+                    const eff = getEffectiveIconTheme();
+                    showToast(`Icon set to Match Theme (${eff.name})`);
                 });
                 document.getElementById('btn-download-current-icon').addEventListener('click', downloadCurrentThemeIcon);
                 document.getElementById('btn-download-all-icons').addEventListener('click', downloadAllThemeIconsZip);
