@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.9" />
+    <meta name="app-version" content="2026.12.04.10" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -213,18 +213,14 @@
             </div>
 
             <!-- Navigation Tabs -->
-            <nav class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-velvet/90 border border-bordeaux/60">
+            <nav class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-velvet/90 border border-bordeaux/60">
                 <button type="button" data-tab="recipes"
                     class="nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1">
                     <span>Cookbook</span>
                 </button>
-                <button type="button" data-tab="daily"
-                    class="nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1">
-                    <span>Daily Plan</span>
-                </button>
                 <button type="button" data-tab="weekly"
                     class="nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1">
-                    <span>Weekly</span>
+                    <span>Meal Plan</span>
                 </button>
                 <button type="button" data-tab="groceries"
                     class="nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1">
@@ -270,72 +266,12 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 2: DAILY PLAN ==================== -->
-        <section id="view-daily" class="hidden space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <div id="daily-day-pills" class="grid grid-cols-7 sm:flex sm:items-center gap-1 sm:gap-1.5 w-full sm:w-auto"></div>
-                <div class="flex items-center gap-2 flex-wrap justify-end sm:justify-start">
-                    <button id="btn-generate-day" type="button"
-                        class="min-h-[38px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush shadow-card transition flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                        <span>Balanced Day</span>
-                    </button>
-                    <button id="btn-copy-day" type="button"
-                        class="min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
-                        Copy Day
-                    </button>
-                    <button id="btn-clear-day" type="button"
-                        class="min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
-                        Clear Day
-                    </button>
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-5 rounded-2xl bg-velvet border border-bordeaux/80 shadow-card space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 id="daily-selected-title" class="text-base sm:text-lg font-extrabold text-blush">Monday</h2>
-                        <p class="text-xs text-mutedrose">Daily Macro Progress</p>
-                    </div>
-                    <span id="daily-status-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-merlot/60 text-blush border border-bordeaux">
-                        0 meals planned
-                    </span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="space-y-1.5">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-semibold text-mutedrose">Calories</span>
-                            <span id="daily-cal-text" class="font-bold text-blush">0 / 1,250–1,350 kcal</span>
-                        </div>
-                        <div class="w-full h-2.5 rounded-full bg-obsidian overflow-hidden border border-bordeaux/50">
-                            <div id="daily-cal-bar" class="h-full rounded-full bg-crimson transition-all duration-300" style="width: 0%"></div>
-                        </div>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-semibold text-mutedrose">Protein</span>
-                            <span id="daily-prot-text" class="font-bold text-rosewood">0g / 95–115g</span>
-                        </div>
-                        <div class="w-full h-2.5 rounded-full bg-obsidian overflow-hidden border border-bordeaux/50">
-                            <div id="daily-prot-bar" class="h-full rounded-full bg-rosewood transition-all duration-300" style="width: 0%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="daily-slots-container" class="space-y-3.5"></div>
-        </section>
-
-        <!-- ==================== TAB 3: WEEKLY PLAN ==================== -->
+        <!-- ==================== TAB 2: MEAL PLAN ==================== -->
         <section id="view-weekly" class="hidden space-y-4">
             <div class="flex items-center justify-between gap-3 flex-wrap">
                 <div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-blush">Weekly Meal Schedule</h2>
-                    <p class="text-xs text-mutedrose">See your whole week at a glance — tap any day to view its recipes.</p>
+                    <h2 class="text-base sm:text-lg font-extrabold text-blush">Meal Plan</h2>
+                    <p class="text-xs text-mutedrose">See your whole week at a glance — tap any day to view or edit its recipes.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="btn-generate-week" type="button"
@@ -366,7 +302,7 @@
             <div id="weekly-selected-day-panel" class="p-4 sm:p-5 rounded-2xl bg-velvet border border-bordeaux/80 shadow-card space-y-3.5"></div>
         </section>
 
-        <!-- ==================== TAB 4: GROCERIES ==================== -->
+        <!-- ==================== TAB 3: GROCERIES ==================== -->
         <section id="view-groceries" class="hidden space-y-4">
             <div class="flex items-start justify-between gap-3 flex-wrap">
                 <div>
@@ -376,7 +312,7 @@
                             0 items
                         </span>
                     </div>
-                    <p class="text-xs text-mutedrose mt-0.5">Add ingredients from any recipe, sync from your Weekly Plan, or type extra items below.</p>
+                    <p class="text-xs text-mutedrose mt-0.5">Add ingredients from any recipe, sync from your Meal Plan, or type extra items below.</p>
                 </div>
             </div>
 
@@ -386,7 +322,7 @@
                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
-                    <span>Sync from Week</span>
+                    <span>Sync from Meal Plan</span>
                 </button>
                 <button id="btn-copy-groceries" type="button"
                     class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
@@ -1067,7 +1003,7 @@
             <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</label>
-                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.9</span>
+                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.10</span>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="btn-check-update" type="button"
@@ -1305,7 +1241,7 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.9';
+            const APP_VERSION = '2026.12.04.10';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -2418,8 +2354,8 @@
             let syncConfig = getActiveAccount().sync;
             let activeTab = 'recipes';
             let selectedCategory = 'All';
-            let selectedDay = 'Monday';
-            let weeklySelectedDay = getTodayName();
+            let selectedDay = getTodayName();
+            let weeklySelectedDay = selectedDay;
             let macroCalcUnit = 'imperial';
             let activeDetailRecipeId = null;
 
@@ -3047,90 +2983,6 @@
                 return { calories, protein, count };
             }
 
-            function renderDailyView() {
-                const pillsEl = document.getElementById('daily-day-pills');
-                if (pillsEl) {
-                    pillsEl.innerHTML = DAYS.map(day => {
-                        const active = day === selectedDay;
-                        const shortName = day.slice(0, 3);
-                        return `
-                            <button type="button" data-select-day="${day}"
-                                class="min-h-[36px] px-1.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-center border transition ${
-                                    active
-                                        ? 'bg-crimson text-blush border-rosewood/60 shadow-card'
-                                        : 'bg-velvet text-mutedrose hover:text-blush border-bordeaux'
-                                }">
-                                ${shortName}
-                            </button>
-                        `;
-                    }).join('');
-                }
-
-                const titleEl = document.getElementById('daily-selected-title');
-                if (titleEl) titleEl.textContent = selectedDay;
-
-                const totals = getDayTotals(selectedDay);
-                const t = state.targets;
-                const statusEl = document.getElementById('daily-status-pill');
-                if (statusEl) {
-                    statusEl.textContent = `${totals.count} ${totals.count === 1 ? 'meal' : 'meals'} planned`;
-                }
-
-                const calPct = Math.min(100, Math.round((totals.calories / Math.max(1, t.calMax)) * 100));
-                const protPct = Math.min(100, Math.round((totals.protein / Math.max(1, t.protMin)) * 100));
-
-                const calText = document.getElementById('daily-cal-text');
-                const calBar = document.getElementById('daily-cal-bar');
-                const protText = document.getElementById('daily-prot-text');
-                const protBar = document.getElementById('daily-prot-bar');
-
-                if (calText) calText.textContent = `${totals.calories.toLocaleString()} / ${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal`;
-                if (calBar) calBar.style.width = `${calPct}%`;
-                if (protText) protText.textContent = `${totals.protein}g / ${t.protMin}–${t.protMax}g`;
-                if (protBar) protBar.style.width = `${protPct}%`;
-
-                const container = document.getElementById('daily-slots-container');
-                if (!container) return;
-                const recipeById = new Map((state.recipes || []).map(r => [r.id, r]));
-
-                container.innerHTML = MEAL_SLOTS.map(slot => {
-                    const slotKey = getSlotKey(slot);
-                    const ids = (state.week && state.week[selectedDay] && state.week[selectedDay][slot]) || [];
-                    const cards = ids.map((id, idx) => {
-                        const rec = recipeById.get(id);
-                        if (!rec) return '';
-                        return `
-                            <div class="p-3 rounded-xl bg-obsidian/80 border border-bordeaux/70 flex items-center justify-between gap-2.5 slot-border-${slotKey}">
-                                <button type="button" data-open-recipe="${escapeHtml(rec.id)}" class="flex-1 min-w-0 text-left">
-                                    <p class="text-sm font-bold text-blush truncate">${escapeHtml(rec.title)}</p>
-                                    <p class="text-xs text-mutedrose">${Number(rec.calories) || 0} kcal · <span class="text-rosewood font-semibold">${Number(rec.protein) || 0}g protein</span></p>
-                                </button>
-                                <button type="button" data-remove-slot-item="${escapeHtml(selectedDay)}|${escapeHtml(slot)}|${idx}" aria-label="Remove meal"
-                                    class="w-8 h-8 rounded-lg bg-velvet hover:bg-crimson/40 border border-bordeaux text-xs text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
-                                    ✕
-                                </button>
-                            </div>
-                        `;
-                    }).filter(Boolean).join('');
-
-                    return `
-                        <div class="p-4 rounded-2xl bg-velvet border border-bordeaux/70 space-y-2.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border slot-badge-${slotKey}">
-                                    <span class="w-1.5 h-1.5 rounded-full slot-dot-${slotKey}"></span>
-                                    ${escapeHtml(slot)}
-                                </span>
-                                <button type="button" data-open-slot-picker="${escapeHtml(selectedDay)}|${escapeHtml(slot)}"
-                                    class="min-h-[30px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-crimson border border-bordeaux text-xs font-bold text-blush transition">
-                                    + Add
-                                </button>
-                            </div>
-                            ${cards || `<p class="text-xs text-mutedrose/70 italic px-1">Nothing planned yet</p>`}
-                        </div>
-                    `;
-                }).join('');
-            }
-
             function renderWeeklyView() {
                 const container = document.getElementById('weekly-days-stack');
                 const panel = document.getElementById('weekly-selected-day-panel');
@@ -3152,13 +3004,9 @@
                     const totals = getDayTotals(day);
 
                     let mealCount = 0;
-                    const activeSlotDots = [];
                     MEAL_SLOTS.forEach(slot => {
                         const ids = ((state.week && state.week[day] && state.week[day][slot]) || []).filter(id => recipeById.has(id));
-                        if (ids.length > 0) {
-                            mealCount += ids.length;
-                            activeSlotDots.push(`<span class="w-2 h-2 rounded-full slot-dot-${getSlotKey(slot)}" title="${escapeHtml(slot)}"></span>`);
-                        }
+                        mealCount += ids.length;
                     });
 
                     const calPct = t.calMax > 0 ? Math.min(100, Math.round((totals.calories / t.calMax) * 100)) : 0;
@@ -3170,7 +3018,7 @@
 
                     return `
                         <button type="button" id="weekly-day-${day}" data-weekly-select-day="${day}"
-                            class="text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-2.5 min-h-[118px] ${
+                            class="text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-2.5 min-h-[96px] ${
                                 isSelected
                                     ? 'bg-merlot/40 border-rosewood ring-2 ring-rosewood/50 shadow-card'
                                     : (isToday
@@ -3178,10 +3026,11 @@
                                         : 'bg-velvet border-bordeaux/80 hover:border-rosewood/50')
                             }">
                             <div class="flex items-center justify-between gap-1 w-full">
-                                <span class="text-xs sm:text-sm font-extrabold ${isSelected ? 'text-blush' : 'text-blush/90'}">${day.slice(0, 3)}</span>
-                                ${isToday
-                                    ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-crimson text-blush leading-none">Today</span>'
-                                    : `<span class="text-[10px] font-semibold text-mutedrose">${mealCount} ${mealCount === 1 ? 'meal' : 'meals'}</span>`}
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="text-xs sm:text-sm font-extrabold ${isSelected ? 'text-blush' : 'text-blush/90'}">${day.slice(0, 3)}</span>
+                                    ${isToday ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-crimson text-blush leading-none">Today</span>' : ''}
+                                </div>
+                                <span class="text-[10px] font-semibold text-mutedrose shrink-0">${mealCount} ${mealCount === 1 ? 'meal' : 'meals'}</span>
                             </div>
 
                             <div class="space-y-1 w-full">
@@ -3194,13 +3043,6 @@
                                 <div class="w-full h-1.5 rounded-full bg-obsidian overflow-hidden mt-1">
                                     <div class="h-full rounded-full transition-all ${barColor}" style="width: ${calPct}%"></div>
                                 </div>
-                            </div>
-
-                            <div class="flex items-center justify-between gap-1 w-full pt-0.5">
-                                <div class="flex items-center gap-1 min-h-[10px]">
-                                    ${activeSlotDots.length ? activeSlotDots.join('') : '<span class="text-[10px] text-mutedrose/50">Tap to plan</span>'}
-                                </div>
-                                ${isToday ? `<span class="text-[10px] font-semibold text-mutedrose">${mealCount}m</span>` : ''}
                             </div>
                         </button>
                     `;
@@ -3255,13 +3097,24 @@
                             <p class="text-xs text-mutedrose mt-0.5">Tap any recipe to view ingredients &amp; instructions.</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" data-weekly-generate-day="${selDay}"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush shadow-card transition flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                <span>Generate Balanced Day</span>
+                            </button>
                             <button type="button" data-open-slot-picker="${selDay}|Breakfast"
                                 class="min-h-[34px] px-3 py-1.5 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-blush transition">
                                 + Add Meal
                             </button>
-                            <button type="button" data-jump-day="${selDay}"
-                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
-                                Open Daily View
+                            <button type="button" data-weekly-copy-day="${selDay}"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
+                                Copy Day
+                            </button>
+                            <button type="button" data-weekly-clear-day="${selDay}"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-obsidian hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
+                                Clear Day
                             </button>
                         </div>
                     </div>
@@ -3269,7 +3122,7 @@
                         ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${mealsHtml.join('')}</div>`
                         : `<div class="text-center py-8 px-4 rounded-xl bg-obsidian/50 border border-bordeaux/50 space-y-2">
                                <p class="text-sm font-bold text-blush">No meals scheduled for ${selDay}</p>
-                               <p class="text-xs text-mutedrose">Tap <strong>+ Add Meal</strong> above or <strong>Generate Balanced Week</strong> to fill your calendar.</p>
+                               <p class="text-xs text-mutedrose">Tap <strong>Generate Balanced Day</strong>, <strong>+ Add Meal</strong>, or <strong>Generate Balanced Week</strong> to fill your calendar.</p>
                            </div>`
                     }
                 `;
@@ -3376,22 +3229,25 @@
                 return bestPlan;
             }
 
-            function generateBalancedDay() {
+            function generateBalancedDay(targetDay = weeklySelectedDay) {
                 if (!state.recipes || state.recipes.length === 0) {
                     showToast('Add some recipes to your cookbook first!');
                     return;
                 }
-                const currentSig = getDaySignature(state.week[selectedDay]);
+                const day = DAYS.includes(targetDay) ? targetDay : getTodayName();
+                const currentSig = getDaySignature(state.week[day]);
                 const plan = pickBalancedDayMeals(new Map(), currentSig);
                 if (!plan) return;
 
-                state.week[selectedDay] = plan;
+                state.week[day] = plan;
                 if (!state.weekUpdatedAt) state.weekUpdatedAt = buildEmptyWeekTimestamps(0);
-                state.weekUpdatedAt[selectedDay] = Date.now();
+                state.weekUpdatedAt[day] = Date.now();
+                weeklySelectedDay = day;
+                selectedDay = day;
                 saveState();
-                renderDailyView();
-                const totals = getDayTotals(selectedDay);
-                showToast(`Balanced ${selectedDay}: ${totals.calories.toLocaleString()} kcal · ${totals.protein}g protein`);
+                renderWeeklyView();
+                const totals = getDayTotals(day);
+                showToast(`Balanced ${day}: ${totals.calories.toLocaleString()} kcal · ${totals.protein}g protein`);
             }
 
             function generateBalancedWeek() {
@@ -3525,7 +3381,7 @@
                 });
 
                 if (weekMap.size === 0) {
-                    if (notify) showToast('No meals planned in your Weekly Schedule yet');
+                    if (notify) showToast('No meals planned in your Meal Plan yet');
                     return;
                 }
 
@@ -4423,14 +4279,15 @@
             }
 
             function switchTab(tab) {
-                activeTab = tab;
-                const views = ['recipes', 'daily', 'weekly', 'groceries'];
+                const safeTab = tab === 'daily' ? 'weekly' : tab;
+                activeTab = safeTab;
+                const views = ['recipes', 'weekly', 'groceries'];
                 views.forEach(v => {
                     const sec = document.getElementById(`view-${v}`);
-                    if (sec) sec.classList.toggle('hidden', v !== tab);
+                    if (sec) sec.classList.toggle('hidden', v !== safeTab);
                 });
                 document.querySelectorAll('.nav-tab').forEach(btn => {
-                    const isAct = btn.dataset.tab === tab;
+                    const isAct = btn.dataset.tab === safeTab;
                     btn.className = `nav-tab min-h-[38px] px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1 ${
                         isAct
                             ? 'bg-crimson text-blush shadow-card'
@@ -4438,10 +4295,9 @@
                     }`;
                 });
 
-                if (tab === 'recipes') renderRecipesView();
-                else if (tab === 'daily') renderDailyView();
-                else if (tab === 'weekly') renderWeeklyView();
-                else if (tab === 'groceries') renderGroceriesView();
+                if (safeTab === 'recipes') renderRecipesView();
+                else if (safeTab === 'weekly') renderWeeklyView();
+                else if (safeTab === 'groceries') renderGroceriesView();
             }
 
             // ==================== SMART MERGE & CLOUD SYNC ====================
@@ -5536,57 +5392,7 @@
                     if (card) openRecipeDetail(card.dataset.openRecipe);
                 });
 
-                // Daily View day switcher & slot actions
-                document.getElementById('daily-day-pills').addEventListener('click', e => {
-                    const btn = e.target.closest('[data-select-day]');
-                    if (!btn) return;
-                    selectedDay = btn.dataset.selectDay;
-                    renderDailyView();
-                });
-
-                document.getElementById('daily-slots-container').addEventListener('click', e => {
-                    const rem = e.target.closest('[data-remove-slot-item]');
-                    if (rem) {
-                        const [day, slot, idxStr] = rem.dataset.removeSlotItem.split('|');
-                        const idx = Number(idxStr);
-                        if (state.week[day] && Array.isArray(state.week[day][slot])) {
-                            state.week[day][slot].splice(idx, 1);
-                            if (!state.weekUpdatedAt) state.weekUpdatedAt = buildEmptyWeekTimestamps(0);
-                            state.weekUpdatedAt[day] = Date.now();
-                            saveState();
-                            renderDailyView();
-                        }
-                        return;
-                    }
-                    const addBtn = e.target.closest('[data-open-slot-picker]');
-                    if (addBtn) {
-                        const [day, slot] = addBtn.dataset.openSlotPicker.split('|');
-                        openPlanPicker({ day, slot });
-                        return;
-                    }
-                    const card = e.target.closest('[data-open-recipe]');
-                    if (card) openRecipeDetail(card.dataset.openRecipe);
-                });
-
-                document.getElementById('btn-generate-day').addEventListener('click', generateBalancedDay);
-
-                document.getElementById('btn-clear-day').addEventListener('click', () => {
-                    MEAL_SLOTS.forEach(slot => { state.week[selectedDay][slot] = []; });
-                    if (!state.weekUpdatedAt) state.weekUpdatedAt = buildEmptyWeekTimestamps(0);
-                    state.weekUpdatedAt[selectedDay] = Date.now();
-                    saveState();
-                    renderDailyView();
-                    showToast(`Cleared ${selectedDay}`);
-                });
-
-                document.getElementById('btn-copy-day').addEventListener('click', () => {
-                    document.getElementById('copy-day-desc').textContent = `Copy ${selectedDay}'s meals to:`;
-                    const sel = document.getElementById('copy-day-target');
-                    sel.innerHTML = DAYS.filter(d => d !== selectedDay)
-                        .map(d => `<option value="${d}">${d}</option>`).join('');
-                    document.getElementById('modal-copy-day').classList.remove('hidden');
-                });
-
+                // Copy Day Modal events
                 document.getElementById('btn-close-copy-day').addEventListener('click', () => {
                     document.getElementById('modal-copy-day').classList.add('hidden');
                 });
@@ -5594,31 +5400,56 @@
                     document.getElementById('modal-copy-day').classList.add('hidden');
                 });
                 document.getElementById('btn-confirm-copy-day').addEventListener('click', () => {
+                    const sourceDay = weeklySelectedDay;
                     const targetDay = document.getElementById('copy-day-target').value;
                     MEAL_SLOTS.forEach(slot => {
-                        state.week[targetDay][slot] = [...(state.week[selectedDay][slot] || [])];
+                        state.week[targetDay][slot] = [...(state.week[sourceDay][slot] || [])];
                     });
                     if (!state.weekUpdatedAt) state.weekUpdatedAt = buildEmptyWeekTimestamps(0);
                     state.weekUpdatedAt[targetDay] = Date.now();
                     saveState();
                     document.getElementById('modal-copy-day').classList.add('hidden');
-                    showToast(`Copied ${selectedDay} to ${targetDay}`);
+                    renderWeeklyView();
+                    showToast(`Copied ${sourceDay} to ${targetDay}`);
                 });
 
-                // Weekly View events
+                // Meal Plan View events
                 document.getElementById('weekly-days-stack').addEventListener('click', e => {
                     const dayBtn = e.target.closest('[data-weekly-select-day]');
                     if (dayBtn) {
                         weeklySelectedDay = dayBtn.dataset.weeklySelectDay;
+                        selectedDay = weeklySelectedDay;
                         renderWeeklyView();
                     }
                 });
 
                 document.getElementById('weekly-selected-day-panel').addEventListener('click', e => {
-                    const jumpBtn = e.target.closest('[data-jump-day]');
-                    if (jumpBtn) {
-                        selectedDay = jumpBtn.dataset.jumpDay;
-                        switchTab('daily');
+                    const genDayBtn = e.target.closest('[data-weekly-generate-day]');
+                    if (genDayBtn) {
+                        generateBalancedDay(genDayBtn.dataset.weeklyGenerateDay);
+                        return;
+                    }
+                    const copyDayBtn = e.target.closest('[data-weekly-copy-day]');
+                    if (copyDayBtn) {
+                        const srcDay = copyDayBtn.dataset.weeklyCopyDay;
+                        weeklySelectedDay = srcDay;
+                        selectedDay = srcDay;
+                        document.getElementById('copy-day-desc').textContent = `Copy ${srcDay}'s meals to:`;
+                        const sel = document.getElementById('copy-day-target');
+                        sel.innerHTML = DAYS.filter(d => d !== srcDay)
+                            .map(d => `<option value="${d}">${d}</option>`).join('');
+                        document.getElementById('modal-copy-day').classList.remove('hidden');
+                        return;
+                    }
+                    const clearDayBtn = e.target.closest('[data-weekly-clear-day]');
+                    if (clearDayBtn) {
+                        const day = clearDayBtn.dataset.weeklyClearDay;
+                        MEAL_SLOTS.forEach(slot => { state.week[day][slot] = []; });
+                        if (!state.weekUpdatedAt) state.weekUpdatedAt = buildEmptyWeekTimestamps(0);
+                        state.weekUpdatedAt[day] = Date.now();
+                        saveState();
+                        renderWeeklyView();
+                        showToast(`Cleared ${day}`);
                         return;
                     }
                     const addBtn = e.target.closest('[data-open-slot-picker]');
@@ -5656,6 +5487,7 @@
 
                 document.getElementById('btn-jump-today').addEventListener('click', () => {
                     weeklySelectedDay = getTodayName();
+                    selectedDay = weeklySelectedDay;
                     renderWeeklyView();
                     const panel = document.getElementById('weekly-selected-day-panel');
                     if (panel) {
@@ -5685,9 +5517,9 @@
                     state.weekUpdatedAt[day] = Date.now();
                     saveState();
                     document.getElementById('modal-plan-picker').classList.add('hidden');
-                    if (activeTab === 'daily') renderDailyView();
                     if (activeTab === 'weekly') {
                         weeklySelectedDay = day;
+                        selectedDay = day;
                         renderWeeklyView();
                     }
                     showToast(`Added to ${day} (${slot})`);
@@ -5941,7 +5773,6 @@
                     state.metaUpdatedAt.targets = Date.now();
                     saveState(false, true);
                     renderHeaderTargets();
-                    if (activeTab === 'daily') renderDailyView();
                     if (activeTab === 'weekly') renderWeeklyView();
                     document.getElementById('modal-targets').classList.add('hidden');
                     showToast('Macro targets updated!');
