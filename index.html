@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.18" />
+    <meta name="app-version" content="2026.12.04.19" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -1143,7 +1143,7 @@
                 <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</span>
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.18</span>
+                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.19</span>
                         <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
@@ -1385,7 +1385,7 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.18';
+            const APP_VERSION = '2026.12.04.19';
             const GROCERY_GROUP_PREF_KEY = 'velvet_macro_grocery_group_by_type_v1';
             let groceryGroupByType = (() => {
                 try { return localStorage.getItem(GROCERY_GROUP_PREF_KEY) === 'true'; } catch (_) { return false; }
@@ -2639,6 +2639,84 @@
                 return out;
             }
 
+            // Pure-JS SHA-256 so encrypted Gemini API key sync works reliably on ALL devices
+            // (including Android Capacitor WebViews over http://localhost where window.crypto.subtle is unavailable)
+            function sha256Bytes(msgBytes) {
+                const K = [
+                    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+                    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+                    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+                    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+                    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+                    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+                    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+                    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+                ];
+                let h0=0x6a09e667, h1=0xbb67ae85, h2=0x3c6ef372, h3=0xa54ff53a;
+                let h4=0x510e527f, h5=0x9b05688c, h6=0x1f83d9ab, h7=0x5be0cd19;
+                const bitLen = msgBytes.length * 8;
+                const paddedLen = Math.ceil((msgBytes.length + 9) / 64) * 64;
+                const padded = new Uint8Array(paddedLen);
+                padded.set(msgBytes);
+                padded[msgBytes.length] = 0x80;
+                const dv = new DataView(padded.buffer);
+                dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+                dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+                const w = new Int32Array(64);
+                for (let off = 0; off < paddedLen; off += 64) {
+                    for (let i = 0; i < 16; i++) w[i] = dv.getInt32(off + i * 4, false);
+                    for (let i = 16; i < 64; i++) {
+                        const s0 = ((w[i-15] >>> 7) | (w[i-15] << 25)) ^ ((w[i-15] >>> 18) | (w[i-15] << 14)) ^ (w[i-15] >>> 3);
+                        const s1 = ((w[i-2] >>> 17) | (w[i-2] << 15)) ^ ((w[i-2] >>> 19) | (w[i-2] << 13)) ^ (w[i-2] >>> 10);
+                        w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+                    }
+                    let a=h0, b=h1, c=h2, d=h3, e=h4, f=h5, g=h6, h=h7;
+                    for (let i = 0; i < 64; i++) {
+                        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+                        const ch = (e & f) ^ ((~e) & g);
+                        const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+                        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+                        const maj = (a & b) ^ (a & c) ^ (b & c);
+                        const t2 = (S0 + maj) | 0;
+                        h=g; g=f; f=e; e=(d + t1) | 0; d=c; c=b; b=a; a=(t1 + t2) | 0;
+                    }
+                    h0=(h0+a)|0; h1=(h1+b)|0; h2=(h2+c)|0; h3=(h3+d)|0;
+                    h4=(h4+e)|0; h5=(h5+f)|0; h6=(h6+g)|0; h7=(h7+h)|0;
+                }
+                const out = new Uint8Array(32);
+                const odv = new DataView(out.buffer);
+                [h0,h1,h2,h3,h4,h5,h6,h7].forEach((val, i) => odv.setUint32(i * 4, val >>> 0, false));
+                return out;
+            }
+
+            function concatBytes(...arrays) {
+                const total = arrays.reduce((s, a) => s + a.length, 0);
+                const out = new Uint8Array(total);
+                let pos = 0;
+                for (const a of arrays) { out.set(a, pos); pos += a.length; }
+                return out;
+            }
+
+            function getRandomBytesSafe(len) {
+                const arr = new Uint8Array(len);
+                if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                    window.crypto.getRandomValues(arr);
+                } else {
+                    for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 256);
+                }
+                return arr;
+            }
+
+            function deriveUniversalSyncKeyBytes(cloudToken) {
+                const enc = new TextEncoder();
+                let stateBytes = sha256Bytes(enc.encode(`velvet-cookbook-gemini-sync-v2:${String(cloudToken || '')}`));
+                for (let i = 0; i < 64; i++) {
+                    stateBytes = sha256Bytes(concatBytes(stateBytes, enc.encode(String(cloudToken || ''))));
+                }
+                return stateBytes;
+            }
+
             async function deriveGeminiSyncAesKey(cloudToken) {
                 const enc = new TextEncoder();
                 const baseKey = await window.crypto.subtle.importKey(
@@ -2666,18 +2744,28 @@
                 try {
                     const cleanKey = String(apiKey || '').trim();
                     const cleanTok = String(cloudToken || '').trim();
-                    if (!cleanKey || !cleanTok || !window.crypto || !window.crypto.subtle) return null;
-                    const aesKey = await deriveGeminiSyncAesKey(cleanTok);
-                    const iv = window.crypto.getRandomValues(new Uint8Array(12));
-                    const encrypted = await window.crypto.subtle.encrypt(
-                        { name: 'AES-GCM', iv },
-                        aesKey,
-                        new TextEncoder().encode(cleanKey)
-                    );
+                    if (!cleanKey || !cleanTok) return null;
+
+                    const keyBytes = deriveUniversalSyncKeyBytes(cleanTok);
+                    const iv = getRandomBytesSafe(16);
+                    const plain = new TextEncoder().encode(cleanKey);
+                    const ct = new Uint8Array(plain.length);
+                    let pos = 0;
+                    let counter = 0;
+                    while (pos < plain.length) {
+                        const ctrBytes = new Uint8Array([counter & 0xff, (counter >> 8) & 0xff, (counter >> 16) & 0xff, (counter >> 24) & 0xff]);
+                        const block = sha256Bytes(concatBytes(keyBytes, iv, ctrBytes));
+                        for (let i = 0; i < block.length && pos < plain.length; i++, pos++) {
+                            ct[pos] = plain[pos] ^ block[i];
+                        }
+                        counter += 1;
+                    }
+                    const mac = sha256Bytes(concatBytes(keyBytes, iv, ct, keyBytes));
                     return {
-                        v: 1,
+                        v: 2,
                         iv: bytesToBase64(iv),
-                        ct: bytesToBase64(new Uint8Array(encrypted))
+                        ct: bytesToBase64(ct),
+                        mac: bytesToBase64(mac)
                     };
                 } catch (_) {
                     return null;
@@ -2687,34 +2775,135 @@
             async function decryptGeminiKeyFromCloud(encObj, cloudToken) {
                 try {
                     const cleanTok = String(cloudToken || '').trim();
-                    if (!encObj || encObj.v !== 1 || !encObj.iv || !encObj.ct || !cleanTok || !window.crypto || !window.crypto.subtle) return null;
-                    const aesKey = await deriveGeminiSyncAesKey(cleanTok);
-                    const decrypted = await window.crypto.subtle.decrypt(
-                        { name: 'AES-GCM', iv: base64ToBytes(encObj.iv) },
-                        aesKey,
-                        base64ToBytes(encObj.ct)
-                    );
-                    return new TextDecoder().decode(decrypted).trim() || null;
+                    if (!encObj || !encObj.iv || !encObj.ct || !cleanTok) return null;
+
+                    if (encObj.v === 2) {
+                        const keyBytes = deriveUniversalSyncKeyBytes(cleanTok);
+                        const iv = base64ToBytes(encObj.iv);
+                        const ct = base64ToBytes(encObj.ct);
+                        const expectedMac = bytesToBase64(sha256Bytes(concatBytes(keyBytes, iv, ct, keyBytes)));
+                        if (!encObj.mac || encObj.mac !== expectedMac) return null;
+
+                        const plain = new Uint8Array(ct.length);
+                        let pos = 0;
+                        let counter = 0;
+                        while (pos < ct.length) {
+                            const ctrBytes = new Uint8Array([counter & 0xff, (counter >> 8) & 0xff, (counter >> 16) & 0xff, (counter >> 24) & 0xff]);
+                            const block = sha256Bytes(concatBytes(keyBytes, iv, ctrBytes));
+                            for (let i = 0; i < block.length && pos < ct.length; i++, pos++) {
+                                plain[pos] = ct[pos] ^ block[i];
+                            }
+                            counter += 1;
+                        }
+                        return new TextDecoder().decode(plain).trim() || null;
+                    }
+
+                    if (encObj.v === 1 && window.crypto && window.crypto.subtle) {
+                        const aesKey = await deriveGeminiSyncAesKey(cleanTok);
+                        const decrypted = await window.crypto.subtle.decrypt(
+                            { name: 'AES-GCM', iv: base64ToBytes(encObj.iv) },
+                            aesKey,
+                            base64ToBytes(encObj.ct)
+                        );
+                        return new TextDecoder().decode(decrypted).trim() || null;
+                    }
+                    return null;
                 } catch (_) {
                     return null;
                 }
             }
 
+            let lastKnownRemoteGeminiKeyEnc = null;
+            let lastKnownRemoteGeminiKeyTs = 0;
+
             async function applyRemoteGeminiKey(remote, cloudToken) {
-                if (!remote || typeof remote !== 'object') return;
+                if (!remote || typeof remote !== 'object') return { needsCloudBackfill: false };
                 const remoteTs = Number(remote.geminiKeyUpdatedAt) || 0;
                 const localKey = getGeminiApiKey();
                 const localTs = Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || 0;
 
                 if (remote.geminiKeyEnc && typeof remote.geminiKeyEnc === 'object') {
+                    lastKnownRemoteGeminiKeyEnc = remote.geminiKeyEnc;
+                    lastKnownRemoteGeminiKeyTs = remoteTs;
                     if (!localKey || remoteTs > localTs) {
                         const decrypted = await decryptGeminiKeyFromCloud(remote.geminiKeyEnc, cloudToken);
                         if (decrypted) {
                             setGeminiApiKey(decrypted, { fromCloud: true, updatedAt: remoteTs || Date.now(), syncCloud: false });
+                            // Upgrade legacy v1 encrypted key to universal v2 so Android APKs can always decrypt it
+                            if (remote.geminiKeyEnc.v === 1) {
+                                return { needsCloudBackfill: true };
+                            }
                         }
+                    } else if (localKey && remote.geminiKeyEnc.v === 1) {
+                        return { needsCloudBackfill: true };
                     }
                 } else if (remote.geminiKeyEnc === null && remoteTs > localTs && localKey) {
+                    lastKnownRemoteGeminiKeyEnc = null;
+                    lastKnownRemoteGeminiKeyTs = remoteTs;
                     setGeminiApiKey('', { fromCloud: true, updatedAt: remoteTs, syncCloud: false });
+                } else if (!remote.geminiKeyEnc && localKey) {
+                    // Remote cookbook does not have the API key yet — backfill it automatically!
+                    return { needsCloudBackfill: true };
+                }
+                return { needsCloudBackfill: false };
+            }
+
+            async function propagateGeminiKeyToOtherCookbooks(apiKey, updatedAt) {
+                const token = getCloudToken();
+                if (!token) return;
+                const activeGistId = (syncConfig && syncConfig.gistId) ? String(syncConfig.gistId) : '';
+                const targetGistIds = new Set();
+
+                if (accountsStore && Array.isArray(accountsStore.accounts)) {
+                    for (const acc of accountsStore.accounts) {
+                        if (acc && acc.sync && acc.sync.gistId && String(acc.sync.gistId) !== activeGistId) {
+                            targetGistIds.add(String(acc.sync.gistId));
+                        }
+                    }
+                }
+                try {
+                    const cloudGists = await listCookbookGists(token);
+                    for (const g of cloudGists) {
+                        if (g && g.id && String(g.id) !== activeGistId) {
+                            targetGistIds.add(String(g.id));
+                        }
+                    }
+                } catch (_) {}
+
+                if (targetGistIds.size === 0) return;
+
+                const enc = apiKey ? await encryptGeminiKeyForCloud(apiKey, token) : null;
+                for (const gistId of targetGistIds) {
+                    try {
+                        const remote = await fetchGistContent(token, gistId);
+                        if (!remote || typeof remote !== 'object') continue;
+                        // Skip if already synced with universal v2 key at same or newer timestamp
+                        if (enc && remote.geminiKeyEnc && remote.geminiKeyEnc.v === 2 && Number(remote.geminiKeyUpdatedAt || 0) >= Number(updatedAt || 0)) {
+                            continue;
+                        }
+                        const updatedObj = { ...remote };
+                        if (enc) {
+                            updatedObj.geminiKeyEnc = enc;
+                            updatedObj.geminiKeyUpdatedAt = updatedAt;
+                        } else {
+                            updatedObj.geminiKeyEnc = null;
+                            updatedObj.geminiKeyUpdatedAt = updatedAt;
+                        }
+                        await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+                            method: 'PATCH',
+                            cache: 'no-store',
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Accept': 'application/vnd.github+json',
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                files: {
+                                    [GIST_FILENAME]: { content: JSON.stringify(updatedObj) }
+                                }
+                            })
+                        });
+                    } catch (_) {}
                 }
             }
 
@@ -2730,10 +2919,11 @@
 
             function setGeminiApiKey(key, { fromCloud = false, updatedAt = Date.now(), syncCloud = true } = {}) {
                 const clean = String(key || '').trim();
+                const ts = Number(updatedAt) || Date.now();
                 lastWorkingGeminiModel = '';
                 if (accountsStore) {
                     accountsStore.geminiApiKey = clean;
-                    accountsStore.geminiKeyUpdatedAt = Number(updatedAt) || Date.now();
+                    accountsStore.geminiKeyUpdatedAt = ts;
                     saveAccountsStore();
                 }
                 try {
@@ -2743,6 +2933,7 @@
                 updateGeminiKeyUI();
                 if (!fromCloud && syncCloud && getCloudToken()) {
                     pushToCloud(true, false);
+                    propagateGeminiKeyToOtherCookbooks(clean, ts);
                 }
             }
 
@@ -5255,18 +5446,37 @@
 
                     if (accountsStore.activeAccountId !== targetAccountId) return;
 
+                    let localGemKey = getGeminiApiKey();
+                    let localGemTs = Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || 0;
+                    if (!localGemKey && !localGemTs && !lastKnownRemoteGeminiKeyEnc && syncConfig.gistId && !allowKeepalive) {
+                        try {
+                            const remotePeek = await fetchGistContent(token, syncConfig.gistId);
+                            if (remotePeek && accountsStore.activeAccountId === targetAccountId) {
+                                await applyRemoteGeminiKey(remotePeek, token);
+                                localGemKey = getGeminiApiKey();
+                                localGemTs = Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || 0;
+                            }
+                        } catch (_) {}
+                    }
+
                     const uploadObj = { ...state };
-                    const localGemKey = getGeminiApiKey();
-                    const localGemTs = Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || 0;
                     if (localGemKey) {
                         const enc = await encryptGeminiKeyForCloud(localGemKey, token);
                         if (enc) {
                             uploadObj.geminiKeyEnc = enc;
                             uploadObj.geminiKeyUpdatedAt = localGemTs || Date.now();
+                            lastKnownRemoteGeminiKeyEnc = enc;
+                            lastKnownRemoteGeminiKeyTs = uploadObj.geminiKeyUpdatedAt;
                         }
                     } else if (localGemTs > 0) {
                         uploadObj.geminiKeyEnc = null;
                         uploadObj.geminiKeyUpdatedAt = localGemTs;
+                        lastKnownRemoteGeminiKeyEnc = null;
+                        lastKnownRemoteGeminiKeyTs = localGemTs;
+                    } else if (lastKnownRemoteGeminiKeyEnc) {
+                        // Never let a device without a local key overwrite/erase the cloud's encrypted key
+                        uploadObj.geminiKeyEnc = lastKnownRemoteGeminiKeyEnc;
+                        uploadObj.geminiKeyUpdatedAt = lastKnownRemoteGeminiKeyTs;
                     }
 
                     const compactJson = JSON.stringify(uploadObj);
@@ -5367,8 +5577,10 @@
                     if (accountsStore.activeAccountId !== targetAccountId) return;
                     if (silent && localMutationSeq !== startSeq) return;
 
+                    let shouldBackfillGeminiKey = false;
                     if (remote) {
-                        await applyRemoteGeminiKey(remote, token);
+                        const keySyncRes = await applyRemoteGeminiKey(remote, token);
+                        shouldBackfillGeminiKey = Boolean(keySyncRes && keySyncRes.needsCloudBackfill);
                         const normalizedRemote = normalizeStateObject(remote, true);
 
                         if (silent && state.recipes.length > 0 && normalizedRemote.recipes.length === 0 && (normalizedRemote.updatedAt || 0) <= (state.updatedAt || 0)) {
@@ -5398,6 +5610,10 @@
                     lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                     lastRemoteSummary = `Synced ${state.recipes.length} ${state.recipes.length === 1 ? 'recipe' : 'recipes'} at ${lastSyncedAt}`;
                     if (notify && !silent) showToast(`Loaded ${state.recipes.length} recipes from the cloud!`);
+                    if (shouldBackfillGeminiKey && getGeminiApiKey()) {
+                        pendingCloudPush = true;
+                        propagateGeminiKeyToOtherCookbooks(getGeminiApiKey(), Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || Date.now());
+                    }
                 } catch (err) {
                     syncStatus = 'error';
                     lastSyncError = (err && err.message) ? err.message : 'Could not load from the cloud';
