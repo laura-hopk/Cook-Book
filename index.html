@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.14" />
+    <meta name="app-version" content="2026.12.04.18" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -419,6 +419,13 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
                     <span>Sync from Meal Plan</span>
+                </button>
+                <button id="btn-toggle-grocery-group" type="button" aria-pressed="false"
+                    class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    <span>Organize by Grocery Type</span>
                 </button>
                 <button id="btn-copy-groceries" type="button"
                     class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
@@ -993,40 +1000,37 @@
                 </div>
             </div>
 
-            <!-- 1. Color Theme Accordion (Open by default) -->
+            <!-- 1. Colour Theme Accordion (Open by default) -->
             <details open class="settings-accordion rounded-xl bg-obsidian/75 border border-bordeaux/70 overflow-hidden">
                 <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood whitespace-nowrap shrink-0">Colour Theme</span>
                     <div class="flex items-center gap-2 min-w-0">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Color Theme</span>
-                        <span class="text-[11px] text-mutedrose shrink-0">(21 Palettes)</span>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <span id="settings-active-theme-name" class="text-[11px] font-semibold text-blush truncate max-w-[140px]">Velvet Wine</span>
-                        <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <span id="settings-active-theme-name" class="text-[11px] font-semibold text-blush truncate max-w-[160px]">Velvet Wine</span>
+                        <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </div>
                 </summary>
                 <div class="px-3.5 pb-3.5 pt-2 border-t border-bordeaux/50 space-y-2.5">
-                    <!-- Live Active Recipe Label Colors Preview -->
+                    <!-- Live Active Recipe Label Colours Preview -->
                     <div class="px-2.5 py-2 rounded-lg bg-velvet/75 border border-bordeaux/60 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-[11px] font-bold text-mutedrose">Active Recipe Label Colors:</span>
+                            <span class="text-[11px] font-bold text-mutedrose">Active Recipe Label Colours:</span>
                             <div id="active-meal-colors-preview" class="flex flex-wrap gap-1"></div>
                         </div>
-                        <span class="text-[10px] text-mutedrose">Each theme includes 5 meal colors</span>
+                        <span class="text-[10px] text-mutedrose">Each theme includes 5 meal colours</span>
                     </div>
 
                     <div id="theme-options-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
                 </div>
             </details>
 
-            <!-- 2. App Icon Color & Favicon Accordion -->
+            <!-- 2. App Icon Colour & Favicon Accordion -->
             <details class="settings-accordion rounded-xl bg-obsidian/75 border border-bordeaux/70 overflow-hidden">
                 <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <img id="settings-summary-icon-thumb" src="" alt="" class="w-6 h-6 rounded-lg border border-bordeaux/80 shrink-0" />
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood truncate">App Icon Color &amp; Favicon</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood truncate">App Icon Colour &amp; Favicon</span>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <span id="settings-summary-icon-name" class="text-[11px] font-semibold text-mutedrose truncate max-w-[140px]">Auto</span>
@@ -1041,11 +1045,11 @@
                             <img id="settings-icon-preview" src="" alt="Theme App Icon Preview" class="w-11 h-11 rounded-2xl border border-bordeaux shadow-card shrink-0" />
                             <div class="space-y-0.5 min-w-0">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-extrabold text-blush truncate">App Icon Color &amp; Favicon</span>
+                                    <span class="text-xs font-extrabold text-blush truncate">App Icon Colour &amp; Favicon</span>
                                     <img id="settings-favicon-preview" src="" alt="Favicon" class="w-4 h-4 rounded shrink-0" />
                                 </div>
                                 <p id="settings-native-status" class="text-[11px] text-mutedrose leading-snug">
-                                    Pick any built-in icon color below — works on Android without rebuilding
+                                    Pick any built-in icon colour below — works on Android without rebuilding
                                 </p>
                             </div>
                         </div>
@@ -1061,10 +1065,10 @@
                         </div>
                     </div>
 
-                    <!-- Built-In App Icon Color Selector (21 icons + Auto) -->
+                    <!-- Built-In App Icon Colour Selector (21 icons + Auto) -->
                     <div class="pt-2.5 border-t border-bordeaux/50 space-y-2">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="text-[11px] font-bold text-rosewood">Choose Home Screen Icon Color</span>
+                            <span class="text-[11px] font-bold text-rosewood">Choose Home Screen Icon Colour</span>
                             <div class="flex items-center gap-2">
                                 <span id="settings-icon-active-label" class="text-[11px] text-mutedrose">Auto</span>
                                 <button id="btn-app-icon-auto" type="button"
@@ -1139,7 +1143,7 @@
                 <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</span>
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.14</span>
+                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.18</span>
                         <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
@@ -1381,7 +1385,11 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.14';
+            const APP_VERSION = '2026.12.04.18';
+            const GROCERY_GROUP_PREF_KEY = 'velvet_macro_grocery_group_by_type_v1';
+            let groceryGroupByType = (() => {
+                try { return localStorage.getItem(GROCERY_GROUP_PREF_KEY) === 'true'; } catch (_) { return false; }
+            })();
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -1894,19 +1902,26 @@
                 s = s.replace(/^of\s+/i, '').trim();
                 // Remove trailing prep notes after comma or semicolon
                 s = s.replace(/\s*[,;]\s*(halved|quartered|diced|chopped|finely|coarsely|minced|sliced|shredded|grated|peeled|cored|seeded|crushed|melted|softened|beaten|whisked|drained|rinsed|cooked|toasted|roasted|baked|cut\b|divided|to taste|optional|for\s+serving|for\s+garnish|for\s+dusting|at room temp).*$/i, '').trim();
-                // Remove leading non-essential modifiers
-                s = s.replace(/^(?:fresh\s+or\s+thawed|warm\s+or\s+cold|cold\s+or\s+warm|fresh|frozen|thawed|cold|warm|hot|measured|whole|large|medium|small|raw|cooked|boneless\s+skinless|boneless|skinless|lean|ripe|optional)\s+/i, '').trim();
-                // Second pass for stacked modifiers like "medium red" or "large whole"
-                s = s.replace(/^(?:whole|large|medium|small|measured|cold|warm|fresh|frozen|thawed|chopped|diced|sliced|shredded|minced|peeled)\s+/i, '').trim();
+                // Remove leading non-essential modifiers (stacked up to 3 times for phrases like "0% plain", "fresh whole", "hot tap")
+                const modRe = /^(?:fresh\s+or\s+thawed|warm\s+or\s+cold|cold\s+or\s+warm|boneless\s+skinless|fat[-\s]?free|non[-\s]?fat|low[-\s]?fat|reduced[-\s]?fat|sugar[-\s]?free|extra[-\s]?virgin|\d+(?:\.\d+)?%\s*(?:m\.?f\.?)?|fresh|frozen|thawed|cold|warm|hot|tap|measured|whole|large|medium|small|raw|cooked|boneless|skinless|lean|ripe|optional|plain|light|lite|dry|organic)\s+/i;
+                for (let pass = 0; pass < 3; pass++) {
+                    const next = s.replace(modRe, '').trim();
+                    if (next === s || !next) break;
+                    s = next;
+                }
+                // Remove leading "chopped/diced/sliced/..." prep words
+                s = s.replace(/^(?:chopped|diced|sliced|shredded|minced|peeled|grated|crumbled|liquid)\s+/i, '').trim();
                 // Remove trailing cut-shape words
                 s = s.replace(/\s+(?:chunks|wedges|cubes|strips|halves)$/i, '').trim();
                 // Clean stray trailing punctuation
                 s = s.replace(/[-–—,:;]+$/g, '').trim();
 
-                // Normalize verbose protein powder variants into a unified grocery staple
+                // Normalize common grocery staples so variants automatically consolidate
                 const lc = s.toLowerCase();
                 if (lc.includes('protein powder') && (lc.includes('whey') || lc.includes('unflavored') || lc.includes('vanilla') || lc.includes('chocolate'))) {
                     s = 'protein powder';
+                } else if (/\bgreek\s+yogh?urt\b/.test(lc)) {
+                    s = 'Greek yoghurt';
                 }
 
                 if (!s) return '';
@@ -1915,6 +1930,8 @@
 
             function canonicalizeGroceryKey(simplifiedLabel) {
                 let k = normalizeGroceryKey(simplifiedLabel);
+                // Normalize UK/US spelling variants so they consolidate automatically
+                k = k.replace(/\byoghurt\b/g, 'yogurt');
                 // Strip leading articles and standardize simple plurals so "egg" & "eggs", "tomato" & "tomatoes" merge
                 k = k.replace(/^(?:a|an|the)\s+/, '');
                 if (k.length > 4 && k.endsWith('ies')) {
@@ -1927,14 +1944,8 @@
                 return k.trim();
             }
 
-            function parseIngredientForGrocery(rawLine) {
-                let text = String(rawLine || '').trim();
-                if (!text) return null;
-
-                // Strip bullets and "Optional dip:" prefixes
-                text = text.replace(/^[•*\-–—]\s*/, '').replace(/^optional(?:\s+\w+)?:\s*/i, '').trim();
-                // Remove parenthetical notes e.g. "(~90 kcal / 7g protein per slice)", "(or water)"
-                text = text.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+            function parseSingleIngredientPart(partText) {
+                let text = String(partText || '').trim();
                 if (!text) return null;
 
                 let min = null;
@@ -1967,7 +1978,6 @@
                             if (unitMatch) {
                                 const rawUnit = unitMatch[1].toLowerCase();
                                 const mapped = GROCERY_UNIT_ALIASES[rawUnit];
-                                // Avoid treating single-letter "a" or "c" unless it's clearly a unit before another word
                                 if (mapped && (rawUnit !== 'c' || unitMatch[2].trim().length > 0)) {
                                     unit = mapped;
                                     rest = unitMatch[2].trim();
@@ -1977,7 +1987,6 @@
                     }
                 }
 
-                // If stripping quantity left empty text, fall back to original text without parens
                 const simplified = simplifyIngredientName(rest || text);
                 if (!simplified) return null;
                 const key = canonicalizeGroceryKey(simplified) || normalizeGroceryKey(simplified);
@@ -1987,6 +1996,53 @@
                     label: simplified,
                     amount: min !== null ? { min, max: max !== null ? max : min, unit } : null
                 };
+            }
+
+            // Splits compound ingredient lines (e.g. "Greek yogurt + ranch seasoning" or "Salt, garlic powder, paprika")
+            // into clean consolidated grocery staples
+            function parseIngredientsForGrocery(rawLine) {
+                let text = String(rawLine || '').trim();
+                if (!text) return [];
+
+                // Strip bullets and "Optional dip:" prefixes
+                text = text.replace(/^[•*\-–—]\s*/, '').replace(/^optional(?:\s+\w+)?:\s*/i, '').trim();
+                // Remove parenthetical notes e.g. "(~90 kcal / 7g protein per slice)", "(or water)"
+                text = text.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+                if (!text) return [];
+
+                // 1. Split on "+" (e.g. "1/4 cup Greek yogurt + dry ranch seasoning")
+                const plusParts = text.split(/\s*\+\s*/).map(p => p.trim()).filter(Boolean);
+                const expandedParts = [];
+                const prepCommaRe = /\s*,\s*(halved|quartered|diced|chopped|finely|coarsely|minced|sliced|shredded|grated|peeled|cored|seeded|crushed|melted|softened|beaten|whisked|drained|rinsed|cooked|toasted|roasted|baked|cut\b|divided|to taste|optional|for\s+serving|for\s+garnish|for\s+dusting|at room temp).*$/i;
+
+                plusParts.forEach(part => {
+                    const withoutPrep = part.replace(prepCommaRe, '').trim();
+                    if (withoutPrep.includes(',')) {
+                        const pieces = withoutPrep.split(/\s*,\s*/).map(s => s.trim()).filter(Boolean);
+                        // Split comma-separated seasoning/ingredient lists when each piece is short (1–3 words)
+                        if (pieces.length >= 2 && pieces.every(p => p.split(/\s+/).length <= 3)) {
+                            pieces.forEach(p => expandedParts.push(p));
+                            return;
+                        }
+                    }
+                    expandedParts.push(part);
+                });
+
+                const results = [];
+                const seenKeys = new Set();
+                expandedParts.forEach(part => {
+                    const parsed = parseSingleIngredientPart(part);
+                    if (parsed && !seenKeys.has(parsed.key)) {
+                        seenKeys.add(parsed.key);
+                        results.push(parsed);
+                    }
+                });
+                return results;
+            }
+
+            function parseIngredientForGrocery(rawLine) {
+                const items = parseIngredientsForGrocery(rawLine);
+                return items.length > 0 ? items[0] : null;
             }
 
             function formatPrettyNumber(val) {
@@ -2210,29 +2266,29 @@
                             const rec = recipeById.get(id);
                             if (!rec || !Array.isArray(rec.ingredients)) return;
                             rec.ingredients.forEach(raw => {
-                                const parsed = parseIngredientForGrocery(raw);
-                                if (!parsed) return;
-                                if (!map.has(parsed.key)) {
-                                    map.set(parsed.key, {
-                                        id: makeGroceryId(),
-                                        key: parsed.key,
-                                        label: parsed.label,
-                                        count: 1,
-                                        weekCount: 1,
-                                        manualCount: 0,
-                                        weekAmounts: parsed.amount ? [parsed.amount] : [],
-                                        manualAmounts: [],
-                                        checked: checkedSet.has(parsed.key),
-                                        updatedAt: 0,
-                                        sources: [rec.title]
-                                    });
-                                } else {
-                                    const entry = map.get(parsed.key);
-                                    entry.weekCount += 1;
-                                    entry.count = entry.weekCount + entry.manualCount;
-                                    if (parsed.amount) entry.weekAmounts.push(parsed.amount);
-                                    if (!entry.sources.includes(rec.title)) entry.sources.push(rec.title);
-                                }
+                                parseIngredientsForGrocery(raw).forEach(parsed => {
+                                    if (!map.has(parsed.key)) {
+                                        map.set(parsed.key, {
+                                            id: makeGroceryId(),
+                                            key: parsed.key,
+                                            label: parsed.label,
+                                            count: 1,
+                                            weekCount: 1,
+                                            manualCount: 0,
+                                            weekAmounts: parsed.amount ? [parsed.amount] : [],
+                                            manualAmounts: [],
+                                            checked: checkedSet.has(parsed.key),
+                                            updatedAt: 0,
+                                            sources: [rec.title]
+                                        });
+                                    } else {
+                                        const entry = map.get(parsed.key);
+                                        entry.weekCount += 1;
+                                        entry.count = entry.weekCount + entry.manualCount;
+                                        if (parsed.amount) entry.weekAmounts.push(parsed.amount);
+                                        if (!entry.sources.includes(rec.title)) entry.sources.push(rec.title);
+                                    }
+                                });
                             });
                         });
                     });
@@ -2241,29 +2297,29 @@
                 if (Array.isArray(legacyCustom)) {
                     legacyCustom.forEach(raw => {
                         const rawStr = String(typeof raw === 'string' ? raw : ((raw && (raw.label || raw.text)) || '')).trim();
-                        const parsed = parseIngredientForGrocery(rawStr);
-                        if (!parsed) return;
-                        if (map.has(parsed.key)) {
-                            const entry = map.get(parsed.key);
-                            entry.manualCount += 1;
-                            entry.count = entry.weekCount + entry.manualCount;
-                            if (parsed.amount) entry.manualAmounts.push(parsed.amount);
-                            if (!entry.sources.includes('Custom')) entry.sources.push('Custom');
-                        } else {
-                            map.set(parsed.key, {
-                                id: makeGroceryId(),
-                                key: parsed.key,
-                                label: parsed.label,
-                                count: 1,
-                                weekCount: 0,
-                                manualCount: 1,
-                                weekAmounts: [],
-                                manualAmounts: parsed.amount ? [parsed.amount] : [],
-                                checked: checkedSet.has(parsed.key),
-                                updatedAt: 0,
-                                sources: ['Custom']
-                            });
-                        }
+                        parseIngredientsForGrocery(rawStr).forEach(parsed => {
+                            if (map.has(parsed.key)) {
+                                const entry = map.get(parsed.key);
+                                entry.manualCount += 1;
+                                entry.count = entry.weekCount + entry.manualCount;
+                                if (parsed.amount) entry.manualAmounts.push(parsed.amount);
+                                if (!entry.sources.includes('Custom')) entry.sources.push('Custom');
+                            } else {
+                                map.set(parsed.key, {
+                                    id: makeGroceryId(),
+                                    key: parsed.key,
+                                    label: parsed.label,
+                                    count: 1,
+                                    weekCount: 0,
+                                    manualCount: 1,
+                                    weekAmounts: [],
+                                    manualAmounts: parsed.amount ? [parsed.amount] : [],
+                                    checked: checkedSet.has(parsed.key),
+                                    updatedAt: 0,
+                                    sources: ['Custom']
+                                });
+                            }
+                        });
                     });
                 }
 
@@ -2278,52 +2334,56 @@
                     const rawLabel = String(item.label || item.text || '').trim();
                     if (!rawLabel) return;
 
-                    const hasStructuredAmounts = Array.isArray(item.weekAmounts) || Array.isArray(item.manualAmounts);
-                    const parsed = parseIngredientForGrocery(rawLabel);
-                    const key = hasStructuredAmounts
-                        ? (canonicalizeGroceryKey(item.key || rawLabel) || normalizeGroceryKey(item.key || rawLabel))
-                        : (parsed ? parsed.key : normalizeGroceryKey(item.key || rawLabel));
-                    const label = hasStructuredAmounts ? rawLabel : (parsed ? parsed.label : rawLabel);
-                    if (!key || !label) return;
+                    const parsedParts = parseIngredientsForGrocery(rawLabel);
+                    const entries = parsedParts.length > 0
+                        ? parsedParts
+                        : [{ key: canonicalizeGroceryKey(item.key || rawLabel) || normalizeGroceryKey(item.key || rawLabel), label: rawLabel, amount: null }];
 
                     const weekCount = Math.max(0, Number(item.weekCount) || 0);
                     const rawManual = Math.max(0, Number(item.manualCount) || 0);
                     const total = Math.max(1, Number(item.count) || (weekCount + rawManual) || 1);
                     const manualCount = (weekCount + rawManual > 0) ? rawManual : total;
                     const sources = Array.isArray(item.sources) ? item.sources.filter(Boolean) : [];
+                    const isSplit = entries.length > 1;
 
-                    let weekAmounts = Array.isArray(item.weekAmounts) ? item.weekAmounts.filter(Boolean) : [];
-                    let manualAmounts = Array.isArray(item.manualAmounts) ? item.manualAmounts.filter(Boolean) : [];
-                    if (!hasStructuredAmounts && parsed && parsed.amount) {
-                        for (let i = 0; i < weekCount; i++) weekAmounts.push({ ...parsed.amount });
-                        for (let i = 0; i < manualCount; i++) manualAmounts.push({ ...parsed.amount });
-                    }
+                    entries.forEach((part, idx) => {
+                        const key = part.key;
+                        const label = part.label;
+                        if (!key || !label) return;
 
-                    if (!seen.has(key)) {
-                        seen.set(key, {
-                            id: item.id || makeGroceryId(),
-                            key,
-                            label,
-                            count: Math.max(1, weekCount + manualCount),
-                            weekCount,
-                            manualCount,
-                            weekAmounts,
-                            manualAmounts,
-                            checked: !!item.checked,
-                            updatedAt: Number(item.updatedAt) || 0,
-                            sources
-                        });
-                    } else {
-                        const ex = seen.get(key);
-                        ex.weekCount += weekCount;
-                        ex.manualCount += manualCount;
-                        ex.count = Math.max(1, ex.weekCount + ex.manualCount);
-                        ex.weekAmounts.push(...weekAmounts);
-                        ex.manualAmounts.push(...manualAmounts);
-                        ex.checked = ex.checked && !!item.checked;
-                        ex.updatedAt = Math.max(ex.updatedAt, Number(item.updatedAt) || 0);
-                        sources.forEach(s => { if (!ex.sources.includes(s)) ex.sources.push(s); });
-                    }
+                        let weekAmounts = (!isSplit && Array.isArray(item.weekAmounts)) ? item.weekAmounts.filter(Boolean) : [];
+                        let manualAmounts = (!isSplit && Array.isArray(item.manualAmounts)) ? item.manualAmounts.filter(Boolean) : [];
+                        if (weekAmounts.length === 0 && manualAmounts.length === 0 && part.amount) {
+                            for (let i = 0; i < weekCount; i++) weekAmounts.push({ ...part.amount });
+                            for (let i = 0; i < manualCount; i++) manualAmounts.push({ ...part.amount });
+                        }
+
+                        if (!seen.has(key)) {
+                            seen.set(key, {
+                                id: (idx === 0 && item.id) ? item.id : makeGroceryId(),
+                                key,
+                                label,
+                                count: Math.max(1, weekCount + manualCount),
+                                weekCount,
+                                manualCount,
+                                weekAmounts,
+                                manualAmounts,
+                                checked: !!item.checked,
+                                updatedAt: Number(item.updatedAt) || 0,
+                                sources: [...sources]
+                            });
+                        } else {
+                            const ex = seen.get(key);
+                            ex.weekCount += weekCount;
+                            ex.manualCount += manualCount;
+                            ex.count = Math.max(1, ex.weekCount + ex.manualCount);
+                            ex.weekAmounts.push(...weekAmounts);
+                            ex.manualAmounts.push(...manualAmounts);
+                            ex.checked = ex.checked && !!item.checked;
+                            ex.updatedAt = Math.max(ex.updatedAt, Number(item.updatedAt) || 0);
+                            sources.forEach(s => { if (!ex.sources.includes(s)) ex.sources.push(s); });
+                        }
+                    });
                 });
                 return Array.from(seen.values());
             }
@@ -3135,13 +3195,14 @@
                     showToast('Could not generate icon');
                     return;
                 }
+                const safeName = `cookbook_icon_${iconTheme.id.replace(/-/g, '_')}.png`;
                 const a = document.createElement('a');
                 a.href = pngUrl;
-                a.download = `cookbook-icon-${iconTheme.id}.png`;
+                a.download = safeName;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
-                showToast(`Saved cookbook-icon-${iconTheme.id}.png`);
+                showToast(`Saved ${safeName}`);
             }
 
             async function downloadAllThemeIconsZip() {
@@ -3153,8 +3214,9 @@
                     for (const theme of bundledThemes) {
                         const pngUrl = await renderThemeIconPngDataUrl(theme, 512);
                         if (pngUrl) {
+                            const safeId = theme.id.replace(/-/g, '_');
                             files.push({
-                                name: `theme-icons/cookbook-icon-${theme.id}.png`,
+                                name: `theme-icons/cookbook_icon_${safeId}.png`,
                                 bytes: dataUrlToUint8Array(pngUrl)
                             });
                         }
@@ -3760,40 +3822,40 @@
                 let addedCount = 0;
 
                 lines.forEach(raw => {
-                    const parsed = parseIngredientForGrocery(raw);
-                    if (!parsed) return;
-                    delete state.deletedGroceryKeys[parsed.key];
+                    parseIngredientsForGrocery(raw).forEach(parsed => {
+                        delete state.deletedGroceryKeys[parsed.key];
 
-                    if (byKey.has(parsed.key)) {
-                        const existing = byKey.get(parsed.key);
-                        if (!Array.isArray(existing.manualAmounts)) existing.manualAmounts = [];
-                        if (!Array.isArray(existing.weekAmounts)) existing.weekAmounts = [];
-                        existing.manualCount = (Number(existing.manualCount) || 0) + 1;
-                        existing.count = Math.max(1, (Number(existing.weekCount) || 0) + existing.manualCount);
-                        if (parsed.amount) existing.manualAmounts.push(parsed.amount);
-                        existing.checked = false;
-                        existing.updatedAt = now;
-                        if (sourceTitle && !existing.sources.includes(sourceTitle)) {
-                            existing.sources.push(sourceTitle);
+                        if (byKey.has(parsed.key)) {
+                            const existing = byKey.get(parsed.key);
+                            if (!Array.isArray(existing.manualAmounts)) existing.manualAmounts = [];
+                            if (!Array.isArray(existing.weekAmounts)) existing.weekAmounts = [];
+                            existing.manualCount = (Number(existing.manualCount) || 0) + 1;
+                            existing.count = Math.max(1, (Number(existing.weekCount) || 0) + existing.manualCount);
+                            if (parsed.amount) existing.manualAmounts.push(parsed.amount);
+                            existing.checked = false;
+                            existing.updatedAt = now;
+                            if (sourceTitle && !existing.sources.includes(sourceTitle)) {
+                                existing.sources.push(sourceTitle);
+                            }
+                        } else {
+                            const entry = {
+                                id: makeGroceryId(),
+                                key: parsed.key,
+                                label: parsed.label,
+                                count: 1,
+                                weekCount: 0,
+                                manualCount: 1,
+                                weekAmounts: [],
+                                manualAmounts: parsed.amount ? [parsed.amount] : [],
+                                checked: false,
+                                updatedAt: now,
+                                sources: sourceTitle ? [sourceTitle] : []
+                            };
+                            state.groceryItems.push(entry);
+                            byKey.set(parsed.key, entry);
                         }
-                    } else {
-                        const entry = {
-                            id: makeGroceryId(),
-                            key: parsed.key,
-                            label: parsed.label,
-                            count: 1,
-                            weekCount: 0,
-                            manualCount: 1,
-                            weekAmounts: [],
-                            manualAmounts: parsed.amount ? [parsed.amount] : [],
-                            checked: false,
-                            updatedAt: now,
-                            sources: sourceTitle ? [sourceTitle] : []
-                        };
-                        state.groceryItems.push(entry);
-                        byKey.set(parsed.key, entry);
-                    }
-                    addedCount += 1;
+                        addedCount += 1;
+                    });
                 });
 
                 return addedCount;
@@ -3823,21 +3885,21 @@
                             const rec = recipeById.get(id);
                             if (!rec || !Array.isArray(rec.ingredients)) return;
                             rec.ingredients.forEach(raw => {
-                                const parsed = parseIngredientForGrocery(raw);
-                                if (!parsed) return;
-                                if (!weekMap.has(parsed.key)) {
-                                    weekMap.set(parsed.key, {
-                                        label: parsed.label,
-                                        count: 1,
-                                        amounts: parsed.amount ? [parsed.amount] : [],
-                                        sources: [rec.title]
-                                    });
-                                } else {
-                                    const entry = weekMap.get(parsed.key);
-                                    entry.count += 1;
-                                    if (parsed.amount) entry.amounts.push(parsed.amount);
-                                    if (!entry.sources.includes(rec.title)) entry.sources.push(rec.title);
-                                }
+                                parseIngredientsForGrocery(raw).forEach(parsed => {
+                                    if (!weekMap.has(parsed.key)) {
+                                        weekMap.set(parsed.key, {
+                                            label: parsed.label,
+                                            count: 1,
+                                            amounts: parsed.amount ? [parsed.amount] : [],
+                                            sources: [rec.title]
+                                        });
+                                    } else {
+                                        const entry = weekMap.get(parsed.key);
+                                        entry.count += 1;
+                                        if (parsed.amount) entry.amounts.push(parsed.amount);
+                                        if (!entry.sources.includes(rec.title)) entry.sources.push(rec.title);
+                                    }
+                                });
                             });
                         });
                     });
@@ -3906,12 +3968,133 @@
 
                 saveState();
                 renderGroceriesView();
-                if (notify) showToast(`Synced ${weekMap.size} simplified ${weekMap.size === 1 ? 'ingredient' : 'ingredients'} from your Weekly Plan!`);
+                if (notify) showToast(`Synced ${weekMap.size} consolidated ${weekMap.size === 1 ? 'ingredient' : 'ingredients'} from your Meal Plan!`);
+            }
+
+            const GROCERY_CATEGORIES = [
+                { id: 'produce', label: 'Produce' },
+                { id: 'protein', label: 'Meat & Seafood' },
+                { id: 'dairy', label: 'Dairy & Eggs' },
+                { id: 'bakery', label: 'Bakery & Bread' },
+                { id: 'spices', label: 'Spices & Seasonings' },
+                { id: 'condiments', label: 'Condiments, Oils & Sauces' },
+                { id: 'pantry', label: 'Pantry & Dry Goods' },
+                { id: 'beverages', label: 'Beverages & Coffee' },
+                { id: 'frozen', label: 'Frozen' },
+                { id: 'other', label: 'Other' }
+            ];
+
+            function classifyGroceryItem(label) {
+                const s = String(label || '').toLowerCase();
+
+                // 1. Spices & Seasonings (check before Produce so "garlic powder" / "pepper" don't match fresh garlic / bell pepper)
+                if (/\b(salt|sea salt|kosher salt|black pepper|white pepper|cracked pepper|cayenne|red pepper flakes|chili flakes|garlic powder|onion powder|ginger powder|chili powder|paprika|smoked paprika|cinnamon|cumin|oregano|dried basil|basil\/oregano|thyme|rosemary|sage|nutmeg|cloves?|allspice|turmeric|curry powder|cardamom|coriander|fennel|mustard powder|bay lea|seasoning|spices?|vanilla extract|almond extract|extract|baking powder|baking soda|yeast|cocoa powder|italian herb|everything bagel|ranch|taco mix|cajun|garam masala)\b/.test(s) || /^pepper$/.test(s.trim())) {
+                    return 'spices';
+                }
+
+                // 2. Plant milks & creamers first (so "almond milk" / "oat milk" go to Dairy & Eggs, not Pantry)
+                if (/\b(almond milk|oat milk|soy milk|coconut milk|cashew milk|creamer)\b/.test(s)) {
+                    return 'dairy';
+                }
+
+                // 3. Condiments, Oils & Sauces (check before Pantry/Dairy so "peanut butter", "olive oil", "almond butter" match here)
+                if (/\b(olive oil|avocado oil|vegetable oil|canola oil|sesame oil|coconut oil|cooking spray|spray oil|oil|vinegar|soy sauce|tamari|teriyaki|hot sauce|sriracha|salsa|marinara|pasta sauce|tomato sauce|tomato paste|ketchup|mustard|mayo|mayonnaise|dressing|vinaigrette|bbq|barbecue|buffalo sauce|pesto|tahini|hummus|guacamole|nutella|peanut butter|almond butter|cashew butter|pb2|jam|jelly|preserves|maple syrup|syrup|honey|agave|molasses|worcestershire|fish sauce|oyster sauce|hoisin|gochujang|miso|relish|pickles?|capers?|olives?|sauce|glaze|dip)\b/.test(s)) {
+                    return 'condiments';
+                }
+
+                // 4. Pantry & Dry Goods (check stock/broth & protein powder before Meat/Dairy)
+                if (/\b(stock|broth|bouillon|protein powder|whey|casein|collagen|creatine|oats?|oatmeal|rice|quinoa|pasta|noodles?|spaghetti|penne|macaroni|couscous|farro|barley|flour|sugar|sweetener|stevia|monk fruit|erythritol|cornstarch|black beans?|kidney beans?|pinto beans?|cannellini|chickpeas?|garbanzo|lentils?|tofu|tempeh|granola|cereal|crackers?|chips?|pretzels?|popcorn|chocolate chips?|raisins?|dates?|chia|flax|hemp|almonds?|walnuts?|pecans?|cashews?|peanuts?|pistachios?|sunflower seeds?|pumpkin seeds?|sesame seeds?|coconut flakes?|gelatin|pudding mix)\b/.test(s)) {
+                    return 'pantry';
+                }
+
+                // 5. Bakery & Bread
+                if (/\b(bread|breadcrumbs?|panko|croutons?|toast|buns?|rolls?|bagels?|english muffins?|tortillas?|wraps?|pita|naan|flatbread|croissants?|brioche|sourdough|baguette|biscuits?|muffins?|waffles?|pancakes?|pizza crust|pie crust)\b/.test(s)) {
+                    return 'bakery';
+                }
+
+                // 6. Beverages & Coffee
+                if (/\b(coffee|espresso|nescaf[eé]|tea|matcha|water|sparkling|seltzer|soda|juice|lemonade|kombucha|energy drink|ice)\b/.test(s) && !/\b(ice cream|watermelon|iceberg)\b/.test(s)) {
+                    return 'beverages';
+                }
+
+                // 7. Frozen
+                if (/\b(frozen|ice cream|sorbet|gelato|popsicles?)\b/.test(s)) {
+                    return 'frozen';
+                }
+
+                // 8. Dairy & Eggs
+                if (/\b(eggs?|egg whites?|milk|cream|butter|margarine|ghee|yogh?urt|cheese|cheddar|mozzarella|parmesan|feta|ricotta|cottage cheese|cream cheese|gouda|brie|swiss|provolone|monterey|colby|sour cream|buttermilk|half and half|kefir|whipped)\b/.test(s)) {
+                    return 'dairy';
+                }
+
+                // 9. Meat & Seafood
+                if (/\b(chicken|turkey|beef|steak|pork|bacon|ham|sausage|lamb|veal|duck|salmon|tuna|shrimp|prawns?|cod|tilapia|halibut|mahi|trout|crab|lobster|scallops?|clams?|mussels?|fish|jerky|pepperoni|salami|prosciutto|deli|meatballs?|burgers?|patties?|patty|tenderloin|sirloin|ribeye|brisket|ground meat|chorizo)\b/.test(s)) {
+                    return 'protein';
+                }
+
+                // 10. Produce
+                if (/\b(tomato|tomatoes|onion|onions|scallions?|shallots?|leeks?|garlic|potato|potatoes|sweet potato|yams?|berr(?:y|ies)|strawberr|blueberr|raspberr|blackberr|bananas?|apples?|oranges?|lemons?|limes?|avocados?|spinach|lettuce|kale|arugula|broccoli|cauliflower|carrots?|celery|cucumbers?|bell pepper|jalape[nñ]o|serrano|poblano|habanero|sweet pepper|zucchini|mushrooms?|corn|peas|green beans?|edamame|cabbage|ginger|cilantro|parsley|basil|mint|dill|chives?|squash|asparagus|radish|grapes?|peach|peaches|pears?|mango|pineapple|melon|watermelon|cherr(?:y|ies)|plums?|kiwi|figs?|pomegranate|beets?|eggplant|bok choy|greens|salad|slaw|herbs?|brussels|artichoke|fennel bulb)\b/.test(s)) {
+                    return 'produce';
+                }
+
+                return 'other';
+            }
+
+            function updateGroceryGroupButtonUI() {
+                const btn = document.getElementById('btn-toggle-grocery-group');
+                if (!btn) return;
+                btn.setAttribute('aria-pressed', groceryGroupByType ? 'true' : 'false');
+                btn.className = `min-h-[36px] px-3 py-1.5 rounded-xl border text-xs transition flex items-center gap-1.5 ${
+                    groceryGroupByType
+                        ? 'bg-crimson text-blush border-rosewood/60 font-bold shadow-card'
+                        : 'bg-velvet hover:bg-merlot/70 border-bordeaux text-blush font-semibold'
+                }`;
+            }
+
+            function renderGroceryItemRowHtml(item, compact = false) {
+                const countNum = Math.max(1, Number(item.count) || 1);
+                const countBadge = `x${countNum}`;
+
+                const wrapperClass = compact
+                    ? `px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition ${item.checked ? 'opacity-60' : ''}`
+                    : `p-3 rounded-xl bg-velvet border ${item.checked ? 'border-bordeaux/40 opacity-65' : 'border-bordeaux/80'} flex items-center justify-between gap-2.5 transition`;
+
+                return `
+                    <div class="${wrapperClass}">
+                        <label class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
+                            <input type="checkbox" data-toggle-grocery-id="${escapeHtml(item.id)}" ${item.checked ? 'checked' : ''}
+                                class="w-4 h-4 rounded border-bordeaux bg-obsidian text-crimson shrink-0 cursor-pointer" />
+                            <span class="flex items-center gap-2 flex-wrap min-w-0 flex-1">
+                                <span class="text-sm font-bold break-words ${item.checked ? 'line-through text-mutedrose' : 'text-blush'}">
+                                    ${escapeHtml(item.label)}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-merlot/70 border border-rosewood/30 text-[11px] font-extrabold text-blush shrink-0">${escapeHtml(countBadge)}</span>
+                            </span>
+                        </label>
+                        <button type="button" data-delete-grocery-id="${escapeHtml(item.id)}" aria-label="Remove item"
+                            class="w-7 h-7 rounded-lg bg-obsidian/80 hover:bg-crimson/40 border border-bordeaux text-xs text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
+                            ✕
+                        </button>
+                    </div>
+                `;
             }
 
             function renderGroceriesView() {
                 const container = document.getElementById('grocery-list-container');
                 const pill = document.getElementById('grocery-summary-pill');
+                updateGroceryGroupButtonUI();
+
+                // Automatically consolidate any duplicate or compound items on render
+                if (Array.isArray(state.groceryItems) && state.groceryItems.length > 0) {
+                    const beforeSig = state.groceryItems.map(i => `${i.key}:${i.label}:${i.count}`).join('|');
+                    const consolidated = normalizeGroceryItems(state.groceryItems);
+                    const afterSig = consolidated.map(i => `${i.key}:${i.label}:${i.count}`).join('|');
+                    if (beforeSig !== afterSig) {
+                        state.groceryItems = consolidated;
+                        saveState(true);
+                    }
+                }
+
                 updateGroceryBadge();
                 if (!container) return;
 
@@ -3926,49 +4109,55 @@
                 }
 
                 if (items.length === 0) {
+                    container.className = 'space-y-2';
                     container.innerHTML = `
                         <div class="text-center py-12 px-4 rounded-2xl bg-velvet/60 border border-bordeaux/50 space-y-1">
                             <p class="text-sm font-bold text-blush">Your grocery list is empty</p>
-                            <p class="text-xs text-mutedrose">Tap <strong>+ Shop</strong> on any recipe, hit <strong>Sync from Week</strong>, or add an item above.</p>
+                            <p class="text-xs text-mutedrose">Tap <strong>+ Shop</strong> on any recipe, hit <strong>Sync from Meal Plan</strong>, or add an item above.</p>
                         </div>
                     `;
                     return;
                 }
 
-                const sorted = [...items].sort((a, b) => {
+                const sortItems = list => [...list].sort((a, b) => {
                     const chk = Number(a.checked) - Number(b.checked);
                     if (chk !== 0) return chk;
                     return (a.label || '').localeCompare(b.label || '');
                 });
-                container.innerHTML = sorted.map(item => {
-                    const amountBadge = formatGroceryAmountBadge(item);
-                    const usesLabel = item.count > 1 ? `Used ${item.count}×` : '';
-                    const sourcesList = (item.sources || []).slice(0, 2).join(', ');
-                    const extraSources = (item.sources || []).length > 2 ? ` +${item.sources.length - 2} more` : '';
-                    const metaText = [usesLabel, sourcesList ? `${sourcesList}${extraSources}` : ''].filter(Boolean).join(' · ');
 
-                    return `
-                        <div class="p-3 rounded-xl bg-velvet border ${item.checked ? 'border-bordeaux/40 opacity-65' : 'border-bordeaux/80'} flex items-start justify-between gap-2.5 transition">
-                            <label class="flex items-start gap-3 flex-1 min-w-0 cursor-pointer">
-                                <input type="checkbox" data-toggle-grocery-id="${escapeHtml(item.id)}" ${item.checked ? 'checked' : ''}
-                                    class="mt-0.5 w-4 h-4 rounded border-bordeaux bg-obsidian text-crimson shrink-0 cursor-pointer" />
-                                <span class="min-w-0 flex-1">
-                                    <span class="flex items-center gap-2 flex-wrap">
-                                        <span class="text-sm font-bold break-words ${item.checked ? 'line-through text-mutedrose' : 'text-blush'}">
-                                            ${escapeHtml(item.label)}
-                                        </span>
-                                        ${amountBadge ? `<span class="px-2 py-0.5 rounded-md bg-merlot/70 border border-rosewood/30 text-[11px] font-extrabold text-blush shrink-0">${escapeHtml(amountBadge)}</span>` : ''}
-                                    </span>
-                                    ${metaText ? `<span class="block text-[11px] text-mutedrose/85 break-words mt-0.5">${escapeHtml(metaText)}</span>` : ''}
-                                </span>
-                            </label>
-                            <button type="button" data-delete-grocery-id="${escapeHtml(item.id)}" aria-label="Remove item"
-                                class="w-8 h-8 rounded-lg bg-obsidian/80 hover:bg-crimson/40 border border-bordeaux text-xs text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
-                                ✕
-                            </button>
-                        </div>
-                    `;
-                }).join('');
+                if (groceryGroupByType) {
+                    const grouped = new Map();
+                    GROCERY_CATEGORIES.forEach(cat => grouped.set(cat.id, []));
+                    items.forEach(item => {
+                        const catId = classifyGroceryItem(item.label);
+                        grouped.get(catId).push(item);
+                    });
+
+                    container.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 items-start';
+                    container.innerHTML = GROCERY_CATEGORIES
+                        .filter(cat => grouped.get(cat.id).length > 0)
+                        .map(cat => {
+                            const catItems = sortItems(grouped.get(cat.id));
+                            const catLeft = catItems.filter(i => !i.checked).length;
+                            const statusText = catLeft === 0 ? 'All checked' : `${catLeft} left`;
+                            return `
+                                <div class="rounded-2xl bg-velvet border border-bordeaux/80 shadow-card overflow-hidden">
+                                    <div class="px-3.5 py-2.5 bg-obsidian/70 border-b border-bordeaux/60 flex items-center justify-between gap-2">
+                                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-rosewood">${escapeHtml(cat.label)}</h3>
+                                        <span class="text-[11px] font-semibold text-mutedrose">${escapeHtml(statusText)}</span>
+                                    </div>
+                                    <div class="divide-y divide-bordeaux/40">
+                                        ${catItems.map(item => renderGroceryItemRowHtml(item, true)).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                    return;
+                }
+
+                container.className = 'space-y-2';
+                const sorted = sortItems(items);
+                container.innerHTML = sorted.map(item => renderGroceryItemRowHtml(item, false)).join('');
             }
 
             // ==================== MODALS: RECIPE DETAIL & FORM ====================
@@ -6060,6 +6249,12 @@
                     syncGroceriesFromWeek(true);
                 });
 
+                document.getElementById('btn-toggle-grocery-group').addEventListener('click', () => {
+                    groceryGroupByType = !groceryGroupByType;
+                    try { localStorage.setItem(GROCERY_GROUP_PREF_KEY, String(groceryGroupByType)); } catch (_) {}
+                    renderGroceriesView();
+                });
+
                 document.getElementById('form-add-grocery').addEventListener('submit', e => {
                     e.preventDefault();
                     const inp = document.getElementById('input-custom-grocery');
@@ -6144,15 +6339,26 @@
                 });
 
                 document.getElementById('btn-copy-groceries').addEventListener('click', () => {
-                    const lines = (state.groceryItems || []).map(i => {
-                        const amt = formatGroceryAmountBadge(i);
-                        return `${i.checked ? '[x]' : '[ ]'} ${i.label}${amt ? ` — ${amt}` : ''}`;
-                    });
-                    if (!lines.length) {
+                    const items = state.groceryItems || [];
+                    if (!items.length) {
                         showToast('Grocery list is empty');
                         return;
                     }
-                    if (copyTextSafe(lines.join('\n'))) {
+                    let textToCopy = '';
+                    if (groceryGroupByType) {
+                        const blocks = GROCERY_CATEGORIES.map(cat => {
+                            const catItems = items
+                                .filter(i => classifyGroceryItem(i.label) === cat.id)
+                                .sort((a, b) => (a.label || '').localeCompare(b.label || ''));
+                            if (!catItems.length) return '';
+                            const rows = catItems.map(i => `${i.checked ? '[x]' : '[ ]'} ${i.label} (x${Math.max(1, Number(i.count) || 1)})`);
+                            return `${cat.label.toUpperCase()}\n${rows.join('\n')}`;
+                        }).filter(Boolean);
+                        textToCopy = blocks.join('\n\n');
+                    } else {
+                        textToCopy = items.map(i => `${i.checked ? '[x]' : '[ ]'} ${i.label} (x${Math.max(1, Number(i.count) || 1)})`).join('\n');
+                    }
+                    if (copyTextSafe(textToCopy)) {
                         showToast('Grocery list copied!');
                     }
                 });
