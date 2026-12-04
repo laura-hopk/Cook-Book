@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.03.2" />
+    <meta name="app-version" content="2026.12.03.3" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -316,22 +316,44 @@
         </section>
 
         <!-- ==================== TAB 4: GROCERY LIST ==================== -->
-        <section id="view-groceries" class="hidden space-y-5">
+        <section id="view-groceries" class="hidden space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-blush">Weekly Grocery List</h2>
-                    <p class="text-xs text-mutedrose">Automatically compiled from your scheduled weekly meals + extra items.</p>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="text-base sm:text-lg font-extrabold text-blush">Grocery List</h2>
+                        <span id="grocery-summary-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-velvet border border-bordeaux text-mutedrose">
+                            0 items
+                        </span>
+                    </div>
+                    <p class="text-xs text-mutedrose mt-0.5">Add ingredients from any recipe, sync from your Weekly Plan, or type extra items below.</p>
                 </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                    <button id="btn-copy-groceries" type="button"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
-                        Copy List
-                    </button>
-                    <button id="btn-uncheck-groceries" type="button"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-mutedrose transition">
-                        Uncheck All
-                    </button>
-                </div>
+            </div>
+
+            <!-- Grocery Action Toolbar -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="btn-sync-groceries-week" type="button"
+                    class="min-h-[36px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition flex items-center gap-1.5 shadow-card">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Sync from Week</span>
+                </button>
+                <button id="btn-copy-groceries" type="button"
+                    class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
+                    Copy List
+                </button>
+                <button id="btn-uncheck-groceries" type="button"
+                    class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-mutedrose hover:text-blush transition">
+                    Uncheck All
+                </button>
+                <button id="btn-clear-checked-groceries" type="button"
+                    class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-mutedrose hover:text-blush transition">
+                    Clear Checked
+                </button>
+                <button id="btn-clear-all-groceries" type="button"
+                    class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
+                    Clear All
+                </button>
             </div>
 
             <!-- Add Custom Grocery Item -->
@@ -381,8 +403,11 @@
 
             <!-- Ingredients -->
             <div class="space-y-2">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Ingredients</h4>
-                <ul id="detail-ingredients" class="space-y-1.5 text-sm text-blush/95 list-disc pl-5"></ul>
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Ingredients</h4>
+                    <span class="text-[11px] text-mutedrose">Tap + to add a single item</span>
+                </div>
+                <ul id="detail-ingredients" class="space-y-1.5 text-sm text-blush/95"></ul>
             </div>
 
             <!-- Instructions -->
@@ -392,21 +417,30 @@
             </div>
 
             <!-- Actions -->
-            <div class="pt-2 border-t border-bordeaux/60 flex items-center justify-between gap-2 flex-wrap">
+            <div class="pt-3 border-t border-bordeaux/60 flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-2">
                     <button id="btn-detail-edit" type="button"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
-                        Edit Recipe
+                        class="min-h-[38px] px-3 py-1.5 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
+                        Edit
                     </button>
                     <button id="btn-detail-delete" type="button"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-obsidian hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
+                        class="min-h-[38px] px-3 py-1.5 rounded-xl bg-obsidian hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
                         Delete
                     </button>
                 </div>
-                <button id="btn-detail-plan" type="button"
-                    class="min-h-[38px] px-4 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
-                    + Add to Meal Plan
-                </button>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="btn-detail-groceries" type="button"
+                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-obsidian hover:bg-merlot/80 border border-rosewood/50 text-xs font-bold text-rosewood hover:text-blush transition flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span>+ Add to Groceries</span>
+                    </button>
+                    <button id="btn-detail-plan" type="button"
+                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
+                        + Meal Plan
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -685,7 +719,7 @@
                                 <img id="settings-favicon-preview" src="" alt="Favicon" class="w-4 h-4 rounded shrink-0" />
                             </div>
                             <p id="settings-native-status" class="text-[11px] text-mutedrose leading-snug">
-                                Web / PWA mode — tap Save Current Icon for Shortcuts
+                                Web / PWA mode — tap Save Icon for Shortcuts
                             </p>
                         </div>
                     </div>
@@ -700,12 +734,6 @@
                         </button>
                     </div>
                 </div>
-            </div>
-
-            <!-- Active Theme Recipe Label Colors Preview -->
-            <div class="space-y-2">
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">Active Recipe Label Colors</label>
-                <div id="settings-slot-preview" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <!-- 16 Color Themes -->
@@ -728,7 +756,7 @@
             <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</label>
-                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.03.2</span>
+                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.03.3</span>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="btn-check-update" type="button"
@@ -762,7 +790,7 @@
             const SYNC_CONFIG_KEY = 'velvet_macro_github_sync_v1';
             const NATIVE_ICON_KEY = 'velvet_macro_native_icon_v1';
             const BUILD_HASH_KEY = 'velvet_macro_build_hash_v1';
-            const APP_VERSION = '2026.12.03.2';
+            const APP_VERSION = '2026.12.03.3';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -1118,16 +1146,118 @@
                 return clean;
             }
 
+            function normalizeGroceryKey(text) {
+                return String(text || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            }
+
+            function makeGroceryId() {
+                return `groc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+            }
+
+            // Build an initial groceryItems array from weekly plan + legacy custom/checked data
+            function buildGroceryItemsFromWeekAndLegacy(week, recipes, customGroceries = [], checkedGroceries = {}) {
+                const map = new Map();
+                const findRec = id => (recipes || []).find(r => r.id === id);
+
+                DAYS.forEach(day => {
+                    const dayObj = (week && week[day]) || {};
+                    MEAL_SLOTS.forEach(slot => {
+                        (dayObj[slot] || []).forEach(id => {
+                            const rec = findRec(id);
+                            if (!rec) return;
+                            (rec.ingredients || []).forEach(ing => {
+                                const label = String(ing || '').trim();
+                                const key = normalizeGroceryKey(label);
+                                if (!key) return;
+                                if (map.has(key)) {
+                                    const entry = map.get(key);
+                                    entry.weekCount += 1;
+                                    entry.count = entry.weekCount + entry.manualCount;
+                                    if (!entry.sources.includes(rec.title)) entry.sources.push(rec.title);
+                                } else {
+                                    map.set(key, {
+                                        id: makeGroceryId(),
+                                        key,
+                                        label,
+                                        count: 1,
+                                        weekCount: 1,
+                                        manualCount: 0,
+                                        checked: !!checkedGroceries[key],
+                                        sources: [rec.title]
+                                    });
+                                }
+                            });
+                        });
+                    });
+                });
+
+                (customGroceries || []).forEach(rawItem => {
+                    const label = String(rawItem || '').trim();
+                    const key = normalizeGroceryKey(label);
+                    if (!key) return;
+                    const legacyChecked = !!(checkedGroceries[`custom:${key}`] || checkedGroceries[key]);
+                    if (map.has(key)) {
+                        const entry = map.get(key);
+                        entry.manualCount += 1;
+                        entry.count = entry.weekCount + entry.manualCount;
+                        if (!entry.sources.includes('Custom')) entry.sources.push('Custom');
+                    } else {
+                        map.set(key, {
+                            id: makeGroceryId(),
+                            key,
+                            label,
+                            count: 1,
+                            weekCount: 0,
+                            manualCount: 1,
+                            checked: legacyChecked,
+                            sources: ['Custom']
+                        });
+                    }
+                });
+
+                return Array.from(map.values());
+            }
+
+            function normalizeGroceryItems(rawItems) {
+                if (!Array.isArray(rawItems)) return [];
+                const seen = new Map();
+                rawItems.forEach(item => {
+                    if (!item || typeof item !== 'object') return;
+                    const label = String(item.label || item.text || '').trim();
+                    const key = normalizeGroceryKey(item.key || label);
+                    if (!key || !label) return;
+                    const weekCount = Math.max(0, Number(item.weekCount) || 0);
+                    const rawManual = Math.max(0, Number(item.manualCount) || 0);
+                    const total = Math.max(1, Number(item.count) || (weekCount + rawManual) || 1);
+                    const manualCount = (weekCount + rawManual > 0) ? rawManual : total;
+                    const sources = Array.isArray(item.sources) ? item.sources.filter(Boolean) : [];
+                    if (!seen.has(key)) {
+                        seen.set(key, {
+                            id: item.id || makeGroceryId(),
+                            key,
+                            label,
+                            count: Math.max(1, weekCount + manualCount),
+                            weekCount,
+                            manualCount,
+                            checked: !!item.checked,
+                            sources
+                        });
+                    }
+                });
+                return Array.from(seen.values());
+            }
+
             function getDefaultState() {
+                const recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+                const week = buildStarterWeek();
                 return {
                     cookbookTitle: DEFAULT_TITLE,
                     theme: 'velvet-wine',
                     updatedAt: 0,
                     targets: { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 },
-                    recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
-                    week: buildStarterWeek(),
-                    customGroceries: [],
-                    checkedGroceries: {}
+                    recipes,
+                    week,
+                    groceryItems: buildGroceryItemsFromWeekAndLegacy(week, recipes)
                 };
             }
 
@@ -1139,6 +1269,14 @@
                     const def = getDefaultState();
                     const savedTitle = typeof parsed.cookbookTitle === 'string' ? parsed.cookbookTitle.trim() : '';
                     const resolvedTitle = (!savedTitle || savedTitle === 'Protein & Low-Cal Cookbook') ? def.cookbookTitle : savedTitle;
+                    const recipes = Array.isArray(parsed.recipes) ? parsed.recipes : def.recipes;
+                    const week = normalizeWeek(parsed.week);
+
+                    // Respect an intentionally cleared groceryItems array; otherwise migrate legacy format once
+                    const groceryItems = Array.isArray(parsed.groceryItems)
+                        ? normalizeGroceryItems(parsed.groceryItems)
+                        : buildGroceryItemsFromWeekAndLegacy(week, recipes, parsed.customGroceries, parsed.checkedGroceries);
+
                     return {
                         cookbookTitle: resolvedTitle,
                         theme: THEMES.some(t => t.id === parsed.theme) ? parsed.theme : def.theme,
@@ -1149,10 +1287,9 @@
                             protMin: Number(parsed.targets?.protMin) || 95,
                             protMax: Number(parsed.targets?.protMax) || 115
                         },
-                        recipes: Array.isArray(parsed.recipes) ? parsed.recipes : def.recipes,
-                        week: normalizeWeek(parsed.week),
-                        customGroceries: Array.isArray(parsed.customGroceries) ? parsed.customGroceries : [],
-                        checkedGroceries: parsed.checkedGroceries && typeof parsed.checkedGroceries === 'object' ? parsed.checkedGroceries : {}
+                        recipes,
+                        week,
+                        groceryItems
                     };
                 } catch (_) {
                     return getDefaultState();
@@ -1401,7 +1538,7 @@
                 if (nativeStatus) {
                     const hasNativeBridge = !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppIcon);
                     if (!hasNativeBridge) {
-                        nativeStatus.textContent = 'Web / PWA mode — tap Save Current Icon for Shortcuts';
+                        nativeStatus.textContent = 'Web / PWA mode — tap Save Icon for Shortcuts';
                     } else if (pendingNativeThemeId && pendingNativeThemeId !== lastAppliedNativeThemeId) {
                         nativeStatus.textContent = '✓ Theme queued — Home Screen icon updates when you exit or minimize';
                     } else {
@@ -1494,7 +1631,6 @@
                                     </div>
                                     <p class="text-[11px] truncate mt-0.5" style="color:${textMuted}">${theme.desc}</p>
                                 </div>
-                                <!-- 4-Color Theme Swatch Pill -->
                                 <div class="flex items-center rounded-full overflow-hidden border shrink-0 h-4" style="border-color:${border}">
                                     <span class="w-3 h-4" style="background:${bg}"></span>
                                     <span class="w-3 h-4" style="background:${surface}"></span>
@@ -1629,6 +1765,127 @@
                 showToast('Downloaded theme-icons.zip!');
             }
 
+            // ==================== GROCERY LIST ENGINE ====================
+
+            function addIngredientLinesToGroceries(lines, sourceName = 'Custom') {
+                if (!Array.isArray(state.groceryItems)) state.groceryItems = [];
+                let addedCount = 0;
+                lines.forEach(raw => {
+                    const label = String(raw || '').trim();
+                    const key = normalizeGroceryKey(label);
+                    if (!key) return;
+                    addedCount += 1;
+                    const existing = state.groceryItems.find(item => item.key === key);
+                    if (existing) {
+                        existing.manualCount = (Number(existing.manualCount) || 0) + 1;
+                        existing.count = (Number(existing.weekCount) || 0) + existing.manualCount;
+                        existing.checked = false;
+                        if (sourceName && !existing.sources.includes(sourceName)) {
+                            existing.sources.push(sourceName);
+                        }
+                    } else {
+                        state.groceryItems.push({
+                            id: makeGroceryId(),
+                            key,
+                            label,
+                            count: 1,
+                            weekCount: 0,
+                            manualCount: 1,
+                            checked: false,
+                            sources: sourceName ? [sourceName] : []
+                        });
+                    }
+                });
+                return addedCount;
+            }
+
+            function addRecipeToGroceries(recipeId) {
+                const rec = getRecipeById(recipeId);
+                if (!rec) return;
+                const count = addIngredientLinesToGroceries(rec.ingredients || [], rec.title);
+                if (count === 0) {
+                    showToast('This recipe has no ingredients listed');
+                    return;
+                }
+                saveState();
+                updateGroceryBadge();
+                if (activeTab === 'groceries') renderGroceriesView();
+                showToast(`Added ${count} ${count === 1 ? 'ingredient' : 'ingredients'} from "${rec.title}" to Groceries`);
+            }
+
+            function syncGroceriesFromWeek(notify = true) {
+                if (!Array.isArray(state.groceryItems)) state.groceryItems = [];
+                const weekMap = new Map();
+
+                DAYS.forEach(day => {
+                    const dayObj = state.week[day] || {};
+                    MEAL_SLOTS.forEach(slot => {
+                        (dayObj[slot] || []).forEach(id => {
+                            const rec = getRecipeById(id);
+                            if (!rec) return;
+                            (rec.ingredients || []).forEach(ing => {
+                                const label = String(ing || '').trim();
+                                const key = normalizeGroceryKey(label);
+                                if (!key) return;
+                                if (weekMap.has(key)) {
+                                    const entry = weekMap.get(key);
+                                    entry.count += 1;
+                                    if (!entry.sources.includes(rec.title)) entry.sources.push(rec.title);
+                                } else {
+                                    weekMap.set(key, { label, count: 1, sources: [rec.title] });
+                                }
+                            });
+                        });
+                    });
+                });
+
+                if (weekMap.size === 0) {
+                    if (notify) showToast('No meals scheduled in Weekly Plan yet');
+                    return;
+                }
+
+                // Update existing items' weekCount cleanly without duplicating previous weekly syncs
+                state.groceryItems = state.groceryItems.filter(item => {
+                    const w = weekMap.get(item.key);
+                    if (w) {
+                        item.weekCount = w.count;
+                        item.count = item.weekCount + (Number(item.manualCount) || 0);
+                        w.sources.forEach(src => {
+                            if (!item.sources.includes(src)) item.sources.push(src);
+                        });
+                        weekMap.delete(item.key);
+                        return true;
+                    }
+                    // Keep manually added or recipe-added items; drop stale week-only items
+                    item.weekCount = 0;
+                    const manual = Number(item.manualCount) || 0;
+                    if (manual > 0) {
+                        item.count = manual;
+                        return true;
+                    }
+                    return false;
+                });
+
+                // Add remaining new items from the week
+                weekMap.forEach((w, key) => {
+                    state.groceryItems.push({
+                        id: makeGroceryId(),
+                        key,
+                        label: w.label,
+                        count: w.count,
+                        weekCount: w.count,
+                        manualCount: 0,
+                        checked: false,
+                        sources: w.sources
+                    });
+                });
+
+                saveState();
+                updateGroceryBadge();
+                renderGroceriesView();
+                if (notify) showToast('Synced groceries from Weekly Plan!');
+            }
+
             // ==================== RENDERING & CALCULATIONS ====================
 
             function renderHeaderTargets() {
@@ -1740,16 +1997,25 @@
                             </p>
                         </div>
 
-                        <div class="pt-2.5 border-t border-bordeaux/50 flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 text-xs font-bold">
+                        <div class="pt-2.5 border-t border-bordeaux/50 flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-1.5 text-xs font-bold">
                                 <span class="text-blush">${rec.calories} kcal</span>
                                 <span class="text-bordeaux">•</span>
                                 <span class="text-rosewood">${rec.protein}g protein</span>
                             </div>
-                            <button type="button" data-quick-plan="${rec.id}"
-                                class="min-h-[30px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-crimson text-xs font-bold text-blush border border-bordeaux transition shrink-0">
-                                + Plan
-                            </button>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" data-quick-grocery="${rec.id}" title="Add ingredients to Grocery List"
+                                    class="min-h-[30px] px-2 py-1 rounded-lg bg-obsidian hover:bg-merlot/80 text-xs font-bold text-rosewood hover:text-blush border border-bordeaux transition inline-flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                    <span>+ Shop</span>
+                                </button>
+                                <button type="button" data-quick-plan="${rec.id}"
+                                    class="min-h-[30px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-crimson text-xs font-bold text-blush border border-bordeaux transition shrink-0">
+                                    + Plan
+                                </button>
+                            </div>
                         </div>
                     </article>
                 `).join('');
@@ -1883,38 +2149,9 @@
                 }).join('');
             }
 
-            function compileGroceries() {
-                const map = new Map();
-                DAYS.forEach(day => {
-                    const dayObj = state.week[day] || {};
-                    MEAL_SLOTS.forEach(slot => {
-                        (dayObj[slot] || []).forEach(id => {
-                            const rec = getRecipeById(id);
-                            if (!rec) return;
-                            (rec.ingredients || []).forEach(ing => {
-                                const key = ing.trim().toLowerCase();
-                                if (!key) return;
-                                if (map.has(key)) {
-                                    map.get(key).count += 1;
-                                } else {
-                                    map.set(key, { key, label: ing.trim(), count: 1, custom: false });
-                                }
-                            });
-                        });
-                    });
-                });
-
-                (state.customGroceries || []).forEach((item, idx) => {
-                    const key = `custom:${item.toLowerCase()}`;
-                    map.set(key, { key, label: item, count: 1, custom: true, customIdx: idx });
-                });
-
-                return Array.from(map.values());
-            }
-
             function updateGroceryBadge() {
-                const items = compileGroceries();
-                const remaining = items.filter(i => !state.checkedGroceries[i.key]).length;
+                const items = Array.isArray(state.groceryItems) ? state.groceryItems : [];
+                const remaining = items.filter(i => !i.checked).length;
                 const badge = document.getElementById('grocery-count-badge');
                 if (!badge) return;
                 if (remaining > 0) {
@@ -1927,35 +2164,52 @@
 
             function renderGroceriesView() {
                 const container = document.getElementById('grocery-list-container');
-                const items = compileGroceries();
+                const summaryPill = document.getElementById('grocery-summary-pill');
+                const items = Array.isArray(state.groceryItems) ? state.groceryItems : [];
                 updateGroceryBadge();
+
+                const total = items.length;
+                const checkedCount = items.filter(i => i.checked).length;
+                const remaining = total - checkedCount;
+                if (summaryPill) {
+                    summaryPill.textContent = total === 0
+                        ? '0 items'
+                        : `${remaining} left · ${checkedCount} checked`;
+                }
 
                 if (items.length === 0) {
                     container.innerHTML = `
-                        <div class="text-center py-12 px-4 rounded-2xl bg-velvet/60 border border-bordeaux/50">
+                        <div class="text-center py-12 px-4 rounded-2xl bg-velvet/60 border border-bordeaux/50 space-y-2">
                             <p class="text-sm font-bold text-blush">Your grocery list is empty</p>
-                            <p class="text-xs text-mutedrose mt-1">Schedule meals in your Weekly or Daily Plan, or add extra items above.</p>
+                            <p class="text-xs text-mutedrose">Tap <strong>Sync from Week</strong> above, tap <strong>+ Shop</strong> on any recipe, or type an item to add.</p>
                         </div>
                     `;
                     return;
                 }
 
                 container.innerHTML = items.map(item => {
-                    const checked = !!state.checkedGroceries[item.key];
+                    const sourcesText = (item.sources && item.sources.length)
+                        ? item.sources.slice(0, 2).join(', ') + (item.sources.length > 2 ? ` +${item.sources.length - 2}` : '')
+                        : '';
                     return `
-                        <div class="flex items-start justify-between gap-3 p-3 rounded-xl bg-velvet border border-bordeaux/70">
+                        <div class="flex items-start justify-between gap-2.5 p-3 rounded-xl bg-velvet border border-bordeaux/70 transition ${item.checked ? 'opacity-70' : ''}">
                             <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
-                                <input type="checkbox" data-toggle-grocery="${escapeHtml(item.key)}" ${checked ? 'checked' : ''}
+                                <input type="checkbox" data-toggle-grocery-id="${escapeHtml(item.id)}" ${item.checked ? 'checked' : ''}
                                     class="w-4 h-4 mt-0.5 rounded border-bordeaux bg-obsidian text-crimson shrink-0" />
-                                <span class="text-sm leading-snug break-words ${checked ? 'line-through text-mutedrose/60' : 'text-blush'}">
-                                    ${escapeHtml(item.label)}
-                                </span>
-                                ${item.count > 1 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-merlot/60 text-rosewood shrink-0">×${item.count}</span>` : ''}
+                                <div class="min-w-0 flex-1 space-y-0.5">
+                                    <div class="flex items-baseline gap-2 flex-wrap">
+                                        <span class="text-sm leading-snug break-words ${item.checked ? 'line-through text-mutedrose/65' : 'text-blush font-medium'}">
+                                            ${escapeHtml(item.label)}
+                                        </span>
+                                        ${item.count > 1 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-merlot/60 text-rosewood shrink-0">×${item.count}</span>` : ''}
+                                    </div>
+                                    ${sourcesText ? `<p class="text-[11px] text-mutedrose/75 truncate">${escapeHtml(sourcesText)}</p>` : ''}
+                                </div>
                             </label>
-                            ${item.custom ? `
-                                <button type="button" data-delete-custom-grocery="${item.customIdx}"
-                                    class="text-xs text-mutedrose hover:text-rosewood px-2 py-1 shrink-0">✕</button>
-                            ` : ''}
+                            <button type="button" data-delete-grocery-id="${escapeHtml(item.id)}" aria-label="Remove item" title="Remove item"
+                                class="w-7 h-7 rounded-lg bg-obsidian/60 hover:bg-crimson/35 text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
+                                ✕
+                            </button>
                         </div>
                     `;
                 }).join('');
@@ -1978,7 +2232,16 @@
                 document.getElementById('detail-time').textContent = rec.time || '10 min';
 
                 document.getElementById('detail-ingredients').innerHTML = (rec.ingredients || [])
-                    .map(i => `<li>${escapeHtml(i)}</li>`).join('');
+                    .map((ing, idx) => `
+                        <li class="flex items-start justify-between gap-2.5 py-1 border-b border-bordeaux/30 last:border-b-0">
+                            <span class="leading-snug break-words flex-1">${escapeHtml(ing)}</span>
+                            <button type="button" data-add-single-ing="${idx}" title="Add to Grocery List" aria-label="Add ingredient to Grocery List"
+                                class="w-6 h-6 rounded-md bg-obsidian hover:bg-crimson border border-bordeaux text-rosewood hover:text-blush text-xs font-bold flex items-center justify-center shrink-0 transition">
+                                +
+                            </button>
+                        </li>
+                    `).join('');
+
                 document.getElementById('detail-instructions').innerHTML = (rec.instructions || [])
                     .map(s => `<li>${escapeHtml(s)}</li>`).join('');
 
@@ -2178,7 +2441,6 @@
 
             async function pullFromCloud(notify = true, silent = false) {
                 if (!syncConfig.token || isSyncingNow) return;
-                // Don't overwrite unsaved local edits during an automatic background pull
                 if (silent && (pushDebounceTimer || pendingCloudPush)) return;
 
                 isSyncingNow = true;
@@ -2196,7 +2458,6 @@
                         return;
                     }
 
-                    // Cache-bust GitHub's 60s GET cache so theme/recipe updates appear immediately on all devices
                     const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}?_t=${Date.now()}`, {
                         cache: 'no-store',
                         headers: {
@@ -2208,21 +2469,25 @@
                     const data = await res.json();
                     const fileObj = data.files && data.files[GIST_FILENAME];
 
-                    // If user edited locally while this background pull was in flight, keep local edits
                     if (silent && localMutationSeq !== startSeq) return;
 
                     if (fileObj && fileObj.content) {
                         const remote = JSON.parse(fileObj.content);
                         const resolvedTheme = THEMES.some(t => t.id === remote.theme) ? remote.theme : state.theme;
+                        const recipes = Array.isArray(remote.recipes) ? remote.recipes : state.recipes;
+                        const week = normalizeWeek(remote.week);
+                        const groceryItems = Array.isArray(remote.groceryItems)
+                            ? normalizeGroceryItems(remote.groceryItems)
+                            : buildGroceryItemsFromWeekAndLegacy(week, recipes, remote.customGroceries, remote.checkedGroceries);
+
                         state = {
                             cookbookTitle: remote.cookbookTitle || state.cookbookTitle,
                             theme: resolvedTheme,
                             updatedAt: Number(remote.updatedAt) || Date.now(),
                             targets: remote.targets || state.targets,
-                            recipes: Array.isArray(remote.recipes) ? remote.recipes : state.recipes,
-                            week: normalizeWeek(remote.week),
-                            customGroceries: Array.isArray(remote.customGroceries) ? remote.customGroceries : [],
-                            checkedGroceries: remote.checkedGroceries || {}
+                            recipes,
+                            week,
+                            groceryItems
                         };
                         saveState(true);
                         applyTitle(state.cookbookTitle);
@@ -2363,6 +2628,12 @@
 
                 // Delegated clicks inside Recipes Grid
                 document.getElementById('recipes-grid').addEventListener('click', e => {
+                    const groceryBtn = e.target.closest('[data-quick-grocery]');
+                    if (groceryBtn) {
+                        e.stopPropagation();
+                        addRecipeToGroceries(groceryBtn.dataset.quickGrocery);
+                        return;
+                    }
                     const planBtn = e.target.closest('[data-quick-plan]');
                     if (planBtn) {
                         e.stopPropagation();
@@ -2376,6 +2647,23 @@
                 // Recipe Detail Modal
                 document.getElementById('btn-close-detail').addEventListener('click', () => {
                     document.getElementById('modal-recipe-detail').classList.add('hidden');
+                });
+                document.getElementById('detail-ingredients').addEventListener('click', e => {
+                    const addSingle = e.target.closest('[data-add-single-ing]');
+                    if (!addSingle || !activeDetailRecipeId) return;
+                    const rec = getRecipeById(activeDetailRecipeId);
+                    if (!rec) return;
+                    const idx = Number(addSingle.dataset.addSingleIng);
+                    const ing = (rec.ingredients || [])[idx];
+                    if (!ing) return;
+                    addIngredientLinesToGroceries([ing], rec.title);
+                    saveState();
+                    updateGroceryBadge();
+                    if (activeTab === 'groceries') renderGroceriesView();
+                    showToast('Added ingredient to Groceries!');
+                });
+                document.getElementById('btn-detail-groceries').addEventListener('click', () => {
+                    if (activeDetailRecipeId) addRecipeToGroceries(activeDetailRecipeId);
                 });
                 document.getElementById('btn-detail-edit').addEventListener('click', () => {
                     const rec = getRecipeById(activeDetailRecipeId);
@@ -2453,7 +2741,6 @@
                         state.week[day][slot].splice(Number(idxStr), 1);
                         saveState();
                         renderDailyView();
-                        updateGroceryBadge();
                         return;
                     }
                     const addBtn = e.target.closest('[data-open-slot-picker]');
@@ -2470,7 +2757,6 @@
                     MEAL_SLOTS.forEach(slot => { state.week[selectedDay][slot] = []; });
                     saveState();
                     renderDailyView();
-                    updateGroceryBadge();
                     showToast(`Cleared ${selectedDay}`);
                 });
 
@@ -2495,7 +2781,6 @@
                     });
                     saveState();
                     document.getElementById('modal-copy-day').classList.add('hidden');
-                    updateGroceryBadge();
                     showToast(`Copied ${selectedDay} to ${targetDay}`);
                 });
 
@@ -2521,7 +2806,6 @@
                     state.week = buildEmptyWeek();
                     saveState();
                     renderWeeklyView();
-                    updateGroceryBadge();
                     showToast('Cleared entire week');
                 });
 
@@ -2539,51 +2823,84 @@
                     state.week[day][slot].push(recId);
                     saveState();
                     document.getElementById('modal-plan-picker').classList.add('hidden');
-                    updateGroceryBadge();
                     if (activeTab === 'daily') renderDailyView();
                     if (activeTab === 'weekly') renderWeeklyView();
                     showToast(`Added to ${day} (${slot})`);
                 });
 
                 // Groceries View events
+                document.getElementById('btn-sync-groceries-week').addEventListener('click', () => {
+                    syncGroceriesFromWeek(true);
+                });
+
                 document.getElementById('form-add-grocery').addEventListener('submit', e => {
                     e.preventDefault();
                     const inp = document.getElementById('input-custom-grocery');
                     const val = inp.value.trim();
                     if (!val) return;
-                    state.customGroceries.push(val);
+                    addIngredientLinesToGroceries([val], 'Custom');
                     inp.value = '';
                     saveState();
                     renderGroceriesView();
                 });
 
                 document.getElementById('grocery-list-container').addEventListener('change', e => {
-                    const cb = e.target.closest('[data-toggle-grocery]');
+                    const cb = e.target.closest('[data-toggle-grocery-id]');
                     if (!cb) return;
-                    const key = cb.dataset.toggleGrocery;
-                    if (cb.checked) state.checkedGroceries[key] = true;
-                    else delete state.checkedGroceries[key];
+                    const id = cb.dataset.toggleGroceryId;
+                    const item = (state.groceryItems || []).find(i => i.id === id);
+                    if (!item) return;
+                    item.checked = cb.checked;
                     saveState();
                     renderGroceriesView();
                 });
 
                 document.getElementById('grocery-list-container').addEventListener('click', e => {
-                    const del = e.target.closest('[data-delete-custom-grocery]');
+                    const del = e.target.closest('[data-delete-grocery-id]');
                     if (!del) return;
-                    state.customGroceries.splice(Number(del.dataset.deleteCustomGrocery), 1);
+                    const id = del.dataset.deleteGroceryId;
+                    state.groceryItems = (state.groceryItems || []).filter(i => i.id !== id);
                     saveState();
                     renderGroceriesView();
                 });
 
                 document.getElementById('btn-uncheck-groceries').addEventListener('click', () => {
-                    state.checkedGroceries = {};
+                    if (!state.groceryItems || !state.groceryItems.length) return;
+                    state.groceryItems.forEach(item => { item.checked = false; });
                     saveState();
                     renderGroceriesView();
+                    showToast('Unchecked all items');
+                });
+
+                document.getElementById('btn-clear-checked-groceries').addEventListener('click', () => {
+                    const before = (state.groceryItems || []).length;
+                    state.groceryItems = (state.groceryItems || []).filter(item => !item.checked);
+                    const removed = before - state.groceryItems.length;
+                    if (removed === 0) {
+                        showToast('No checked items to clear');
+                        return;
+                    }
+                    saveState();
+                    renderGroceriesView();
+                    showToast(`Cleared ${removed} checked ${removed === 1 ? 'item' : 'items'}`);
+                });
+
+                document.getElementById('btn-clear-all-groceries').addEventListener('click', () => {
+                    if (!state.groceryItems || !state.groceryItems.length) return;
+                    state.groceryItems = [];
+                    saveState(false, true);
+                    renderGroceriesView();
+                    showToast('Cleared grocery list');
                 });
 
                 document.getElementById('btn-copy-groceries').addEventListener('click', () => {
-                    const lines = compileGroceries().map(i => `${state.checkedGroceries[i.key] ? '[x]' : '[ ]'} ${i.label}${i.count > 1 ? ` (x${i.count})` : ''}`);
-                    if (!lines.length) return;
+                    const lines = (state.groceryItems || []).map(i =>
+                        `${i.checked ? '[x]' : '[ ]'} ${i.label}${i.count > 1 ? ` (x${i.count})` : ''}`
+                    );
+                    if (!lines.length) {
+                        showToast('Grocery list is empty');
+                        return;
+                    }
                     if (copyTextSafe(lines.join('\n'))) {
                         showToast('Grocery list copied!');
                     }
@@ -2677,7 +2994,6 @@
                     const btn = e.target.closest('[data-theme-id]');
                     if (!btn) return;
                     applyTheme(btn.dataset.themeId);
-                    // Push theme immediately so switching devices or minimizing never misses it
                     saveState(false, true);
                 });
                 document.getElementById('btn-download-current-icon').addEventListener('click', downloadCurrentThemeIcon);
@@ -2687,8 +3003,7 @@
                 document.getElementById('btn-start-blank').addEventListener('click', () => {
                     state.recipes = [];
                     state.week = buildEmptyWeek();
-                    state.customGroceries = [];
-                    state.checkedGroceries = {};
+                    state.groceryItems = [];
                     saveState(false, true);
                     switchTab(activeTab);
                     updateGroceryBadge();
@@ -2699,6 +3014,7 @@
                 document.getElementById('btn-reset-defaults').addEventListener('click', () => {
                     state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
                     state.week = buildStarterWeek();
+                    state.groceryItems = buildGroceryItemsFromWeekAndLegacy(state.week, state.recipes);
                     saveState(false, true);
                     switchTab(activeTab);
                     updateGroceryBadge();
