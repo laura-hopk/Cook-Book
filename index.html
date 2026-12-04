@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.03.5" />
+    <meta name="app-version" content="2026.12.03.6" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -673,7 +673,7 @@
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <label class="block text-xs font-semibold text-mutedrose">Gist ID (must match on all devices)</label>
                         <button id="btn-sync-scan-gists" type="button" class="text-[11px] font-bold text-rosewood hover:underline">
-                            Scan GitHub Gists
+                            Choose Gist
                         </button>
                     </div>
                     <input id="sync-gist-input" type="text" placeholder="Auto-filled after first sync"
@@ -785,7 +785,7 @@
             <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</label>
-                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.03.5</span>
+                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.03.6</span>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="btn-check-update" type="button"
@@ -854,7 +854,7 @@
                 </div>
             </div>
 
-            <!-- Add / Edit Account Form Panel -->
+            <!-- Add / Edit Account Form Panel (Supports 1 Token Across Multiple Gists OR Separate Tokens) -->
             <form id="form-account-editor" class="hidden p-4 rounded-2xl bg-obsidian/85 border border-bordeaux space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <h4 id="account-editor-heading" class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Edit Account</h4>
@@ -878,24 +878,46 @@
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-[11px] font-semibold text-mutedrose mb-1">GitHub Personal Access Token (<code class="text-rosewood">gist</code> scope)</label>
-                    <input id="account-edit-token" type="password" placeholder="Use a separate GitHub account's token for Shared"
-                        class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <label class="block text-[11px] font-semibold text-mutedrose">Gist ID (optional — auto-links existing backup)</label>
-                        <button id="btn-account-scan-gists" type="button" class="text-[11px] font-bold text-rosewood hover:underline">
-                            Scan GitHub Gists
+                <!-- GitHub Token + One-Tap Reuse Existing Token -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <label class="block text-[11px] font-semibold text-mutedrose">GitHub Token (<code class="text-rosewood">gist</code> scope)</label>
+                        <button id="btn-reuse-existing-token" type="button" class="hidden text-[11px] font-bold text-rosewood hover:underline">
+                            Use Same Token
                         </button>
                     </div>
-                    <input id="account-edit-gist" type="text" placeholder="Auto-filled on first sync"
-                        class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm font-mono text-blush" />
+                    <input id="account-edit-token" type="password" placeholder="Paste token or tap 'Use Same Token' above"
+                        class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                    <p id="account-shared-token-hint" class="hidden text-[11px] text-amber-300/90 leading-snug">
+                        Using the same GitHub token with a separate Gist works great with a trusted friend. (Note: a single token technically has access to all Gists on that GitHub account—use a second GitHub account's token only if you want strict GitHub-level separation.)
+                    </p>
                 </div>
 
-                <div id="account-gist-picker" class="hidden space-y-1.5 p-2.5 rounded-xl bg-velvet border border-rosewood/40"></div>
+                <!-- Easy Multi-Gist Chooser & Creator -->
+                <div class="p-3 rounded-xl bg-velvet/75 border border-bordeaux/80 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <label class="text-[11px] font-extrabold uppercase tracking-wider text-rosewood">Cookbook Gist</label>
+                        <div class="flex items-center gap-1.5">
+                            <button id="btn-account-scan-gists" type="button"
+                                class="min-h-[28px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-merlot/70 border border-bordeaux text-[11px] font-bold text-blush transition">
+                                Choose Existing Gist
+                            </button>
+                            <button id="btn-account-new-gist" type="button"
+                                class="min-h-[28px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-crimson border border-rosewood/50 text-[11px] font-bold text-rosewood hover:text-blush transition">
+                                + New Separate Gist
+                            </button>
+                        </div>
+                    </div>
+
+                    <input id="account-edit-gist" type="text" placeholder="Leave blank + Save & Push to create a brand-new separate Gist"
+                        class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-xs font-mono text-blush" />
+
+                    <p id="account-gist-mode-note" class="text-[11px] text-mutedrose leading-snug">
+                        Choose an existing Gist from your GitHub account, or leave blank and tap <strong>Save &amp; Push</strong> to create a brand-new separate Gist.
+                    </p>
+
+                    <div id="account-gist-picker" class="hidden space-y-1.5 p-2.5 rounded-xl bg-obsidian/90 border border-rosewood/40"></div>
+                </div>
 
                 <div class="space-y-1.5">
                     <label class="flex items-center gap-2 text-xs text-blush cursor-pointer">
@@ -908,7 +930,7 @@
                     </label>
                     <label id="account-edit-blank-row" class="hidden flex items-center gap-2 text-xs text-mutedrose cursor-pointer">
                         <input id="account-edit-startblank" type="checkbox" checked class="rounded border-bordeaux bg-velvet text-crimson" />
-                        <span>Start new account blank (or pull from its Gist)</span>
+                        <span>Start new account blank (recommended when linking an existing Gist or starting fresh)</span>
                     </label>
                 </div>
 
@@ -973,7 +995,7 @@
             const SYNC_CONFIG_KEY = 'velvet_macro_github_sync_v1';
             const ACCOUNTS_STORAGE_KEY = 'velvet_macro_accounts_v2';
             const NATIVE_ICON_KEY = 'velvet_macro_native_icon_v1';
-            const APP_VERSION = '2026.12.03.5';
+            const APP_VERSION = '2026.12.03.6';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -1672,6 +1694,20 @@
                 return accountsStore.accounts.find(a => a.id === accountsStore.activeAccountId) || accountsStore.accounts[0];
             }
 
+            function getOtherAccountsGistIds(excludeAccountId = '') {
+                const used = new Map();
+                accountsStore.accounts.forEach(acc => {
+                    if (acc.id !== excludeAccountId && acc.sync?.gistId) {
+                        used.set(acc.sync.gistId, acc.name);
+                    }
+                });
+                return used;
+            }
+
+            function findReusableTokenAccount(excludeAccountId = '') {
+                return accountsStore.accounts.find(acc => acc.id !== excludeAccountId && acc.sync?.token) || null;
+            }
+
             let state = getActiveAccount().state;
             let syncConfig = getActiveAccount().sync;
             let activeTab = 'recipes';
@@ -1691,6 +1727,7 @@
             let lastUpdateCheckAt = 0;
             let pendingDeleteAccountConfirmId = null;
             let pendingNativeIconThemeId = null;
+            let forceCreateNewGistOnNextPush = false;
 
             function saveAccountsStore() {
                 try {
@@ -1762,6 +1799,7 @@
                 lastSyncError = '';
                 lastRemoteSummary = '';
                 pendingCloudPush = false;
+                forceCreateNewGistOnNextPush = false;
                 localMutationSeq += 1;
                 saveAccountsStore();
 
@@ -2522,7 +2560,6 @@
                     return;
                 }
 
-                // Unchecked first, then checked
                 const sorted = [...items].sort((a, b) => Number(a.checked) - Number(b.checked));
 
                 container.innerHTML = sorted.map(item => `
@@ -2929,11 +2966,14 @@
                     .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
             }
 
-            async function findExistingCookbookGist(tokenOverride = '') {
+            async function findExistingCookbookGist(tokenOverride = '', excludeOtherAccounts = true) {
                 const token = tokenOverride || syncConfig.token;
                 if (!token) return '';
                 try {
-                    const matches = await listCookbookGists(token);
+                    const usedByOthers = excludeOtherAccounts
+                        ? getOtherAccountsGistIds(accountsStore.activeAccountId)
+                        : new Map();
+                    const matches = (await listCookbookGists(token)).filter(g => !usedByOthers.has(g.id));
                     if (matches.length === 0) return '';
                     let bestId = matches[0].id;
                     if (matches.length > 1) {
@@ -2961,7 +3001,7 @@
                 }
             }
 
-            async function pushToCloud(silent = false, allowKeepalive = false) {
+            async function pushToCloud(silent = false, allowKeepalive = false, forceNewGist = false) {
                 if (!syncConfig.token) return;
                 if (isSyncingNow) {
                     pendingCloudPush = true;
@@ -2969,6 +3009,9 @@
                 }
                 const targetAccountId = accountsStore.activeAccountId;
                 const activeAcc = getActiveAccount();
+                const shouldCreateNew = Boolean(forceNewGist || forceCreateNewGistOnNextPush);
+                forceCreateNewGistOnNextPush = false;
+
                 isSyncingNow = true;
                 pendingCloudPush = false;
                 syncStatus = 'syncing';
@@ -2976,8 +3019,11 @@
                 updateSyncIndicators();
 
                 try {
-                    if (!syncConfig.gistId) {
-                        await findExistingCookbookGist();
+                    if (shouldCreateNew) {
+                        syncConfig.gistId = '';
+                        saveSyncConfig();
+                    } else if (!syncConfig.gistId) {
+                        await findExistingCookbookGist('', true);
                     }
 
                     if ((syncConfig.smartMerge || activeAcc?.type === 'shared') && syncConfig.gistId && !allowKeepalive) {
@@ -3000,8 +3046,9 @@
                     if (accountsStore.activeAccountId !== targetAccountId) return;
 
                     const compactJson = JSON.stringify(state);
+                    const accTag = activeAcc ? `${activeAcc.name} · ${activeAcc.type === 'shared' ? 'Shared' : 'Private'}` : 'Personal';
                     const payloadStr = JSON.stringify({
-                        description: `The Cookbook Sync (${activeAcc ? activeAcc.name : 'Personal'})`,
+                        description: `The Cookbook Sync (${accTag})`,
                         public: false,
                         files: {
                             [GIST_FILENAME]: {
@@ -3011,12 +3058,13 @@
                     });
 
                     const safeKeepalive = Boolean(allowKeepalive && payloadStr.length < 52000);
-                    const url = syncConfig.gistId
-                        ? `https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`
-                        : 'https://api.github.com/gists';
+                    const isCreating = !syncConfig.gistId;
+                    const url = isCreating
+                        ? 'https://api.github.com/gists'
+                        : `https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`;
 
                     const res = await fetch(url, {
-                        method: syncConfig.gistId ? 'PATCH' : 'POST',
+                        method: isCreating ? 'POST' : 'PATCH',
                         keepalive: safeKeepalive,
                         cache: 'no-store',
                         headers: {
@@ -3031,7 +3079,7 @@
                         let msg = `GitHub HTTP ${res.status}`;
                         if (res.status === 401) msg = 'HTTP 401: Invalid or expired GitHub token';
                         else if (res.status === 403) msg = 'HTTP 403: Token missing "gist" scope (use Classic token ghp_)';
-                        else if (res.status === 404) msg = 'HTTP 404: Gist ID not found — clear Gist ID or Scan Gists';
+                        else if (res.status === 404) msg = 'HTTP 404: Gist ID not found — clear Gist ID or Choose Gist';
                         throw new Error(msg);
                     }
 
@@ -3048,8 +3096,12 @@
                     syncStatus = 'ok';
                     lastSyncError = '';
                     lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                    lastRemoteSummary = `Cloud Gist #${syncConfig.gistId.slice(0, 8)} has ${state.recipes.length} ${state.recipes.length === 1 ? 'recipe' : 'recipes'} · Pushed ${lastSyncedAt}`;
-                    if (!silent) showToast(`Synced ${state.recipes.length} recipes to GitHub!`);
+                    lastRemoteSummary = `Cloud Gist #${syncConfig.gistId.slice(0, 8)} has ${state.recipes.length} ${state.recipes.length === 1 ? 'recipe' : 'recipes'} · ${isCreating ? 'Created' : 'Pushed'} ${lastSyncedAt}`;
+                    if (!silent) {
+                        showToast(isCreating
+                            ? `Created new Gist #${syncConfig.gistId.slice(0, 8)} & synced!`
+                            : `Synced ${state.recipes.length} recipes to GitHub!`);
+                    }
                 } catch (err) {
                     syncStatus = 'error';
                     lastSyncError = (err && err.message) ? err.message : 'Network error — check internet & token';
@@ -3079,12 +3131,12 @@
 
                 try {
                     if (!syncConfig.gistId) {
-                        await findExistingCookbookGist();
+                        await findExistingCookbookGist('', true);
                     }
                     if (!syncConfig.gistId) {
                         syncStatus = 'idle';
-                        lastRemoteSummary = 'No cookbook Gist found on this GitHub account yet — tap Save & Push to create one.';
-                        if (!silent) showToast('No cloud backup found yet — tap Save & Push first');
+                        lastRemoteSummary = 'No separate cookbook Gist linked yet — tap Choose Existing Gist or Save & Push to create one.';
+                        if (!silent) showToast('No unlinked Gist found — tap Choose Existing Gist or Save & Push');
                         return;
                     }
 
@@ -3173,7 +3225,7 @@
                 }
             }
 
-            // ==================== ACCOUNTS MODAL UI & SYNC KEY SHARING ====================
+            // ==================== ACCOUNTS MODAL UI & MULTI-GIST CHOOSER ====================
 
             function encodeSyncKey(account) {
                 const payload = {
@@ -3209,10 +3261,33 @@
                 };
             }
 
-            async function renderGistScannerInto(containerEl, tokenInputEl, gistInputEl) {
+            function refreshAccountEditorTokenHints() {
+                const editId = document.getElementById('account-edit-id')?.value.trim() || '';
+                const type = document.getElementById('account-edit-type')?.value || 'personal';
+                const token = (document.getElementById('account-edit-token')?.value || '').trim();
+                const reuseBtn = document.getElementById('btn-reuse-existing-token');
+                const hintEl = document.getElementById('account-shared-token-hint');
+                const reusable = findReusableTokenAccount(editId);
+
+                if (reuseBtn) {
+                    if (reusable && token !== reusable.sync.token) {
+                        reuseBtn.textContent = `Use Same Token as "${reusable.name}"`;
+                        reuseBtn.classList.remove('hidden');
+                    } else {
+                        reuseBtn.classList.add('hidden');
+                    }
+                }
+
+                if (hintEl) {
+                    const sharesTokenWithOther = Boolean(token && accountsStore.accounts.some(a => a.id !== editId && a.sync?.token === token));
+                    hintEl.classList.toggle('hidden', !(type === 'shared' && sharesTokenWithOther));
+                }
+            }
+
+            async function renderGistScannerInto(containerEl, tokenInputEl, gistInputEl, editingAccountId = '', onPickedCallback = null) {
                 const token = (tokenInputEl?.value || '').trim();
                 if (!token) {
-                    showToast('Paste your GitHub token first');
+                    showToast('Paste your GitHub token (or tap Use Same Token) first');
                     return;
                 }
                 containerEl.classList.remove('hidden');
@@ -3220,10 +3295,13 @@
                 try {
                     const matches = await listCookbookGists(token);
                     if (matches.length === 0) {
-                        containerEl.innerHTML = `<p class="text-[11px] text-mutedrose">No existing cookbook Gists found on this token yet. Tap <strong>Save &amp; Push</strong> to create one.</p>`;
+                        containerEl.innerHTML = `<p class="text-[11px] text-mutedrose">No existing cookbook Gists found on this token yet. Tap <strong>Save &amp; Push</strong> to create a brand-new Gist.</p>`;
                         return;
                     }
-                    const enriched = await Promise.all(matches.slice(0, 8).map(async g => {
+                    const usedByOthers = getOtherAccountsGistIds(editingAccountId);
+                    const currentGistVal = (gistInputEl?.value || '').trim();
+
+                    const enriched = await Promise.all(matches.slice(0, 10).map(async g => {
                         let count = '?';
                         let title = 'The Cookbook';
                         try {
@@ -3233,21 +3311,38 @@
                                 title = content.cookbookTitle || title;
                             }
                         } catch (_) {}
-                        return { id: g.id, updated: g.updated_at, count, title };
+                        return {
+                            id: g.id,
+                            description: g.description || '',
+                            updated: g.updated_at,
+                            count,
+                            title,
+                            usedBy: usedByOthers.get(g.id) || ''
+                        };
                     }));
 
                     containerEl.innerHTML = `
-                        <p class="text-[11px] font-bold text-rosewood">Found ${enriched.length} cookbook ${enriched.length === 1 ? 'Gist' : 'Gists'} — tap one to select:</p>
-                        ${enriched.map(g => `
-                            <button type="button" data-pick-gist-id="${escapeHtml(g.id)}"
-                                class="w-full text-left p-2 rounded-lg bg-obsidian hover:bg-merlot/60 border border-bordeaux flex items-center justify-between gap-2 transition">
-                                <div class="min-w-0">
-                                    <p class="text-xs font-bold text-blush truncate">${escapeHtml(g.title)} · <span class="text-rosewood">${g.count} recipes</span></p>
-                                    <p class="text-[10px] font-mono text-mutedrose truncate">#${escapeHtml(g.id.slice(0, 12))} · ${new Date(g.updated).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
-                                </div>
-                                <span class="text-[10px] font-bold text-blush px-2 py-0.5 rounded bg-crimson shrink-0">Use</span>
-                            </button>
-                        `).join('')}
+                        <p class="text-[11px] font-bold text-rosewood">Found ${enriched.length} cookbook ${enriched.length === 1 ? 'Gist' : 'Gists'} on this token — tap one to use:</p>
+                        ${enriched.map(g => {
+                            const isSelected = currentGistVal && currentGistVal === g.id;
+                            const labelBadge = g.usedBy
+                                ? `<span class="px-1.5 py-0.5 rounded bg-merlot/70 text-[10px] font-bold text-blush">Used by: ${escapeHtml(g.usedBy)}</span>`
+                                : (isSelected ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[10px] font-bold text-emerald-300">Current</span>` : `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-[10px] font-bold text-sky-300">Available</span>`);
+                            return `
+                                <button type="button" data-pick-gist-id="${escapeHtml(g.id)}"
+                                    class="w-full text-left p-2.5 rounded-lg bg-velvet hover:bg-merlot/60 border ${isSelected ? 'border-rosewood' : 'border-bordeaux'} flex items-center justify-between gap-2 transition">
+                                    <div class="min-w-0 space-y-0.5">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <p class="text-xs font-bold text-blush truncate">${escapeHtml(g.title)} · <span class="text-rosewood">${g.count} recipes</span></p>
+                                            ${labelBadge}
+                                        </div>
+                                        <p class="text-[10px] text-mutedrose truncate">${escapeHtml(g.description || 'Cookbook Gist')}</p>
+                                        <p class="text-[10px] font-mono text-mutedrose/80 truncate">#${escapeHtml(g.id.slice(0, 12))} · ${new Date(g.updated).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-blush px-2 py-1 rounded bg-crimson shrink-0">Select</span>
+                                </button>
+                            `;
+                        }).join('')}
                     `;
 
                     containerEl.onclick = e => {
@@ -3255,7 +3350,8 @@
                         if (!pick) return;
                         gistInputEl.value = pick.dataset.pickGistId;
                         containerEl.classList.add('hidden');
-                        showToast(`Selected Gist #${pick.dataset.pickGistId.slice(0, 8)} — now tap Save & Pull`);
+                        if (typeof onPickedCallback === 'function') onPickedCallback(pick.dataset.pickGistId);
+                        showToast(`Selected Gist #${pick.dataset.pickGistId.slice(0, 8)} — tap Save & Pull or Save & Push`);
                     };
                 } catch (err) {
                     containerEl.innerHTML = `<p class="text-[11px] text-rose-400 font-semibold">${escapeHtml(err.message || 'Scan failed')}</p>`;
@@ -3298,7 +3394,7 @@
                     const isActive = acc.id === activeAcc.id;
                     const isShared = acc.type === 'shared';
                     const hasSync = !!acc.sync.token;
-                    const shortGist = acc.sync.gistId ? `#${acc.sync.gistId.slice(0, 6)}` : (hasSync ? 'Token set' : 'Local only');
+                    const shortGist = acc.sync.gistId ? `Gist #${acc.sync.gistId.slice(0, 6)}` : (hasSync ? 'No Gist yet' : 'Local only');
                     const recipeCount = Array.isArray(acc.state?.recipes) ? acc.state.recipes.length : 0;
 
                     return `
@@ -3336,6 +3432,21 @@
                 }
             }
 
+            let editorWantsNewSeparateGist = false;
+
+            function updateAccountGistModeNote() {
+                const note = document.getElementById('account-gist-mode-note');
+                const gistVal = (document.getElementById('account-edit-gist')?.value || '').trim();
+                if (!note) return;
+                if (editorWantsNewSeparateGist && !gistVal) {
+                    note.innerHTML = `<span class="text-emerald-300 font-semibold">Ready to create a brand-new separate Gist!</span> Tap <strong>Save &amp; Push</strong> below and it will get its own unique Gist ID without touching your other accounts.`;
+                } else if (gistVal) {
+                    note.innerHTML = `Linked to Gist <code class="text-rosewood">#${escapeHtml(gistVal.slice(0, 10))}</code>. Tap <strong>Save &amp; Pull</strong> to load its recipes, or <strong>Save &amp; Push</strong> to upload.`;
+                } else {
+                    note.innerHTML = `Tap <strong>Choose Existing Gist</strong> to pick one of your Gists, or leave blank + tap <strong>Save &amp; Push</strong> to create a new separate Gist.`;
+                }
+            }
+
             function openAccountEditor(accountId = null) {
                 const form = document.getElementById('form-account-editor');
                 const heading = document.getElementById('account-editor-heading');
@@ -3349,6 +3460,7 @@
                 if (accountId) {
                     const acc = accountsStore.accounts.find(a => a.id === accountId);
                     if (!acc) return;
+                    editorWantsNewSeparateGist = false;
                     heading.textContent = `Edit Account: ${acc.name}`;
                     document.getElementById('account-edit-id').value = acc.id;
                     document.getElementById('account-edit-name').value = acc.name;
@@ -3360,11 +3472,13 @@
                     if (blankRow) blankRow.classList.add('hidden');
                     if (delBtn) delBtn.classList.toggle('hidden', accountsStore.accounts.length <= 1);
                 } else {
+                    const reusable = findReusableTokenAccount('');
+                    editorWantsNewSeparateGist = true;
                     heading.textContent = 'Add New Account';
                     document.getElementById('account-edit-id').value = '';
                     document.getElementById('account-edit-name').value = '';
                     document.getElementById('account-edit-type').value = 'shared';
-                    document.getElementById('account-edit-token').value = '';
+                    document.getElementById('account-edit-token').value = reusable ? reusable.sync.token : '';
                     document.getElementById('account-edit-gist').value = '';
                     document.getElementById('account-edit-autosync').checked = true;
                     document.getElementById('account-edit-smartmerge').checked = true;
@@ -3372,6 +3486,8 @@
                     if (blankRow) blankRow.classList.remove('hidden');
                     if (delBtn) delBtn.classList.add('hidden');
                 }
+                refreshAccountEditorTokenHints();
+                updateAccountGistModeNote();
                 form.classList.remove('hidden');
             }
 
@@ -3389,7 +3505,9 @@
                     return;
                 }
 
+                const shouldForceNewGist = Boolean(mode === 'push' && !gistId && (editorWantsNewSeparateGist || !editId));
                 let targetAcc = null;
+
                 if (editId) {
                     targetAcc = accountsStore.accounts.find(a => a.id === editId);
                     if (!targetAcc) return;
@@ -3431,7 +3549,7 @@
                     if (mode === 'pull') {
                         await pullFromCloud(true, false);
                     } else {
-                        await pushToCloud(false, false);
+                        await pushToCloud(false, false, shouldForceNewGist);
                     }
                 } else {
                     showToast(`Saved account "${name}" (local only)`);
@@ -3837,7 +3955,8 @@
                     renderGistScannerInto(
                         document.getElementById('sync-gist-picker'),
                         document.getElementById('sync-token-input'),
-                        document.getElementById('sync-gist-input')
+                        document.getElementById('sync-gist-input'),
+                        accountsStore.activeAccountId
                     );
                 });
                 document.getElementById('btn-sync-save-push').addEventListener('click', () => {
@@ -3870,7 +3989,7 @@
                     showToast('Cloud sync disconnected for this account');
                 });
 
-                // Accounts Modal Events (All account management contained here)
+                // Accounts Modal Events (All account & multi-gist management contained here)
                 document.getElementById('btn-open-accounts').addEventListener('click', () => {
                     document.getElementById('form-account-editor').classList.add('hidden');
                     document.getElementById('accounts-paste-panel').classList.add('hidden');
@@ -3891,12 +4010,41 @@
                     if (e.target.value === 'shared') {
                         document.getElementById('account-edit-smartmerge').checked = true;
                     }
+                    refreshAccountEditorTokenHints();
+                });
+                document.getElementById('account-edit-token').addEventListener('input', refreshAccountEditorTokenHints);
+                document.getElementById('account-edit-gist').addEventListener('input', () => {
+                    if (document.getElementById('account-edit-gist').value.trim()) {
+                        editorWantsNewSeparateGist = false;
+                    }
+                    updateAccountGistModeNote();
+                });
+                document.getElementById('btn-reuse-existing-token').addEventListener('click', () => {
+                    const editId = document.getElementById('account-edit-id').value.trim();
+                    const reusable = findReusableTokenAccount(editId);
+                    if (!reusable) return;
+                    document.getElementById('account-edit-token').value = reusable.sync.token;
+                    refreshAccountEditorTokenHints();
+                    showToast(`Filled token from "${reusable.name}"`);
+                });
+                document.getElementById('btn-account-new-gist').addEventListener('click', () => {
+                    editorWantsNewSeparateGist = true;
+                    document.getElementById('account-edit-gist').value = '';
+                    document.getElementById('account-gist-picker').classList.add('hidden');
+                    updateAccountGistModeNote();
+                    showToast('Ready — tap Save & Push to create a brand-new separate Gist');
                 });
                 document.getElementById('btn-account-scan-gists').addEventListener('click', () => {
+                    const editId = document.getElementById('account-edit-id').value.trim();
                     renderGistScannerInto(
                         document.getElementById('account-gist-picker'),
                         document.getElementById('account-edit-token'),
-                        document.getElementById('account-edit-gist')
+                        document.getElementById('account-edit-gist'),
+                        editId,
+                        () => {
+                            editorWantsNewSeparateGist = false;
+                            updateAccountGistModeNote();
+                        }
                     );
                 });
                 document.getElementById('accounts-list').addEventListener('click', e => {
