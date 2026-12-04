@@ -10,6 +10,11 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const indexPath = path.join(__dirname, 'index.html');
 
+app.get('/firebase-applet-config.json', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
+});
+
 app.get(['/', '/index.html'], (_req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.sendFile(indexPath);

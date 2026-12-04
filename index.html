@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.20" />
+    <meta name="app-version" content="2026.12.04.23" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -276,8 +276,8 @@
                         <span>Macro Targets</span>
                     </button>
 
-                    <!-- Unified Cookbooks & Cloud Sync Icon Button (left of Settings) -->
-                    <button id="btn-open-accounts" type="button" aria-label="Cookbooks & Cloud Sync" title="Cookbooks & Cloud Sync"
+                    <!-- Account & Cookbooks Icon Button (left of Settings) -->
+                    <button id="btn-open-accounts" type="button" aria-label="Account & Cookbooks" title="Account & Cookbooks"
                         class="w-10 h-10 shrink-0 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux hover:border-rosewood/50 text-blush flex items-center justify-center transition">
                         <svg class="w-4 h-4 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -1103,7 +1103,7 @@
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                                 <p class="text-xs font-extrabold text-blush truncate">Gemini API Key Saved</p>
                             </div>
-                            <p class="text-[11px] text-mutedrose mt-0.5 leading-snug">Shared across all cookbooks and encrypted in Cloud Sync so it carries over to your other devices.</p>
+                            <p class="text-[11px] text-mutedrose mt-0.5 leading-snug">Saved privately to your account and synced automatically across all your devices.</p>
                         </div>
                         <button id="btn-toggle-gemini-key" type="button" class="text-xs font-bold text-rosewood hover:underline shrink-0">
                             Change Key
@@ -1119,7 +1119,7 @@
                             <button id="btn-cancel-gemini-key" type="button" class="hidden text-xs text-mutedrose hover:text-blush">Cancel</button>
                         </div>
                         <p class="text-[11px] text-mutedrose leading-snug">
-                            Used for <strong>AI Recipe Importer</strong> across all cookbooks. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-rosewood font-semibold underline hover:text-blush">aistudio.google.com/apikey</a>. Syncs encrypted via Cloud Sync.
+                            Used for <strong>AI Recipe Importer</strong> across all cookbooks. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-rosewood font-semibold underline hover:text-blush">aistudio.google.com/apikey</a>. Syncs privately with your account.
                         </p>
                         <div class="flex gap-2">
                             <input id="gemini-key-input" type="password" placeholder="AIzaSy..."
@@ -1143,7 +1143,7 @@
                 <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</span>
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.20</span>
+                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.23</span>
                         <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
@@ -1167,69 +1167,68 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL 7: UNIFIED COOKBOOKS & CLOUD SYNC ==================== -->
+    <!-- ==================== MODAL 7: ACCOUNT & COOKBOOKS ==================== -->
     <div id="modal-accounts" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4">
         <div class="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <h3 class="text-base sm:text-lg font-extrabold text-blush">Cookbooks &amp; Cloud Sync</h3>
-                    <p id="accounts-modal-subtitle" class="text-xs text-mutedrose truncate">One Cloud Key · Separate cookbooks for private &amp; shared use</p>
+                    <h3 class="text-base sm:text-lg font-extrabold text-blush">Account &amp; Cookbooks</h3>
+                    <p id="accounts-modal-subtitle" class="text-xs text-mutedrose truncate">Personal</p>
                 </div>
                 <button id="btn-close-accounts" type="button" aria-label="Close"
                     class="w-9 h-9 rounded-xl bg-obsidian/70 hover:bg-merlot text-mutedrose hover:text-blush flex items-center justify-center shrink-0">✕</button>
             </div>
 
-            <!-- Single App-Wide Cloud Connection Card -->
-            <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-bordeaux/80 space-y-3">
-                <!-- Connected Summary Row -->
-                <div id="cloud-connected-view" class="hidden space-y-2.5">
-                    <div class="flex items-center justify-between gap-2.5">
+            <!-- Account Card -->
+            <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-bordeaux/80 space-y-2.5">
+                <!-- Signed-In View -->
+                <div id="cloud-connected-view" class="hidden space-y-1.5">
+                    <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span id="cloud-status-badge-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                                <p id="cloud-status-heading" class="text-xs font-extrabold text-blush truncate">Cloud Connected</p>
-                            </div>
-                            <p id="cloud-status-detail" class="text-[11px] text-mutedrose mt-0.5 leading-snug">All cookbooks sync automatically using your saved Cloud Key.</p>
+                            <p class="text-[11px] text-mutedrose">Signed in as</p>
+                            <p id="cloud-status-heading" class="text-sm font-extrabold text-blush truncate">@user</p>
                         </div>
-                        <button id="btn-cloud-sync-now" type="button"
-                            class="min-h-[34px] px-3.5 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
-                            Sync Now
+                        <button id="btn-sign-out" type="button"
+                            class="min-h-[34px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-rosewood hover:text-blush transition shrink-0">
+                            Sign Out
                         </button>
                     </div>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-bordeaux/50 text-[11px]">
-                        <span class="text-mutedrose">One key · separate cloud copy per cookbook</span>
-                        <button id="btn-toggle-cloud-key" type="button" class="font-bold text-rosewood hover:underline shrink-0">
-                            Change Key
-                        </button>
-                    </div>
+                    <p id="cloud-status-detail" class="hidden text-xs font-semibold text-rose-400 leading-snug"></p>
                 </div>
 
-                <!-- Cloud Key Setup / Edit Form -->
-                <div id="cloud-key-form" class="space-y-2.5">
+                <!-- Sign In / Create Account Form -->
+                <form id="auth-username-form" class="space-y-3">
                     <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span id="cloud-key-status-dot" class="w-2 h-2 rounded-full bg-mutedrose/50 shrink-0"></span>
-                            <label for="cloud-key-input" class="text-xs font-extrabold text-blush">Cloud Key</label>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Account</span>
+                        <div class="inline-flex rounded-lg bg-velvet border border-bordeaux p-0.5 text-[11px]">
+                            <button id="btn-auth-mode-signin" type="button"
+                                class="px-2.5 py-1 rounded-md font-bold bg-crimson text-blush transition">Sign In</button>
+                            <button id="btn-auth-mode-signup" type="button"
+                                class="px-2.5 py-1 rounded-md font-semibold text-mutedrose hover:text-blush transition">Create Account</button>
                         </div>
-                        <button id="btn-cancel-cloud-key" type="button" class="hidden text-xs text-mutedrose hover:text-blush">Cancel</button>
                     </div>
-                    <p class="text-[11px] text-mutedrose leading-snug">
-                        Paste your GitHub key once here. Every private and shared cookbook will automatically sync to its own separate cloud copy.
-                    </p>
-                    <div class="flex gap-2">
-                        <input id="cloud-key-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-                            class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
-                        <button id="btn-save-cloud-key" type="button"
-                            class="min-h-[38px] px-4 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
-                            Save Key
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label for="auth-username-input" class="block text-[11px] font-semibold text-mutedrose mb-1">Username</label>
+                            <input id="auth-username-input" type="text" required minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false"
+                                placeholder="Username"
+                                class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                        </div>
+                        <div>
+                            <label for="auth-password-input" class="block text-[11px] font-semibold text-mutedrose mb-1">Password</label>
+                            <input id="auth-password-input" type="password" required minlength="6" autocomplete="current-password"
+                                placeholder="6+ characters"
+                                class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                        </div>
+                    </div>
+                    <p id="auth-error-msg" class="hidden text-xs font-semibold text-rose-400 leading-snug"></p>
+                    <div class="flex justify-end">
+                        <button id="btn-auth-submit" type="submit"
+                            class="min-h-[36px] px-4 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
+                            Sign In
                         </button>
                     </div>
-                    <div id="cloud-disconnect-row" class="hidden pt-1 flex justify-end">
-                        <button id="btn-disconnect-cloud-key" type="button" class="text-[11px] font-semibold text-rosewood hover:underline">
-                            Disconnect Cloud Key
-                        </button>
-                    </div>
-                </div>
+                </form>
             </div>
 
             <!-- Saved Cookbooks Switcher List -->
@@ -1250,17 +1249,17 @@
                 <div id="accounts-list" class="space-y-2"></div>
             </div>
 
-            <!-- Simple Join with Share Code Panel -->
+            <!-- Join a Shared Cookbook with Invite Code -->
             <div id="accounts-paste-panel" class="hidden p-4 rounded-2xl bg-obsidian/90 border border-rosewood/50 space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-blush">Join a Cookbook</span>
+                    <span class="text-xs font-extrabold text-blush">Join a Shared Cookbook</span>
                     <button id="btn-cancel-paste-key" type="button" class="text-xs text-mutedrose hover:text-blush">✕</button>
                 </div>
                 <p class="text-xs text-mutedrose leading-relaxed">
-                    Paste a Share Code from your phone, iPad, Chrome, or a friend to connect to that exact cookbook here.
+                    Enter the Invite Code from a friend's shared cookbook to collaborate on recipes, meal plans, and groceries together.
                 </p>
-                <textarea id="input-paste-sync-key" rows="2" placeholder="Paste Share Code here..."
-                    class="w-full px-3 py-2 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs font-mono text-blush"></textarea>
+                <input id="input-paste-sync-key" type="text" maxlength="32" autocapitalize="characters" spellcheck="false" placeholder="e.g. CB-7X4K-9M2P"
+                    class="w-full min-h-[38px] px-3 py-2 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm font-mono uppercase tracking-wider text-blush" />
                 <div class="flex justify-end gap-2">
                     <button id="btn-import-sync-key" type="button"
                         class="min-h-[36px] px-4 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
@@ -1269,19 +1268,18 @@
                 </div>
             </div>
 
-            <!-- Clean Add / Edit Cookbook Form (No Advanced Options) -->
+            <!-- Add / Edit Cookbook Form -->
             <form id="form-account-editor" class="hidden p-4 rounded-2xl bg-obsidian/85 border border-bordeaux space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
                     <h4 id="account-editor-heading" class="text-xs font-extrabold uppercase tracking-wider text-rosewood">New Cookbook</h4>
                     <button id="btn-close-account-editor" type="button" class="text-xs text-mutedrose hover:text-blush">✕</button>
                 </div>
                 <input type="hidden" id="account-edit-id" />
-                <input type="hidden" id="account-edit-gist" />
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-xs font-semibold text-mutedrose mb-1">Cookbook Name</label>
-                        <input id="account-edit-name" type="text" required maxlength="40" placeholder="e.g., Shared with Sarah"
+                        <input id="account-edit-name" type="text" required maxlength="60" placeholder="e.g., Shared with Sarah"
                             class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
                     </div>
                     <div>
@@ -1292,25 +1290,6 @@
                             <option value="shared">Shared with a Friend</option>
                         </select>
                     </div>
-                </div>
-
-                <!-- Separate Cloud Copy Chooser (shown whenever Cloud Key is connected) -->
-                <div id="account-storage-box" class="p-3 rounded-xl bg-velvet/75 border border-bordeaux/80 space-y-2.5">
-                    <p class="text-xs font-bold text-blush">Cloud Copy for This Cookbook</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button id="btn-account-new-gist" type="button"
-                            class="min-h-[38px] px-3 py-2 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-blush transition">
-                            Start Brand-New
-                        </button>
-                        <button id="btn-account-scan-gists" type="button"
-                            class="min-h-[38px] px-3 py-2 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-rosewood hover:text-blush transition">
-                            Pick Saved Book
-                        </button>
-                    </div>
-                    <p id="account-gist-mode-note" class="text-xs text-mutedrose leading-snug">
-                        Starts a fresh separate cloud copy for this cookbook.
-                    </p>
-                    <div id="account-gist-picker" class="hidden space-y-1.5 p-2.5 rounded-xl bg-obsidian/90 border border-rosewood/40"></div>
                 </div>
 
                 <!-- Optional Starter Option (only for brand-new cookbooks) -->
@@ -1331,16 +1310,16 @@
                 </div>
             </form>
 
-            <!-- Active Cookbook Quick Share & Copy Recipes -->
+            <!-- Share Cookbook & Copy Recipes -->
             <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-bordeaux/70 space-y-3">
                 <div class="flex items-center justify-between gap-3">
                     <div class="min-w-0">
-                        <p class="text-xs font-extrabold text-blush">Share or Open on Another Device</p>
-                        <p id="accounts-active-diag" class="text-[11px] text-mutedrose leading-snug">Copy a Share Code to open this cookbook on Chrome, iPad, or a friend's phone.</p>
+                        <p class="text-xs font-extrabold text-blush">Share with a Friend</p>
+                        <p id="accounts-active-diag" class="text-[11px] text-mutedrose leading-snug">Sign in above to share a cookbook.</p>
                     </div>
                     <button id="btn-copy-active-sync-key" type="button"
                         class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-rosewood/50 text-xs font-bold text-rosewood hover:text-blush transition shrink-0">
-                        Copy Share Code
+                        Copy Code
                     </button>
                 </div>
 
@@ -1367,6 +1346,834 @@
         Saved!
     </div>
 
+    <!-- ==================== FIREBASE SDK BRIDGE (USERNAME AUTH & LIVE FIRESTORE SYNC) ==================== -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import {
+            getAuth,
+            onAuthStateChanged,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut
+        } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+        import {
+            getFirestore,
+            doc,
+            collection,
+            getDoc,
+            getDocFromServer,
+            getDocs,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            writeBatch,
+            query,
+            where,
+            limit,
+            onSnapshot,
+            serverTimestamp
+        } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+        const OperationType = {
+            CREATE: 'create',
+            UPDATE: 'update',
+            DELETE: 'delete',
+            LIST: 'list',
+            GET: 'get',
+            WRITE: 'write'
+        };
+
+        const AUTH_SYNTHETIC_DOMAIN = 'users.thecookbook.app';
+        const VALID_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        const VALID_SLOTS = ['Breakfast', 'Coffee & Shakes', 'Lunch', 'Dinner', 'Snacks'];
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let firebaseReady = false;
+        let firebaseInitError = '';
+        let authReady = false;
+        let currentUser = null;
+        let currentUsername = '';
+        let authListeners = [];
+
+        function normalizeUsername(raw) {
+            return String(raw || '').trim().replace(/^@+/, '').toLowerCase();
+        }
+
+        function isValidUsername(name) {
+            return /^[a-z0-9_.-]{3,24}$/.test(name);
+        }
+
+        function usernameToAuthEmail(username) {
+            return `${normalizeUsername(username)}@${AUTH_SYNTHETIC_DOMAIN}`;
+        }
+
+        function authEmailToUsername(email) {
+            const s = String(email || '').trim().toLowerCase();
+            if (!s) return '';
+            return s.split('@')[0] || '';
+        }
+
+        function sanitizeId(raw, prefix = 'id') {
+            const cleaned = String(raw || '').replace(/[^a-zA-Z0-9_\-]/g, '-').replace(/-+/g, '-').slice(0, 120);
+            if (cleaned && /^[a-zA-Z0-9_\-]+$/.test(cleaned)) return cleaned;
+            return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+        }
+
+        function generateInviteCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            const pick = n => {
+                let out = '';
+                for (let i = 0; i < n; i++) out += chars[Math.floor(Math.random() * chars.length)];
+                return out;
+            };
+            return `CB-${pick(4)}-${pick(4)}`;
+        }
+
+        function clampNum(v, min, max, fallback) {
+            const n = Number(v);
+            if (!Number.isFinite(n)) return fallback;
+            return Math.max(min, Math.min(max, Math.round(n)));
+        }
+
+        function sanitizeTargets(t) {
+            const src = (t && typeof t === 'object') ? t : {};
+            const calMin = clampNum(src.calMin, 500, 10000, 1250);
+            const calMax = Math.max(calMin, clampNum(src.calMax, 500, 10000, 1350));
+            const protMin = clampNum(src.protMin, 0, 1000, 95);
+            const protMax = Math.max(protMin, clampNum(src.protMax, 0, 1000, 115));
+            return { calMin, calMax, protMin, protMax };
+        }
+
+        function sanitizeWeek(w) {
+            const out = {};
+            VALID_DAYS.forEach(day => {
+                out[day] = {};
+                const srcDay = (w && typeof w === 'object' && w[day] && typeof w[day] === 'object') ? w[day] : {};
+                VALID_SLOTS.forEach(slot => {
+                    const list = Array.isArray(srcDay[slot]) ? srcDay[slot] : [];
+                    out[day][slot] = list
+                        .map(id => String(id || '').trim().slice(0, 128))
+                        .filter(Boolean)
+                        .slice(0, 20);
+                });
+            });
+            return out;
+        }
+
+        function sanitizeRecipeFields(rec) {
+            const ingredients = (Array.isArray(rec.ingredients) ? rec.ingredients : [])
+                .map(s => String(s || '').trim().slice(0, 300))
+                .filter(Boolean)
+                .slice(0, 80);
+            const instructions = (Array.isArray(rec.instructions) ? rec.instructions : [])
+                .map(s => String(s || '').trim().slice(0, 1000))
+                .filter(Boolean)
+                .slice(0, 60);
+            return {
+                title: String(rec.title || 'Untitled Recipe').trim().slice(0, 120) || 'Untitled Recipe',
+                category: String(rec.category || 'Snacks').trim().slice(0, 40) || 'Snacks',
+                calories: clampNum(rec.calories, 0, 10000, 0),
+                protein: clampNum(rec.protein, 0, 1000, 0),
+                time: String(rec.time || '10 min').trim().slice(0, 40),
+                ingredients,
+                instructions
+            };
+        }
+
+        function sanitizeGroceryFields(item) {
+            const weekCount = clampNum(item.weekCount, 0, 999, 0);
+            const manualCount = clampNum(item.manualCount, 0, 999, 0);
+            const count = clampNum(item.count || (weekCount + manualCount) || 1, 1, 999, 1);
+            const label = String(item.label || item.key || 'Item').trim().slice(0, 160) || 'Item';
+            const key = String(item.key || label.toLowerCase()).trim().slice(0, 120) || 'item';
+            return {
+                key,
+                label,
+                count,
+                weekCount,
+                manualCount,
+                checked: Boolean(item.checked)
+            };
+        }
+
+        function handleFirestoreError(error, operationType, path) {
+            const errInfo = {
+                error: error instanceof Error ? error.message : String(error),
+                authInfo: {
+                    userId: auth && auth.currentUser ? auth.currentUser.uid : null,
+                    email: auth && auth.currentUser ? auth.currentUser.email : null,
+                    emailVerified: auth && auth.currentUser ? auth.currentUser.emailVerified : null,
+                    isAnonymous: auth && auth.currentUser ? auth.currentUser.isAnonymous : null,
+                    tenantId: auth && auth.currentUser ? auth.currentUser.tenantId : null,
+                    providerInfo: (auth && auth.currentUser && Array.isArray(auth.currentUser.providerData))
+                        ? auth.currentUser.providerData.map(p => ({ providerId: p.providerId, email: p.email }))
+                        : []
+                },
+                operationType,
+                path
+            };
+            console.error('Firestore Error: ', JSON.stringify(errInfo));
+            throw new Error(JSON.stringify(errInfo));
+        }
+
+        function friendlyAuthError(err) {
+            const code = (err && err.code) ? String(err.code) : '';
+            if (code === 'auth/operation-not-allowed') {
+                return 'Enable Email/Password sign-in once in Firebase Console (Authentication → Sign-in method) so username accounts work.';
+            }
+            if (code === 'auth/email-already-in-use') {
+                return 'That username is already taken — choose another or switch to Sign In.';
+            }
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+                return 'Incorrect username or password.';
+            }
+            if (code === 'auth/weak-password') {
+                return 'Password must be at least 6 characters.';
+            }
+            if (code === 'auth/too-many-requests') {
+                return 'Too many attempts — wait a moment and try again.';
+            }
+            if (code === 'auth/network-request-failed') {
+                return 'Network error — check your internet connection.';
+            }
+            return (err && err.message) ? err.message : 'Could not sign in right now.';
+        }
+
+        async function testConnection() {
+            if (!db) return;
+            try {
+                await getDocFromServer(doc(db, 'test', 'connection'));
+            } catch (error) {
+                if (error instanceof Error && error.message.includes('the client is offline')) {
+                    console.error('Please check your Firebase configuration.');
+                }
+            }
+        }
+
+        function notifyAuthState() {
+            const payload = {
+                ready: firebaseReady,
+                authReady,
+                user: currentUser ? { uid: currentUser.uid, username: currentUsername } : null,
+                initError: firebaseInitError
+            };
+            authListeners.forEach(fn => {
+                try { fn(payload); } catch (_) {}
+            });
+        }
+
+        async function initFirebase() {
+            try {
+                const res = await fetch('./firebase-applet-config.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error(`Missing firebase-applet-config.json (${res.status})`);
+                const firebaseConfig = await res.json();
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+                auth = getAuth(app);
+                firebaseReady = true;
+                testConnection();
+
+                onAuthStateChanged(auth, async user => {
+                    currentUser = user || null;
+                    currentUsername = user ? authEmailToUsername(user.email) : '';
+                    authReady = true;
+                    notifyAuthState();
+                });
+            } catch (err) {
+                firebaseInitError = (err && err.message) ? err.message : 'Firebase unavailable';
+                authReady = true;
+                console.error('Firebase init failed:', firebaseInitError);
+                notifyAuthState();
+            }
+        }
+
+        async function ensureUserProfile(uid, username) {
+            const path = `users/${uid}`;
+            try {
+                const ref = doc(db, 'users', uid);
+                const snap = await getDoc(ref);
+                if (!snap.exists()) {
+                    await setDoc(ref, {
+                        uid,
+                        username,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    });
+                }
+            } catch (error) {
+                handleFirestoreError(error, OperationType.WRITE, path);
+            }
+        }
+
+        async function loadUserSecrets(uid) {
+            const path = `users/${uid}/private/secrets`;
+            try {
+                const snap = await getDoc(doc(db, 'users', uid, 'private', 'secrets'));
+                return snap.exists() ? snap.data() : null;
+            } catch (error) {
+                handleFirestoreError(error, OperationType.GET, path);
+            }
+        }
+
+        async function saveUserSecrets(uid, { geminiApiKey = '', activeCookbookId = '' }) {
+            const path = `users/${uid}/private/secrets`;
+            try {
+                const ref = doc(db, 'users', uid, 'private', 'secrets');
+                const snap = await getDoc(ref);
+                const cleanKey = String(geminiApiKey || '').trim().slice(0, 256);
+                const cleanCb = String(activeCookbookId || '').trim().slice(0, 128);
+                if (snap.exists()) {
+                    await updateDoc(ref, {
+                        geminiApiKey: cleanKey,
+                        activeCookbookId: cleanCb,
+                        updatedAt: serverTimestamp()
+                    });
+                } else {
+                    await setDoc(ref, {
+                        userId: uid,
+                        geminiApiKey: cleanKey,
+                        activeCookbookId: cleanCb,
+                        updatedAt: serverTimestamp()
+                    });
+                }
+            } catch (error) {
+                handleFirestoreError(error, OperationType.WRITE, path);
+            }
+        }
+
+        async function listUserMemberships(uid) {
+            const path = `users/${uid}/memberships`;
+            try {
+                const q = query(
+                    collection(db, 'users', uid, 'memberships'),
+                    where('userId', '==', uid),
+                    limit(50)
+                );
+                const snap = await getDocs(q);
+                return snap.docs.map(d => d.data());
+            } catch (error) {
+                handleFirestoreError(error, OperationType.LIST, path);
+            }
+        }
+
+        async function getCookbookSnapshot(cookbookId) {
+            const cbPath = `cookbooks/${cookbookId}`;
+            try {
+                const cbSnap = await getDoc(doc(db, 'cookbooks', cookbookId));
+                if (!cbSnap.exists()) return null;
+                const recipesQ = query(
+                    collection(db, 'cookbooks', cookbookId, 'recipes'),
+                    where('cookbookId', '==', cookbookId),
+                    limit(250)
+                );
+                const groceriesQ = query(
+                    collection(db, 'cookbooks', cookbookId, 'groceries'),
+                    where('cookbookId', '==', cookbookId),
+                    limit(250)
+                );
+                const [recSnap, grocSnap] = await Promise.all([getDocs(recipesQ), getDocs(groceriesQ)]);
+                return {
+                    cookbook: cbSnap.data(),
+                    recipes: recSnap.docs.map(d => d.data()),
+                    groceries: grocSnap.docs.map(d => d.data())
+                };
+            } catch (error) {
+                handleFirestoreError(error, OperationType.GET, cbPath);
+            }
+        }
+
+        async function createCookbookInCloud(uid, username, { cookbookId, name, type, stateObj }) {
+            const cbId = sanitizeId(cookbookId, 'cb');
+            const cleanName = String(name || 'My Cookbook').trim().slice(0, 60) || 'My Cookbook';
+            const cleanType = type === 'shared' ? 'shared' : 'personal';
+            const inviteCode = cleanType === 'shared' ? generateInviteCode() : '';
+            const st = stateObj || {};
+
+            // Batch 1: Create cookbook + owner membership + user membership index (+ invite if shared) atomically
+            const cbPath = `cookbooks/${cbId}`;
+            try {
+                const batch = writeBatch(db);
+                batch.set(doc(db, 'cookbooks', cbId), {
+                    cookbookId: cbId,
+                    ownerId: uid,
+                    name: cleanName,
+                    type: cleanType,
+                    cookbookTitle: String(st.cookbookTitle || cleanName || 'The Cookbook').trim().slice(0, 80) || 'The Cookbook',
+                    theme: String(st.theme || 'velvet-wine').trim().slice(0, 40) || 'velvet-wine',
+                    appIcon: String(st.appIcon || 'auto').trim().slice(0, 40) || 'auto',
+                    targets: sanitizeTargets(st.targets),
+                    week: sanitizeWeek(st.week),
+                    inviteCode,
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+                batch.set(doc(db, 'cookbooks', cbId, 'members', uid), {
+                    uid,
+                    cookbookId: cbId,
+                    username,
+                    role: 'owner',
+                    inviteCodeUsed: '',
+                    joinedAt: serverTimestamp()
+                });
+                batch.set(doc(db, 'users', uid, 'memberships', cbId), {
+                    userId: uid,
+                    cookbookId: cbId,
+                    role: 'owner',
+                    name: cleanName,
+                    type: cleanType,
+                    joinedAt: serverTimestamp()
+                });
+                if (inviteCode) {
+                    batch.set(doc(db, 'invites', inviteCode), {
+                        inviteCode,
+                        cookbookId: cbId,
+                        ownerId: uid,
+                        cookbookName: cleanName,
+                        createdAt: serverTimestamp()
+                    });
+                }
+                await batch.commit();
+            } catch (error) {
+                handleFirestoreError(error, OperationType.CREATE, cbPath);
+            }
+
+            // Batch 2: Write initial recipes & groceries now that Master Gate membership exists
+            const recipes = Array.isArray(st.recipes) ? st.recipes.slice(0, 250) : [];
+            const groceries = Array.isArray(st.groceryItems) ? st.groceryItems.slice(0, 250) : [];
+            if (recipes.length > 0 || groceries.length > 0) {
+                const ops = [];
+                const usedRids = new Set();
+                recipes.forEach((rec, i) => {
+                    let rid = sanitizeId(rec.id, `rec-${i}`);
+                    if (usedRids.has(rid)) rid = sanitizeId(`${rid}-${i}`, `rec-${i}`);
+                    usedRids.add(rid);
+                    rec.id = rid;
+                    ops.push({
+                        ref: doc(db, 'cookbooks', cbId, 'recipes', rid),
+                        data: {
+                            id: rid,
+                            cookbookId: cbId,
+                            authorId: uid,
+                            ...sanitizeRecipeFields(rec),
+                            createdAt: serverTimestamp(),
+                            updatedAt: serverTimestamp()
+                        }
+                    });
+                });
+                const usedGids = new Set();
+                groceries.forEach((item, i) => {
+                    let gid = sanitizeId(item.id || `g-${item.key || item.label || i}`, `groc-${i}`);
+                    if (usedGids.has(gid)) gid = sanitizeId(`${gid}-${i}`, `groc-${i}`);
+                    usedGids.add(gid);
+                    item.id = gid;
+                    ops.push({
+                        ref: doc(db, 'cookbooks', cbId, 'groceries', gid),
+                        data: {
+                            id: gid,
+                            cookbookId: cbId,
+                            ...sanitizeGroceryFields(item),
+                            updatedAt: serverTimestamp()
+                        }
+                    });
+                });
+                try {
+                    for (let i = 0; i < ops.length; i += 350) {
+                        const chunk = ops.slice(i, i + 350);
+                        const batch = writeBatch(db);
+                        chunk.forEach(op => batch.set(op.ref, op.data));
+                        await batch.commit();
+                    }
+                } catch (error) {
+                    handleFirestoreError(error, OperationType.CREATE, `${cbPath}/recipes`);
+                }
+            }
+
+            return { cookbookId: cbId, inviteCode };
+        }
+
+        async function syncCookbookStateToCloud(uid, cbMeta, stateObj, remoteTracker) {
+            const cbId = cbMeta.cookbookId;
+            const cbPath = `cookbooks/${cbId}`;
+            const tracker = remoteTracker || { recipeIds: new Set(), recipeSigs: new Map(), groceryIds: new Set(), grocerySigs: new Map(), metaSig: '' };
+
+            try {
+                const metaPayload = {
+                    cookbookTitle: String(stateObj.cookbookTitle || 'The Cookbook').trim().slice(0, 80) || 'The Cookbook',
+                    theme: String(stateObj.theme || 'velvet-wine').trim().slice(0, 40) || 'velvet-wine',
+                    appIcon: String(stateObj.appIcon || 'auto').trim().slice(0, 40) || 'auto',
+                    targets: sanitizeTargets(stateObj.targets),
+                    week: sanitizeWeek(stateObj.week)
+                };
+                const nextMetaSig = JSON.stringify(metaPayload);
+
+                const ops = [];
+                if (nextMetaSig !== tracker.metaSig) {
+                    ops.push({
+                        kind: 'update',
+                        ref: doc(db, 'cookbooks', cbId),
+                        data: { ...metaPayload, updatedAt: serverTimestamp() }
+                    });
+                }
+
+                // Diff recipes
+                const currentRecipes = Array.isArray(stateObj.recipes) ? stateObj.recipes.slice(0, 250) : [];
+                const seenRecipeIds = new Set();
+                currentRecipes.forEach((rec, i) => {
+                    let rid = sanitizeId(rec.id, `rec-${i}`);
+                    if (seenRecipeIds.has(rid)) rid = sanitizeId(`${rid}-${i}`, `rec-${i}`);
+                    rec.id = rid;
+                    seenRecipeIds.add(rid);
+                    const fields = sanitizeRecipeFields(rec);
+                    const sig = JSON.stringify(fields);
+                    if (!tracker.recipeIds.has(rid)) {
+                        ops.push({
+                            kind: 'set',
+                            ref: doc(db, 'cookbooks', cbId, 'recipes', rid),
+                            data: {
+                                id: rid,
+                                cookbookId: cbId,
+                                authorId: uid,
+                                ...fields,
+                                createdAt: serverTimestamp(),
+                                updatedAt: serverTimestamp()
+                            }
+                        });
+                    } else if (tracker.recipeSigs.get(rid) !== sig) {
+                        ops.push({
+                            kind: 'update',
+                            ref: doc(db, 'cookbooks', cbId, 'recipes', rid),
+                            data: { ...fields, updatedAt: serverTimestamp() }
+                        });
+                    }
+                });
+                tracker.recipeIds.forEach(oldId => {
+                    if (!seenRecipeIds.has(oldId)) {
+                        ops.push({ kind: 'delete', ref: doc(db, 'cookbooks', cbId, 'recipes', oldId) });
+                    }
+                });
+
+                // Diff groceries
+                const currentGroceries = Array.isArray(stateObj.groceryItems) ? stateObj.groceryItems.slice(0, 250) : [];
+                const seenGroceryIds = new Set();
+                currentGroceries.forEach((item, i) => {
+                    let gid = sanitizeId(item.id || `g-${item.key || item.label || i}`, `groc-${i}`);
+                    if (seenGroceryIds.has(gid)) gid = sanitizeId(`${gid}-${i}`, `groc-${i}`);
+                    item.id = gid;
+                    seenGroceryIds.add(gid);
+                    const fields = sanitizeGroceryFields(item);
+                    const sig = JSON.stringify(fields);
+                    if (!tracker.groceryIds.has(gid)) {
+                        ops.push({
+                            kind: 'set',
+                            ref: doc(db, 'cookbooks', cbId, 'groceries', gid),
+                            data: {
+                                id: gid,
+                                cookbookId: cbId,
+                                ...fields,
+                                updatedAt: serverTimestamp()
+                            }
+                        });
+                    } else if (tracker.grocerySigs.get(gid) !== sig) {
+                        ops.push({
+                            kind: 'update',
+                            ref: doc(db, 'cookbooks', cbId, 'groceries', gid),
+                            data: { ...fields, updatedAt: serverTimestamp() }
+                        });
+                    }
+                });
+                tracker.groceryIds.forEach(oldId => {
+                    if (!seenGroceryIds.has(oldId)) {
+                        ops.push({ kind: 'delete', ref: doc(db, 'cookbooks', cbId, 'groceries', oldId) });
+                    }
+                });
+
+                if (ops.length === 0) return false;
+
+                for (let i = 0; i < ops.length; i += 350) {
+                    const chunk = ops.slice(i, i + 350);
+                    const batch = writeBatch(db);
+                    chunk.forEach(op => {
+                        if (op.kind === 'set') batch.set(op.ref, op.data);
+                        else if (op.kind === 'update') batch.update(op.ref, op.data);
+                        else if (op.kind === 'delete') batch.delete(op.ref);
+                    });
+                    await batch.commit();
+                }
+
+                // Update local tracker after successful commit
+                tracker.metaSig = nextMetaSig;
+                tracker.recipeIds = seenRecipeIds;
+                tracker.recipeSigs = new Map(currentRecipes.map(r => [r.id, JSON.stringify(sanitizeRecipeFields(r))]));
+                tracker.groceryIds = seenGroceryIds;
+                tracker.grocerySigs = new Map(currentGroceries.map(g => [g.id, JSON.stringify(sanitizeGroceryFields(g))]));
+                return true;
+            } catch (error) {
+                handleFirestoreError(error, OperationType.WRITE, cbPath);
+            }
+        }
+
+        async function updateCookbookSettingsInCloud(uid, cbMeta, { name, type }) {
+            const cbId = cbMeta.cookbookId;
+            const cleanName = String(name || cbMeta.name || 'My Cookbook').trim().slice(0, 60) || 'My Cookbook';
+            const cleanType = type === 'shared' ? 'shared' : 'personal';
+            let inviteCode = String(cbMeta.inviteCode || '');
+            let creatingInvite = false;
+            if (cleanType === 'shared' && !inviteCode) {
+                inviteCode = generateInviteCode();
+                creatingInvite = true;
+            }
+            const path = `cookbooks/${cbId}`;
+            try {
+                const batch = writeBatch(db);
+                if (cbMeta.role === 'owner') {
+                    batch.update(doc(db, 'cookbooks', cbId), {
+                        name: cleanName,
+                        type: cleanType,
+                        inviteCode,
+                        updatedAt: serverTimestamp()
+                    });
+                    if (creatingInvite) {
+                        batch.set(doc(db, 'invites', inviteCode), {
+                            inviteCode,
+                            cookbookId: cbId,
+                            ownerId: uid,
+                            cookbookName: cleanName,
+                            createdAt: serverTimestamp()
+                        });
+                    }
+                }
+                batch.update(doc(db, 'users', uid, 'memberships', cbId), {
+                    name: cleanName,
+                    type: cleanType
+                });
+                await batch.commit();
+                return { name: cleanName, type: cleanType, inviteCode };
+            } catch (error) {
+                handleFirestoreError(error, OperationType.UPDATE, path);
+            }
+        }
+
+        async function joinCookbookByInviteCode(uid, username, rawCode) {
+            const code = String(rawCode || '').trim().toUpperCase();
+            if (!/^[A-Z0-9\-]{8,32}$/.test(code)) {
+                throw new Error('Enter a valid Invite Code (e.g. CB-7X4K-9M2P)');
+            }
+            const invPath = `invites/${code}`;
+            let inviteData = null;
+            try {
+                const invSnap = await getDoc(doc(db, 'invites', code));
+                if (!invSnap.exists()) {
+                    throw new Error('Invite Code not found — double-check the code and try again');
+                }
+                inviteData = invSnap.data();
+            } catch (error) {
+                if (error instanceof Error && error.message.includes('Invite Code not found')) throw error;
+                handleFirestoreError(error, OperationType.GET, invPath);
+            }
+
+            const cbId = inviteData.cookbookId;
+            const memPath = `cookbooks/${cbId}/members/${uid}`;
+            try {
+                const existingMem = await getDoc(doc(db, 'cookbooks', cbId, 'members', uid));
+                if (!existingMem.exists()) {
+                    const batch = writeBatch(db);
+                    batch.set(doc(db, 'cookbooks', cbId, 'members', uid), {
+                        uid,
+                        cookbookId: cbId,
+                        username,
+                        role: 'member',
+                        inviteCodeUsed: code,
+                        joinedAt: serverTimestamp()
+                    });
+                    batch.set(doc(db, 'users', uid, 'memberships', cbId), {
+                        userId: uid,
+                        cookbookId: cbId,
+                        role: 'member',
+                        name: String(inviteData.cookbookName || 'Shared Cookbook').slice(0, 60),
+                        type: 'shared',
+                        joinedAt: serverTimestamp()
+                    });
+                    await batch.commit();
+                } else {
+                    // Already a member — ensure membership index exists
+                    const idxRef = doc(db, 'users', uid, 'memberships', cbId);
+                    const idxSnap = await getDoc(idxRef);
+                    if (!idxSnap.exists()) {
+                        await setDoc(idxRef, {
+                            userId: uid,
+                            cookbookId: cbId,
+                            role: existingMem.data().role || 'member',
+                            name: String(inviteData.cookbookName || 'Shared Cookbook').slice(0, 60),
+                            type: 'shared',
+                            joinedAt: serverTimestamp()
+                        });
+                    }
+                }
+                return { cookbookId: cbId, name: inviteData.cookbookName || 'Shared Cookbook' };
+            } catch (error) {
+                handleFirestoreError(error, OperationType.CREATE, memPath);
+            }
+        }
+
+        async function leaveOrDeleteCookbook(uid, cookbookId, isOwner, inviteCode = '') {
+            const path = `users/${uid}/memberships/${cookbookId}`;
+            try {
+                await deleteDoc(doc(db, 'users', uid, 'memberships', cookbookId));
+                if (isOwner) {
+                    if (inviteCode) {
+                        try { await deleteDoc(doc(db, 'invites', inviteCode)); } catch (_) {}
+                    }
+                    try { await deleteDoc(doc(db, 'cookbooks', cookbookId, 'members', uid)); } catch (_) {}
+                    try { await deleteDoc(doc(db, 'cookbooks', cookbookId)); } catch (_) {}
+                } else {
+                    try { await deleteDoc(doc(db, 'cookbooks', cookbookId, 'members', uid)); } catch (_) {}
+                }
+            } catch (error) {
+                handleFirestoreError(error, OperationType.DELETE, path);
+            }
+        }
+
+        async function copyRecipesToCookbookInCloud(uid, targetCookbookId, recipesToAdd) {
+            if (!Array.isArray(recipesToAdd) || recipesToAdd.length === 0) return;
+            const path = `cookbooks/${targetCookbookId}/recipes`;
+            try {
+                for (let i = 0; i < recipesToAdd.length; i += 350) {
+                    const chunk = recipesToAdd.slice(i, i + 350);
+                    const batch = writeBatch(db);
+                    chunk.forEach((rec, idx) => {
+                        const rid = sanitizeId(rec.id, `rec-${Date.now().toString(36)}-${idx}`);
+                        batch.set(doc(db, 'cookbooks', targetCookbookId, 'recipes', rid), {
+                            id: rid,
+                            cookbookId: targetCookbookId,
+                            authorId: uid,
+                            ...sanitizeRecipeFields(rec),
+                            createdAt: serverTimestamp(),
+                            updatedAt: serverTimestamp()
+                        });
+                    });
+                    await batch.commit();
+                }
+            } catch (error) {
+                handleFirestoreError(error, OperationType.CREATE, path);
+            }
+        }
+
+        function subscribeToCookbook(cookbookId, { onCookbookDoc, onRecipes, onGroceries, onError }) {
+            const unsubs = [];
+            unsubs.push(onSnapshot(
+                doc(db, 'cookbooks', cookbookId),
+                snap => { if (snap.exists() && onCookbookDoc) onCookbookDoc(snap.data()); },
+                err => {
+                    try { handleFirestoreError(err, OperationType.GET, `cookbooks/${cookbookId}`); }
+                    catch (wrapped) { if (onError) onError(wrapped); }
+                }
+            ));
+            unsubs.push(onSnapshot(
+                query(collection(db, 'cookbooks', cookbookId, 'recipes'), where('cookbookId', '==', cookbookId), limit(250)),
+                snap => { if (onRecipes) onRecipes(snap.docs.map(d => d.data())); },
+                err => {
+                    try { handleFirestoreError(err, OperationType.LIST, `cookbooks/${cookbookId}/recipes`); }
+                    catch (wrapped) { if (onError) onError(wrapped); }
+                }
+            ));
+            unsubs.push(onSnapshot(
+                query(collection(db, 'cookbooks', cookbookId, 'groceries'), where('cookbookId', '==', cookbookId), limit(250)),
+                snap => { if (onGroceries) onGroceries(snap.docs.map(d => d.data())); },
+                err => {
+                    try { handleFirestoreError(err, OperationType.LIST, `cookbooks/${cookbookId}/groceries`); }
+                    catch (wrapped) { if (onError) onError(wrapped); }
+                }
+            ));
+            return () => { unsubs.forEach(fn => { try { fn(); } catch (_) {} }); };
+        }
+
+        function subscribeToMemberships(uid, { onMemberships, onError }) {
+            return onSnapshot(
+                query(collection(db, 'users', uid, 'memberships'), where('userId', '==', uid), limit(50)),
+                snap => { if (onMemberships) onMemberships(snap.docs.map(d => d.data())); },
+                err => {
+                    try { handleFirestoreError(err, OperationType.LIST, `users/${uid}/memberships`); }
+                    catch (wrapped) { if (onError) onError(wrapped); }
+                }
+            );
+        }
+
+        window.CookbookFirebase = {
+            normalizeUsername,
+            isValidUsername,
+            sanitizeId,
+            sanitizeTargets,
+            sanitizeWeek,
+            sanitizeRecipeFields,
+            sanitizeGroceryFields,
+            getStatus: () => ({
+                ready: firebaseReady,
+                authReady,
+                user: currentUser ? { uid: currentUser.uid, username: currentUsername } : null,
+                initError: firebaseInitError
+            }),
+            onAuthChange: fn => {
+                authListeners.push(fn);
+                if (authReady) fn(window.CookbookFirebase.getStatus());
+            },
+            async signUpUsername(rawUsername, password) {
+                if (!firebaseReady || !auth) throw new Error(firebaseInitError || 'Cloud database is still connecting...');
+                const username = normalizeUsername(rawUsername);
+                if (!isValidUsername(username)) {
+                    throw new Error('Username must be 3–24 characters (letters, numbers, . _ -)');
+                }
+                if (String(password || '').length < 6) {
+                    throw new Error('Password must be at least 6 characters.');
+                }
+                try {
+                    const cred = await createUserWithEmailAndPassword(auth, usernameToAuthEmail(username), password);
+                    await ensureUserProfile(cred.user.uid, username);
+                    return { uid: cred.user.uid, username };
+                } catch (err) {
+                    throw new Error(friendlyAuthError(err));
+                }
+            },
+            async signInUsername(rawUsername, password) {
+                if (!firebaseReady || !auth) throw new Error(firebaseInitError || 'Cloud database is still connecting...');
+                const username = normalizeUsername(rawUsername);
+                if (!isValidUsername(username)) {
+                    throw new Error('Enter a valid username (3–24 characters).');
+                }
+                if (!password) {
+                    throw new Error('Enter your password.');
+                }
+                try {
+                    const cred = await signInWithEmailAndPassword(auth, usernameToAuthEmail(username), password);
+                    await ensureUserProfile(cred.user.uid, username);
+                    return { uid: cred.user.uid, username };
+                } catch (err) {
+                    throw new Error(friendlyAuthError(err));
+                }
+            },
+            async signOutUser() {
+                if (!auth) return;
+                await signOut(auth);
+            },
+            ensureUserProfile,
+            loadUserSecrets,
+            saveUserSecrets,
+            listUserMemberships,
+            getCookbookSnapshot,
+            createCookbookInCloud,
+            syncCookbookStateToCloud,
+            updateCookbookSettingsInCloud,
+            joinCookbookByInviteCode,
+            leaveOrDeleteCookbook,
+            copyRecipesToCookbookInCloud,
+            subscribeToCookbook,
+            subscribeToMemberships
+        };
+
+        initFirebase();
+    </script>
+
     <!-- ==================== APPLICATION SCRIPT ==================== -->
     <script>
         (function () {
@@ -1385,7 +2192,7 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.20';
+            const APP_VERSION = '2026.12.04.23';
             const GROCERY_GROUP_PREF_KEY = 'velvet_macro_grocery_group_by_type_v1';
             let groceryGroupByType = (() => {
                 try { return localStorage.getItem(GROCERY_GROUP_PREF_KEY) === 'true'; } catch (_) { return false; }
@@ -2664,6 +3471,9 @@
                                     id: acc.id || `acc-${idx + 1}`,
                                     name: String(acc.name || `Cookbook ${idx + 1}`).trim(),
                                     type,
+                                    cookbookId: String(acc.cookbookId || '').trim(),
+                                    role: acc.role === 'member' ? 'member' : 'owner',
+                                    inviteCode: String(acc.inviteCode || '').trim(),
                                     sync: {
                                         token: firstToken,
                                         gistId: String((acc.sync && acc.sync.gistId) || '').trim(),
@@ -2697,6 +3507,9 @@
                     id: 'acc-personal',
                     name: 'Personal',
                     type: 'personal',
+                    cookbookId: '',
+                    role: 'owner',
+                    inviteCode: '',
                     sync: {
                         token: migratedToken,
                         gistId: String(legacySync.gistId || '').trim(),
@@ -2724,31 +3537,35 @@
                 return accountsStore.accounts.find(a => a.id === accountsStore.activeAccountId) || accountsStore.accounts[0];
             }
 
+            function getFb() {
+                return window.CookbookFirebase || null;
+            }
+
+            let fbUser = null;
+            let fbAuthReady = false;
+            let fbInitError = '';
+            let fbAuthMode = 'signin';
+            let fbUnsubMemberships = null;
+            let fbUnsubCookbook = null;
+            let fbActiveSubCookbookId = '';
+            let isApplyingRemoteSnapshot = false;
+            const fbRemoteTrackers = new Map();
+
+            function getOrCreateTracker(cbId) {
+                if (!fbRemoteTrackers.has(cbId)) {
+                    fbRemoteTrackers.set(cbId, {
+                        metaSig: '',
+                        recipeIds: new Set(),
+                        recipeSigs: new Map(),
+                        groceryIds: new Set(),
+                        grocerySigs: new Map()
+                    });
+                }
+                return fbRemoteTrackers.get(cbId);
+            }
+
             function getCloudToken() {
-                const active = getActiveAccount();
-                return String(accountsStore.cloudToken || (active && active.sync && active.sync.token) || '').trim();
-            }
-
-            function setGlobalCloudToken(newToken) {
-                const clean = String(newToken || '').trim();
-                accountsStore.cloudToken = clean;
-                accountsStore.accounts.forEach(acc => {
-                    acc.sync.token = clean;
-                    acc.sync.autoSync = true;
-                    acc.sync.smartMerge = acc.type === 'shared';
-                });
-                syncConfig = getActiveAccount().sync;
-                saveAccountsStore();
-            }
-
-            function getOtherAccountsGistIds(excludeAccountId = '') {
-                const used = new Map();
-                accountsStore.accounts.forEach(acc => {
-                    if (acc.id !== excludeAccountId && acc.sync && acc.sync.gistId) {
-                        used.set(acc.sync.gistId, acc.name);
-                    }
-                });
-                return used;
+                return fbUser ? fbUser.uid : '';
             }
 
             let state = getActiveAccount().state;
@@ -2761,7 +3578,7 @@
             let mealPlanViewMode = 'day';
             let activeDetailRecipeId = null;
 
-            let syncStatus = getCloudToken() ? 'idle' : 'disconnected';
+            let syncStatus = 'disconnected';
             let lastSyncedAt = null;
             let lastSyncError = '';
             let lastRemoteSummary = '';
@@ -2772,8 +3589,6 @@
             let lastUpdateCheckAt = 0;
             let pendingDeleteAccountConfirmId = null;
             let pendingNativeIconThemeId = null;
-            let forceCreateNewGistOnNextPush = false;
-            let isEditingCloudKey = false;
             let isEditingGeminiKey = false;
             let aiImportImage = null;
             let isAiImporting = false;
@@ -3083,9 +3898,13 @@
                     else localStorage.removeItem(GEMINI_KEY_STORAGE);
                 } catch (_) {}
                 updateGeminiKeyUI();
-                if (!fromCloud && syncCloud && getCloudToken()) {
-                    pushToCloud(true, false);
-                    propagateGeminiKeyToOtherCookbooks(clean, ts);
+                const fb = getFb();
+                if (!fromCloud && syncCloud && fbUser && fb) {
+                    const activeAcc = getActiveAccount();
+                    fb.saveUserSecrets(fbUser.uid, {
+                        geminiApiKey: clean,
+                        activeCookbookId: (activeAcc && activeAcc.cookbookId) || ''
+                    }).catch(() => {});
                 }
             }
 
@@ -3128,10 +3947,6 @@
                     const acc = getActiveAccount();
                     if (acc) {
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(acc.state));
-                        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify({
-                            ...acc.sync,
-                            token: getCloudToken()
-                        }));
                     }
                 } catch (_) {}
             }
@@ -3145,28 +3960,21 @@
                 if (acc) acc.state = state;
                 saveAccountsStore();
 
-                if (!skipCloudPush && getCloudToken()) {
+                if (!skipCloudPush && !isApplyingRemoteSnapshot && fbUser && getFb()) {
                     clearTimeout(pushDebounceTimer);
                     pushDebounceTimer = null;
                     if (immediatePush) {
-                        pushToCloud(true, false);
+                        syncActiveCookbookToCloud(true);
                     } else {
                         pushDebounceTimer = setTimeout(() => {
                             pushDebounceTimer = null;
-                            pushToCloud(true, false);
-                        }, 800);
+                            syncActiveCookbookToCloud(true);
+                        }, 900);
                     }
                 }
             }
 
             function saveSyncConfig() {
-                const acc = getActiveAccount();
-                if (acc) {
-                    syncConfig.token = getCloudToken();
-                    syncConfig.autoSync = true;
-                    syncConfig.smartMerge = acc.type === 'shared';
-                    acc.sync = syncConfig;
-                }
                 saveAccountsStore();
             }
 
@@ -3174,32 +3982,28 @@
                 const btn = document.getElementById('btn-open-accounts');
                 const acc = getActiveAccount();
                 if (!acc || !btn) return;
-                btn.title = `Cookbooks & Cloud Sync · ${acc.name}`;
+                const userTag = fbUser ? ` · @${fbUser.username}` : '';
+                btn.title = `Account & Cookbooks · ${acc.name}${userTag}`;
             }
 
-            function switchAccount(accountId, autoPull = true) {
+            function switchAccount(accountId, autoSubscribe = true) {
                 if (!accountId || accountId === accountsStore.activeAccountId) return;
                 const target = accountsStore.accounts.find(a => a.id === accountId);
                 if (!target) return;
 
-                if ((pushDebounceTimer || pendingCloudPush) && getCloudToken()) {
+                if ((pushDebounceTimer || pendingCloudPush) && fbUser && getFb()) {
                     clearTimeout(pushDebounceTimer);
                     pushDebounceTimer = null;
-                    pushToCloud(true, false);
+                    syncActiveCookbookToCloud(true);
                 }
 
                 accountsStore.activeAccountId = target.id;
                 state = target.state;
-                target.sync.token = getCloudToken();
-                target.sync.autoSync = true;
-                target.sync.smartMerge = target.type === 'shared';
-                syncConfig = target.sync;
-                syncStatus = getCloudToken() ? 'idle' : 'disconnected';
-                lastSyncedAt = null;
+                syncConfig = target.sync || { token: '', gistId: '', autoSync: true, smartMerge: target.type === 'shared' };
+                syncStatus = fbUser ? 'syncing' : 'disconnected';
                 lastSyncError = '';
                 lastRemoteSummary = '';
                 pendingCloudPush = false;
-                forceCreateNewGistOnNextPush = false;
                 localMutationSeq += 1;
                 saveAccountsStore();
 
@@ -3215,8 +4019,17 @@
                 renderAccountsModal();
                 showToast(`Switched to ${target.name}`);
 
-                if (autoPull && getCloudToken() && syncConfig.gistId) {
-                    pullFromCloud(false, true);
+                const fb = getFb();
+                if (fbUser && fb) {
+                    if (target.cookbookId) {
+                        fb.saveUserSecrets(fbUser.uid, {
+                            geminiApiKey: getGeminiApiKey(),
+                            activeCookbookId: target.cookbookId
+                        }).catch(() => {});
+                    }
+                    if (autoSubscribe) {
+                        subscribeToActiveCookbook();
+                    }
                 }
             }
 
@@ -5414,164 +6227,324 @@
                 };
             }
 
+            function friendlySyncErrorMessage(err) {
+                const raw = (err && err.message) ? String(err.message) : '';
+                if (!raw) return 'Connection issue — changes saved on this device.';
+                if (raw.includes('permission-denied') || raw.includes('PERMISSION_DENIED')) {
+                    return 'Sync permission check failed — try signing out and back in.';
+                }
+                if (raw.includes('offline') || raw.includes('unavailable') || raw.includes('network')) {
+                    return 'Offline — changes are saved locally and will sync when back online.';
+                }
+                if (raw.startsWith('{')) {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && parsed.error) return friendlySyncErrorMessage({ message: parsed.error });
+                    } catch (_) {}
+                }
+                return raw.slice(0, 140);
+            }
+
+            function setAuthModeUI(mode) {
+                fbAuthMode = mode === 'signup' ? 'signup' : 'signin';
+                const btnIn = document.getElementById('btn-auth-mode-signin');
+                const btnUp = document.getElementById('btn-auth-mode-signup');
+                const submitBtn = document.getElementById('btn-auth-submit');
+                const pwInput = document.getElementById('auth-password-input');
+                const errEl = document.getElementById('auth-error-msg');
+                if (errEl) {
+                    errEl.textContent = '';
+                    errEl.classList.add('hidden');
+                }
+                if (btnIn && btnUp) {
+                    if (fbAuthMode === 'signin') {
+                        btnIn.className = 'px-2.5 py-1 rounded-md font-bold bg-crimson text-blush transition';
+                        btnUp.className = 'px-2.5 py-1 rounded-md font-semibold text-mutedrose hover:text-blush transition';
+                    } else {
+                        btnIn.className = 'px-2.5 py-1 rounded-md font-semibold text-mutedrose hover:text-blush transition';
+                        btnUp.className = 'px-2.5 py-1 rounded-md font-bold bg-crimson text-blush transition';
+                    }
+                }
+                if (submitBtn) {
+                    submitBtn.textContent = fbAuthMode === 'signin' ? 'Sign In' : 'Create Account';
+                }
+                if (pwInput) {
+                    pwInput.setAttribute('autocomplete', fbAuthMode === 'signin' ? 'current-password' : 'new-password');
+                }
+            }
+
             function updateSyncIndicators() {
-                const badgeDot = document.getElementById('cloud-status-badge-dot');
-                const keyDot = document.getElementById('cloud-key-status-dot');
                 const heading = document.getElementById('cloud-status-heading');
                 const detail = document.getElementById('cloud-status-detail');
                 const connectedView = document.getElementById('cloud-connected-view');
-                const keyForm = document.getElementById('cloud-key-form');
-                const cancelBtn = document.getElementById('btn-cancel-cloud-key');
-                const disconnectRow = document.getElementById('cloud-disconnect-row');
-                const syncNowBtn = document.getElementById('btn-cloud-sync-now');
-                const acc = getActiveAccount();
-                const token = getCloudToken();
+                const authForm = document.getElementById('auth-username-form');
 
-                if (connectedView && keyForm) {
-                    const showForm = !token || isEditingCloudKey;
-                    connectedView.classList.toggle('hidden', showForm);
-                    keyForm.classList.toggle('hidden', !showForm);
-                    if (cancelBtn) cancelBtn.classList.toggle('hidden', !token);
-                    if (disconnectRow) disconnectRow.classList.toggle('hidden', !token);
+                if (connectedView && authForm) {
+                    connectedView.classList.toggle('hidden', !fbUser);
+                    authForm.classList.toggle('hidden', Boolean(fbUser));
                 }
 
-                if (syncNowBtn) {
-                    syncNowBtn.disabled = isSyncingNow;
-                    syncNowBtn.textContent = syncStatus === 'syncing' ? 'Syncing...' : 'Sync Now';
+                if (heading && fbUser) {
+                    heading.textContent = `@${fbUser.username}`;
                 }
 
-                let dotColor = 'bg-mutedrose/50';
-                let headText = 'Not connected';
-                let detailText = 'Paste your GitHub key to back up and sync across devices.';
-
-                if (!token) {
-                    dotColor = 'bg-mutedrose/50';
-                } else if (syncStatus === 'syncing') {
-                    dotColor = 'bg-amber-400 animate-pulse';
-                    headText = `Syncing ${acc ? acc.name : 'cookbook'}...`;
-                    detailText = 'Updating your recipes with the cloud...';
-                } else if (syncStatus === 'error') {
-                    dotColor = 'bg-rose-500';
-                    headText = 'Sync paused';
-                    detailText = lastSyncError || 'Could not sync — check your Cloud Key.';
-                } else {
-                    dotColor = 'bg-emerald-400';
-                    headText = lastSyncedAt
-                        ? `Cloud Connected · Synced ${lastSyncedAt}`
-                        : 'Cloud Connected';
-                    const countLabel = `${state.recipes.length} ${state.recipes.length === 1 ? 'recipe' : 'recipes'}`;
-                    if (lastRemoteSummary) {
-                        detailText = `${acc ? acc.name + ' · ' : ''}${lastRemoteSummary}`;
-                    } else if (syncConfig.gistId) {
-                        detailText = `${acc ? acc.name : 'Cookbook'} · ${countLabel} · Auto-sync is on`;
-                    } else {
-                        detailText = `${acc ? acc.name : 'Cookbook'} · ${countLabel} · Tap Sync Now to link cloud copy`;
-                    }
-                }
-
-                if (badgeDot) badgeDot.className = `w-2 h-2 rounded-full ${dotColor} shrink-0`;
-                if (keyDot) keyDot.className = `w-2 h-2 rounded-full ${dotColor} shrink-0`;
-                if (heading) heading.textContent = headText;
                 if (detail) {
-                    detail.innerHTML = syncStatus === 'error'
-                        ? `<span class="text-rose-400 font-semibold">${escapeHtml(detailText)}</span>`
-                        : escapeHtml(detailText);
-                }
-            }
-
-            async function fetchGistContent(token, gistId) {
-                const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}?_t=${Date.now()}`, {
-                    cache: 'no-store',
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Accept': 'application/vnd.github+json'
+                    if (fbUser && syncStatus === 'error' && lastSyncError) {
+                        detail.textContent = lastSyncError;
+                        detail.classList.remove('hidden');
+                    } else {
+                        detail.textContent = '';
+                        detail.classList.add('hidden');
                     }
-                });
-                if (!res.ok) {
-                    let msg = `Cloud error (${res.status})`;
-                    if (res.status === 401) msg = 'Invalid or expired Cloud Key';
-                    else if (res.status === 403) msg = 'This Cloud Key needs permission to save cookbooks (gist)';
-                    else if (res.status === 404) msg = 'Saved cookbook not found on this Cloud Key';
-                    throw new Error(msg);
                 }
-                const data = await res.json();
-                const fileObj = data.files && data.files[GIST_FILENAME];
-                if (!fileObj) return null;
-
-                let rawText = fileObj.content || '';
-                if (fileObj.truncated && fileObj.raw_url) {
-                    const rawRes = await fetch(`${fileObj.raw_url}?_t=${Date.now()}`, { cache: 'no-store' });
-                    if (rawRes.ok) rawText = await rawRes.text();
-                }
-                if (!rawText) return null;
-                return JSON.parse(rawText);
             }
 
-            async function listCookbookGists(token) {
-                if (!token) throw new Error('Add your Cloud Key first');
-                const res = await fetch(`https://api.github.com/gists?per_page=100&_t=${Date.now()}`, {
-                    cache: 'no-store',
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Accept': 'application/vnd.github+json'
-                    }
-                });
-                if (!res.ok) {
-                    if (res.status === 401) throw new Error('Invalid or expired Cloud Key');
-                    if (res.status === 403) throw new Error('This Cloud Key needs gist permission');
-                    throw new Error(`Could not check saved cookbooks (${res.status})`);
-                }
-                const gists = await res.json();
-                if (!Array.isArray(gists)) return [];
-                return gists
-                    .filter(g => g && g.files && g.files[GIST_FILENAME])
-                    .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
+            function mapFirestoreRecipeToApp(docData) {
+                return {
+                    id: String(docData.id || ''),
+                    title: String(docData.title || 'Untitled Recipe'),
+                    category: String(docData.category || 'Snacks'),
+                    calories: Number(docData.calories) || 0,
+                    protein: Number(docData.protein) || 0,
+                    time: String(docData.time || '10 min'),
+                    ingredients: Array.isArray(docData.ingredients) ? docData.ingredients.slice() : [],
+                    instructions: Array.isArray(docData.instructions) ? docData.instructions.slice() : [],
+                    updatedAt: Date.now()
+                };
             }
 
-            async function findExistingCookbookGist(tokenOverride = '', excludeOtherAccounts = true) {
-                const token = tokenOverride || getCloudToken();
-                if (!token) return '';
+            function mapFirestoreGroceryToApp(docData) {
+                const weekCount = Number(docData.weekCount) || 0;
+                const manualCount = Number(docData.manualCount) || 0;
+                const count = Number(docData.count) || Math.max(1, weekCount + manualCount);
+                const label = String(docData.label || docData.key || 'Item');
+                const key = String(docData.key || label.toLowerCase());
+                return {
+                    id: String(docData.id || ''),
+                    key,
+                    label,
+                    count,
+                    weekCount,
+                    manualCount,
+                    checked: Boolean(docData.checked),
+                    updatedAt: Date.now()
+                };
+            }
+
+            function applyRemoteCookbookMeta(acc, docData) {
+                const fb = getFb();
+                if (!acc || !docData) return;
+                const tracker = getOrCreateTracker(acc.cookbookId);
+                isApplyingRemoteSnapshot = true;
                 try {
-                    const usedByOthers = excludeOtherAccounts
-                        ? getOtherAccountsGistIds(accountsStore.activeAccountId)
-                        : new Map();
-                    const matches = (await listCookbookGists(token)).filter(g => !usedByOthers.has(g.id));
-                    if (matches.length === 0) return '';
-                    let bestId = matches[0].id;
-                    if (matches.length > 1) {
-                        let bestCount = -1;
-                        for (const g of matches.slice(0, 6)) {
-                            try {
-                                const parsed = await fetchGistContent(token, g.id);
-                                const count = Array.isArray(parsed && parsed.recipes) ? parsed.recipes.length : 0;
-                                if (count > bestCount) {
-                                    bestCount = count;
-                                    bestId = g.id;
-                                }
-                            } catch (_) {}
-                        }
+                    if (docData.name) acc.name = String(docData.name);
+                    acc.type = docData.type === 'shared' ? 'shared' : 'personal';
+                    acc.inviteCode = String(docData.inviteCode || '');
+
+                    const st = acc.state;
+                    if (docData.cookbookTitle) st.cookbookTitle = String(docData.cookbookTitle);
+                    if (docData.theme && THEMES.some(t => t.id === docData.theme)) st.theme = docData.theme;
+                    if (docData.appIcon === 'auto' || BUNDLED_ICON_IDS.includes(docData.appIcon)) st.appIcon = docData.appIcon;
+                    if (docData.targets && typeof docData.targets === 'object') {
+                        st.targets = {
+                            calMin: Number(docData.targets.calMin) || 1250,
+                            calMax: Number(docData.targets.calMax) || 1350,
+                            protMin: Number(docData.targets.protMin) || 95,
+                            protMax: Number(docData.targets.protMax) || 115
+                        };
                     }
-                    if (!tokenOverride) {
-                        syncConfig.gistId = bestId;
-                        saveSyncConfig();
+                    if (docData.week && typeof docData.week === 'object') {
+                        st.week = normalizeWeek(docData.week);
                     }
-                    return bestId;
-                } catch (_) {
-                    return '';
+
+                    if (fb) {
+                        tracker.metaSig = JSON.stringify({
+                            cookbookTitle: String(st.cookbookTitle || 'The Cookbook').trim().slice(0, 80) || 'The Cookbook',
+                            theme: String(st.theme || 'velvet-wine').trim().slice(0, 40) || 'velvet-wine',
+                            appIcon: String(st.appIcon || 'auto').trim().slice(0, 40) || 'auto',
+                            targets: fb.sanitizeTargets(st.targets),
+                            week: fb.sanitizeWeek(st.week)
+                        });
+                    }
+
+                    saveAccountsStore();
+                    if (acc.id === accountsStore.activeAccountId) {
+                        state = st;
+                        applyTitle(state.cookbookTitle);
+                        applyTheme(state.theme);
+                        renderHeaderTargets();
+                        if (activeTab === 'weekly') renderWeeklyView();
+                        updateAccountButtonIndicator();
+                    }
+                    syncStatus = 'ok';
+                    lastSyncError = '';
+                    lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    lastRemoteSummary = `${st.recipes.length} ${st.recipes.length === 1 ? 'recipe' : 'recipes'} · Live sync`;
+                    updateSyncIndicators();
+                    renderAccountsModalIfOpen();
+                } finally {
+                    isApplyingRemoteSnapshot = false;
                 }
             }
 
-            async function pushToCloud(silent = false, allowKeepalive = false, forceNewGist = false) {
-                const token = getCloudToken();
-                if (!token) return;
+            function applyRemoteCookbookRecipes(acc, remoteDocs) {
+                const fb = getFb();
+                if (!acc || !Array.isArray(remoteDocs)) return;
+                const tracker = getOrCreateTracker(acc.cookbookId);
+                isApplyingRemoteSnapshot = true;
+                try {
+                    const mapped = remoteDocs.map(mapFirestoreRecipeToApp).filter(r => r.id);
+                    tracker.recipeIds = new Set(mapped.map(r => r.id));
+                    tracker.recipeSigs = new Map(mapped.map(r => [r.id, fb ? JSON.stringify(fb.sanitizeRecipeFields(r)) : '']));
+                    acc.state.recipes = mapped;
+                    saveAccountsStore();
+                    if (acc.id === accountsStore.activeAccountId) {
+                        state = acc.state;
+                        renderCategoryPills();
+                        if (activeTab === 'recipes') renderRecipesView();
+                        else if (activeTab === 'weekly') renderWeeklyView();
+                    }
+                    syncStatus = 'ok';
+                    lastSyncError = '';
+                    lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    lastRemoteSummary = `${mapped.length} ${mapped.length === 1 ? 'recipe' : 'recipes'} · Live sync`;
+                    updateSyncIndicators();
+                    renderAccountsModalIfOpen();
+                } finally {
+                    isApplyingRemoteSnapshot = false;
+                }
+            }
+
+            function applyRemoteCookbookGroceries(acc, remoteDocs) {
+                const fb = getFb();
+                if (!acc || !Array.isArray(remoteDocs)) return;
+                const tracker = getOrCreateTracker(acc.cookbookId);
+                isApplyingRemoteSnapshot = true;
+                try {
+                    const mapped = remoteDocs.map(mapFirestoreGroceryToApp).filter(g => g.id);
+                    tracker.groceryIds = new Set(mapped.map(g => g.id));
+                    tracker.grocerySigs = new Map(mapped.map(g => [g.id, fb ? JSON.stringify(fb.sanitizeGroceryFields(g)) : '']));
+                    acc.state.groceryItems = mapped;
+                    saveAccountsStore();
+                    if (acc.id === accountsStore.activeAccountId) {
+                        state = acc.state;
+                        updateGroceryBadge();
+                        if (activeTab === 'grocery') renderGroceryView();
+                    }
+                    syncStatus = 'ok';
+                    lastSyncError = '';
+                    lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    updateSyncIndicators();
+                } finally {
+                    isApplyingRemoteSnapshot = false;
+                }
+            }
+
+            function unsubscribeAllFirebaseListeners() {
+                if (typeof fbUnsubCookbook === 'function') {
+                    try { fbUnsubCookbook(); } catch (_) {}
+                }
+                fbUnsubCookbook = null;
+                fbActiveSubCookbookId = '';
+                if (typeof fbUnsubMemberships === 'function') {
+                    try { fbUnsubMemberships(); } catch (_) {}
+                }
+                fbUnsubMemberships = null;
+            }
+
+            function subscribeToActiveCookbook() {
+                const fb = getFb();
+                if (typeof fbUnsubCookbook === 'function') {
+                    try { fbUnsubCookbook(); } catch (_) {}
+                    fbUnsubCookbook = null;
+                }
+                fbActiveSubCookbookId = '';
+                if (!fbUser || !fb) return;
+                const activeAcc = getActiveAccount();
+                if (!activeAcc || !activeAcc.cookbookId) return;
+
+                const targetCbId = activeAcc.cookbookId;
+                fbActiveSubCookbookId = targetCbId;
+                fbUnsubCookbook = fb.subscribeToCookbook(targetCbId, {
+                    onCookbookDoc: docData => {
+                        const acc = accountsStore.accounts.find(a => a.cookbookId === targetCbId);
+                        if (acc) applyRemoteCookbookMeta(acc, docData);
+                    },
+                    onRecipes: docs => {
+                        const acc = accountsStore.accounts.find(a => a.cookbookId === targetCbId);
+                        if (acc) applyRemoteCookbookRecipes(acc, docs);
+                    },
+                    onGroceries: docs => {
+                        const acc = accountsStore.accounts.find(a => a.cookbookId === targetCbId);
+                        if (acc) applyRemoteCookbookGroceries(acc, docs);
+                    },
+                    onError: err => {
+                        syncStatus = 'error';
+                        lastSyncError = friendlySyncErrorMessage(err);
+                        updateSyncIndicators();
+                    }
+                });
+            }
+
+            function applyMembershipsToLocalAccounts(memberships) {
+                if (!Array.isArray(memberships) || memberships.length === 0) return;
+                const existingByCbId = new Map();
+                accountsStore.accounts.forEach(a => {
+                    if (a.cookbookId) existingByCbId.set(a.cookbookId, a);
+                });
+
+                const nextAccounts = memberships.map(m => {
+                    const cbId = String(m.cookbookId || '');
+                    const prev = existingByCbId.get(cbId);
+                    if (prev) {
+                        prev.name = String(m.name || prev.name || 'My Cookbook');
+                        prev.type = m.type === 'shared' ? 'shared' : 'personal';
+                        prev.role = m.role === 'member' ? 'member' : 'owner';
+                        return prev;
+                    }
+                    return {
+                        id: `cb-${cbId}`,
+                        cookbookId: cbId,
+                        name: String(m.name || 'My Cookbook'),
+                        type: m.type === 'shared' ? 'shared' : 'personal',
+                        role: m.role === 'member' ? 'member' : 'owner',
+                        inviteCode: '',
+                        sync: { token: '', gistId: '', autoSync: true, smartMerge: m.type === 'shared' },
+                        state: getDefaultState(true)
+                    };
+                });
+
+                const prevActive = getActiveAccount();
+                const prevActiveCbId = prevActive ? prevActive.cookbookId : '';
+                accountsStore.accounts = nextAccounts;
+                const stillPresent = nextAccounts.find(a => a.cookbookId === prevActiveCbId);
+                if (stillPresent) {
+                    accountsStore.activeAccountId = stillPresent.id;
+                    state = stillPresent.state;
+                } else {
+                    accountsStore.activeAccountId = nextAccounts[0].id;
+                    state = nextAccounts[0].state;
+                }
+                saveAccountsStore();
+                updateAccountButtonIndicator();
+                renderAccountsModalIfOpen();
+
+                const activeNow = getActiveAccount();
+                if (activeNow && activeNow.cookbookId && activeNow.cookbookId !== fbActiveSubCookbookId) {
+                    subscribeToActiveCookbook();
+                }
+            }
+
+            async function syncActiveCookbookToCloud(silent = false) {
+                const fb = getFb();
+                if (!fbUser || !fb) return;
                 if (isSyncingNow) {
                     pendingCloudPush = true;
                     return;
                 }
-                const targetAccountId = accountsStore.activeAccountId;
                 const activeAcc = getActiveAccount();
-                const shouldCreateNew = Boolean(forceNewGist || forceCreateNewGistOnNextPush);
-                forceCreateNewGistOnNextPush = false;
+                if (!activeAcc) return;
+                const targetAccountId = activeAcc.id;
 
                 isSyncingNow = true;
                 pendingCloudPush = false;
@@ -5580,279 +6553,175 @@
                 updateSyncIndicators();
 
                 try {
-                    if (shouldCreateNew) {
-                        syncConfig.gistId = '';
-                        saveSyncConfig();
-                    } else if (!syncConfig.gistId) {
-                        await findExistingCookbookGist('', true);
-                    }
-
-                    if (activeAcc && activeAcc.type === 'shared' && syncConfig.gistId && !allowKeepalive) {
-                        try {
-                            const remote = await fetchGistContent(token, syncConfig.gistId);
-                            if (remote && accountsStore.activeAccountId === targetAccountId) {
-                                await applyRemoteGeminiKey(remote, token);
-                                state = mergeCookbookStates(state, remote);
-                                activeAcc.state = state;
-                                saveAccountsStore();
-                                applyTitle(state.cookbookTitle);
-                                applyTheme(state.theme);
-                                renderHeaderTargets();
-                                renderCategoryPills();
-                                switchTab(activeTab);
-                                updateGroceryBadge();
-                            }
-                        } catch (_) {}
-                    }
-
-                    if (accountsStore.activeAccountId !== targetAccountId) return;
-
-                    let localGemKey = getGeminiApiKey();
-                    let localGemTs = Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || 0;
-                    if (!localGemKey && !localGemTs && !lastKnownRemoteGeminiKeyEnc && syncConfig.gistId && !allowKeepalive) {
-                        try {
-                            const remotePeek = await fetchGistContent(token, syncConfig.gistId);
-                            if (remotePeek && accountsStore.activeAccountId === targetAccountId) {
-                                await applyRemoteGeminiKey(remotePeek, token);
-                                localGemKey = getGeminiApiKey();
-                                localGemTs = Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || 0;
-                            }
-                        } catch (_) {}
-                    }
-
-                    const uploadObj = { ...state };
-                    if (localGemKey) {
-                        const enc = await encryptGeminiKeyForCloud(localGemKey, token);
-                        if (enc) {
-                            uploadObj.geminiKeyEnc = enc;
-                            uploadObj.geminiKeyUpdatedAt = localGemTs || Date.now();
-                            lastKnownRemoteGeminiKeyEnc = enc;
-                            lastKnownRemoteGeminiKeyTs = uploadObj.geminiKeyUpdatedAt;
-                        }
-                    } else if (localGemTs > 0) {
-                        uploadObj.geminiKeyEnc = null;
-                        uploadObj.geminiKeyUpdatedAt = localGemTs;
-                        lastKnownRemoteGeminiKeyEnc = null;
-                        lastKnownRemoteGeminiKeyTs = localGemTs;
-                    } else if (lastKnownRemoteGeminiKeyEnc) {
-                        // Never let a device without a local key overwrite/erase the cloud's encrypted key
-                        uploadObj.geminiKeyEnc = lastKnownRemoteGeminiKeyEnc;
-                        uploadObj.geminiKeyUpdatedAt = lastKnownRemoteGeminiKeyTs;
-                    }
-
-                    const compactJson = JSON.stringify(uploadObj);
-                    const accTag = activeAcc ? `${activeAcc.name} · ${activeAcc.type === 'shared' ? 'Shared' : 'Private'}` : 'Personal';
-                    const payloadStr = JSON.stringify({
-                        description: `The Cookbook Sync (${accTag})`,
-                        public: false,
-                        files: {
-                            [GIST_FILENAME]: {
-                                content: compactJson
-                            }
-                        }
-                    });
-
-                    const safeKeepalive = Boolean(allowKeepalive && payloadStr.length < 52000);
-                    const isCreating = !syncConfig.gistId;
-                    const url = isCreating
-                        ? 'https://api.github.com/gists'
-                        : `https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`;
-
-                    const res = await fetch(url, {
-                        method: isCreating ? 'POST' : 'PATCH',
-                        keepalive: safeKeepalive,
-                        cache: 'no-store',
-                        headers: {
-                            'Authorization': `Bearer ${token}`,
-                            'Accept': 'application/vnd.github+json',
-                            'Content-Type': 'application/json'
-                        },
-                        body: payloadStr
-                    });
-
-                    if (!res.ok) {
-                        let msg = `Could not save to cloud (${res.status})`;
-                        if (res.status === 401) msg = 'Invalid or expired Cloud Key';
-                        else if (res.status === 403) msg = 'Cloud Key needs gist permission';
-                        else if (res.status === 404) msg = 'Saved cookbook not found — tap Edit → Pick Saved Book';
-                        throw new Error(msg);
-                    }
-
-                    const data = await res.json();
-                    if (accountsStore.activeAccountId !== targetAccountId) return;
-
-                    if (data.id && data.id !== syncConfig.gistId) {
-                        syncConfig.gistId = data.id;
-                        saveSyncConfig();
+                    if (!activeAcc.cookbookId) {
+                        const created = await fb.createCookbookInCloud(fbUser.uid, fbUser.username, {
+                            name: activeAcc.name,
+                            type: activeAcc.type,
+                            stateObj: activeAcc.state
+                        });
+                        activeAcc.cookbookId = created.cookbookId;
+                        activeAcc.inviteCode = created.inviteCode;
+                        activeAcc.role = 'owner';
+                        saveAccountsStore();
+                        await fb.saveUserSecrets(fbUser.uid, {
+                            geminiApiKey: getGeminiApiKey(),
+                            activeCookbookId: created.cookbookId
+                        });
+                        subscribeToActiveCookbook();
+                    } else {
+                        const tracker = getOrCreateTracker(activeAcc.cookbookId);
+                        await fb.syncCookbookStateToCloud(fbUser.uid, activeAcc, activeAcc.state, tracker);
                     }
 
                     syncStatus = 'ok';
                     lastSyncError = '';
                     lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                    lastRemoteSummary = `Backed up ${state.recipes.length} ${state.recipes.length === 1 ? 'recipe' : 'recipes'} at ${lastSyncedAt}`;
-                    if (!silent) {
-                        showToast(isCreating
-                            ? `Created "${activeAcc ? activeAcc.name : 'cookbook'}" in the cloud!`
-                            : `Synced "${activeAcc ? activeAcc.name : 'cookbook'}" (${state.recipes.length} recipes)!`);
-                    }
+                    lastRemoteSummary = `Saved ${state.recipes.length} ${state.recipes.length === 1 ? 'recipe' : 'recipes'} at ${lastSyncedAt}`;
+                    if (!silent) showToast(`Synced "${activeAcc.name}"!`);
                 } catch (err) {
                     syncStatus = 'error';
-                    lastSyncError = (err && err.message) ? err.message : 'Connection issue — check internet & key';
+                    lastSyncError = friendlySyncErrorMessage(err);
                     if (!silent) showToast(lastSyncError);
                 } finally {
                     isSyncingNow = false;
                     updateSyncIndicators();
                     renderAccountsModalIfOpen();
-                    if (pendingCloudPush && accountsStore.activeAccountId === targetAccountId) {
+                    if (pendingCloudPush && accountsStore.activeAccountId === targetAccountId && fbUser) {
                         pendingCloudPush = false;
-                        pushToCloud(true, false);
-                    }
-                }
-            }
-
-            async function pullFromCloud(notify = true, silent = false) {
-                const token = getCloudToken();
-                if (!token || isSyncingNow) return;
-                if (silent && (pushDebounceTimer || pendingCloudPush)) return;
-
-                const targetAccountId = accountsStore.activeAccountId;
-                const activeAcc = getActiveAccount();
-                isSyncingNow = true;
-                syncStatus = 'syncing';
-                lastSyncError = '';
-                updateSyncIndicators();
-                const startSeq = localMutationSeq;
-
-                try {
-                    if (!syncConfig.gistId) {
-                        await findExistingCookbookGist('', true);
-                    }
-                    if (!syncConfig.gistId) {
-                        syncStatus = 'idle';
-                        lastRemoteSummary = 'Not backed up yet — tap Sync Now to create its cloud copy.';
-                        if (!silent) showToast('No saved cloud copy found yet — tap Sync Now to upload');
-                        return;
-                    }
-
-                    const remote = await fetchGistContent(token, syncConfig.gistId);
-                    if (accountsStore.activeAccountId !== targetAccountId) return;
-                    if (silent && localMutationSeq !== startSeq) return;
-
-                    let shouldBackfillGeminiKey = false;
-                    if (remote) {
-                        const keySyncRes = await applyRemoteGeminiKey(remote, token);
-                        shouldBackfillGeminiKey = Boolean(keySyncRes && keySyncRes.needsCloudBackfill);
-                        const normalizedRemote = normalizeStateObject(remote, true);
-
-                        if (silent && state.recipes.length > 0 && normalizedRemote.recipes.length === 0 && (normalizedRemote.updatedAt || 0) <= (state.updatedAt || 0)) {
-                            syncStatus = 'ok';
-                            lastRemoteSummary = `Cloud copy is empty while this device has ${state.recipes.length} recipes. Tap Sync Now.`;
-                            return;
-                        }
-
-                        if (activeAcc && activeAcc.type === 'shared') {
-                            state = mergeCookbookStates(state, normalizedRemote);
-                        } else {
-                            state = normalizedRemote;
-                        }
-
-                        activeAcc.state = state;
-                        saveState(true);
-                        applyTitle(state.cookbookTitle);
-                        applyTheme(state.theme);
-                        renderHeaderTargets();
-                        renderCategoryPills();
-                        switchTab(activeTab);
-                        updateGroceryBadge();
-                    }
-
-                    syncStatus = 'ok';
-                    lastSyncError = '';
-                    lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                    lastRemoteSummary = `Synced ${state.recipes.length} ${state.recipes.length === 1 ? 'recipe' : 'recipes'} at ${lastSyncedAt}`;
-                    if (notify && !silent) showToast(`Loaded ${state.recipes.length} recipes from the cloud!`);
-                    if (shouldBackfillGeminiKey && getGeminiApiKey()) {
-                        pendingCloudPush = true;
-                        propagateGeminiKeyToOtherCookbooks(getGeminiApiKey(), Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || Date.now());
-                    }
-                } catch (err) {
-                    syncStatus = 'error';
-                    lastSyncError = (err && err.message) ? err.message : 'Could not load from the cloud';
-                    if (!silent) showToast(lastSyncError);
-                } finally {
-                    isSyncingNow = false;
-                    updateSyncIndicators();
-                    renderAccountsModalIfOpen();
-                    if (pendingCloudPush && accountsStore.activeAccountId === targetAccountId) {
-                        pendingCloudPush = false;
-                        pushToCloud(true, false);
+                        syncActiveCookbookToCloud(true);
                     }
                 }
             }
 
             async function smartSyncNow() {
-                const token = getCloudToken();
-                if (!token) {
-                    isEditingCloudKey = true;
-                    updateSyncIndicators();
-                    const keyInp = document.getElementById('cloud-key-input');
-                    if (keyInp) keyInp.focus();
-                    showToast('Paste your Cloud Key first');
+                const fb = getFb();
+                if (!fbUser || !fb) {
+                    const userInp = document.getElementById('auth-username-input');
+                    if (userInp) userInp.focus();
+                    showToast('Sign in with your username first');
                     return;
                 }
                 if (isSyncingNow) return;
-
+                await syncActiveCookbookToCloud(false);
                 const activeAcc = getActiveAccount();
-                if (!syncConfig.gistId) {
-                    const discovered = await findExistingCookbookGist('', true);
-                    if (!discovered) {
-                        await pushToCloud(false, false, true);
-                        return;
-                    }
+                if (activeAcc && activeAcc.cookbookId) {
+                    try {
+                        const snap = await fb.getCookbookSnapshot(activeAcc.cookbookId);
+                        if (snap) {
+                            applyRemoteCookbookMeta(activeAcc, snap.cookbook);
+                            applyRemoteCookbookRecipes(activeAcc, snap.recipes);
+                            applyRemoteCookbookGroceries(activeAcc, snap.groceries);
+                        }
+                    } catch (_) {}
                 }
+            }
 
-                if (activeAcc && activeAcc.type === 'shared') {
-                    await pushToCloud(false, false, false);
-                    return;
-                }
+            async function handleFirebaseSignedIn(userObj) {
+                const fb = getFb();
+                if (!fb || !userObj) return;
+                fbUser = userObj;
+                syncStatus = 'syncing';
+                lastSyncError = '';
+                updateSyncIndicators();
+                updateAccountButtonIndicator();
+                renderAccountsModalIfOpen();
 
                 try {
-                    syncStatus = 'syncing';
-                    updateSyncIndicators();
-                    const remote = await fetchGistContent(token, syncConfig.gistId);
-                    if (!remote) {
-                        await pushToCloud(false, false, false);
-                        return;
+                    // 1. Sync user's private Gemini API key & active cookbook pointer
+                    const secrets = await fb.loadUserSecrets(fbUser.uid);
+                    const localKey = getGeminiApiKey();
+                    if (secrets && secrets.geminiApiKey) {
+                        setGeminiApiKey(secrets.geminiApiKey, { fromCloud: true, syncCloud: false });
+                    } else if (localKey) {
+                        await fb.saveUserSecrets(fbUser.uid, {
+                            geminiApiKey: localKey,
+                            activeCookbookId: (secrets && secrets.activeCookbookId) || ''
+                        });
                     }
-                    const remoteNorm = normalizeStateObject(remote, true);
-                    const localTs = Number(state.updatedAt) || 0;
-                    const remoteTs = Number(remoteNorm.updatedAt) || 0;
 
-                    if (state.recipes.length === 0 && remoteNorm.recipes.length > 0) {
-                        await pullFromCloud(true, false);
-                    } else if (remoteNorm.recipes.length === 0 && state.recipes.length > 0) {
-                        await pushToCloud(false, false, false);
-                    } else if (remoteTs > localTs) {
-                        await pullFromCloud(true, false);
-                    } else if (localTs > remoteTs) {
-                        await pushToCloud(false, false, false);
-                    } else if (localTs === 0 && remoteNorm.recipes.length > 0) {
-                        await pullFromCloud(true, false);
+                    // 2. Load memberships or auto-migrate local cookbooks on first sign-in
+                    const memberships = await fb.listUserMemberships(fbUser.uid);
+                    if (!memberships || memberships.length === 0) {
+                        for (const acc of accountsStore.accounts) {
+                            const created = await fb.createCookbookInCloud(fbUser.uid, fbUser.username, {
+                                name: acc.name,
+                                type: acc.type,
+                                stateObj: acc.state
+                            });
+                            acc.cookbookId = created.cookbookId;
+                            acc.inviteCode = created.inviteCode;
+                            acc.role = 'owner';
+                        }
+                        saveAccountsStore();
+                        const activeAcc = getActiveAccount();
+                        await fb.saveUserSecrets(fbUser.uid, {
+                            geminiApiKey: getGeminiApiKey(),
+                            activeCookbookId: (activeAcc && activeAcc.cookbookId) || ''
+                        });
+                        showToast(`Signed in as @${fbUser.username}`);
                     } else {
-                        syncStatus = 'ok';
-                        lastSyncError = '';
-                        lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                        lastRemoteSummary = `Up to date (${state.recipes.length} recipes)`;
-                        updateSyncIndicators();
-                        renderAccountsModalIfOpen();
-                        showToast('Everything is already up to date!');
+                        applyMembershipsToLocalAccounts(memberships);
+                        const preferredCbId = secrets && secrets.activeCookbookId;
+                        if (preferredCbId) {
+                            const match = accountsStore.accounts.find(a => a.cookbookId === preferredCbId);
+                            if (match && match.id !== accountsStore.activeAccountId) {
+                                accountsStore.activeAccountId = match.id;
+                                state = match.state;
+                                saveAccountsStore();
+                            }
+                        }
                     }
+
+                    // 3. Subscribe to live memberships & active cookbook
+                    fbUnsubMemberships = fb.subscribeToMemberships(fbUser.uid, {
+                        onMemberships: list => {
+                            if (Array.isArray(list) && list.length > 0) {
+                                applyMembershipsToLocalAccounts(list);
+                            }
+                        },
+                        onError: err => {
+                            syncStatus = 'error';
+                            lastSyncError = friendlySyncErrorMessage(err);
+                            updateSyncIndicators();
+                        }
+                    });
+                    subscribeToActiveCookbook();
+                    updateAccountButtonIndicator();
+                    renderAccountsModalIfOpen();
                 } catch (err) {
                     syncStatus = 'error';
-                    lastSyncError = (err && err.message) ? err.message : 'Could not sync right now';
+                    lastSyncError = friendlySyncErrorMessage(err);
                     updateSyncIndicators();
-                    showToast(lastSyncError);
+                    renderAccountsModalIfOpen();
                 }
+            }
+
+            function initFirebaseBridge() {
+                const fb = getFb();
+                if (!fb) {
+                    setTimeout(initFirebaseBridge, 150);
+                    return;
+                }
+                fb.onAuthChange(status => {
+                    fbAuthReady = Boolean(status && status.authReady);
+                    fbInitError = (status && status.initError) || '';
+                    if (status && status.user) {
+                        if (!fbUser || fbUser.uid !== status.user.uid) {
+                            unsubscribeAllFirebaseListeners();
+                            handleFirebaseSignedIn(status.user);
+                        }
+                    } else {
+                        unsubscribeAllFirebaseListeners();
+                        fbUser = null;
+                        syncStatus = 'disconnected';
+                        lastSyncedAt = null;
+                        lastSyncError = fbInitError || '';
+                        lastRemoteSummary = '';
+                        updateSyncIndicators();
+                        updateAccountButtonIndicator();
+                        renderAccountsModalIfOpen();
+                    }
+                });
             }
 
             // ==================== AUTOMATIC GITHUB PAGES CACHE-BUSTER ====================
@@ -5891,173 +6760,7 @@
                 }
             }
 
-            // ==================== UNIFIED COOKBOOKS & CLOUD SYNC MODAL ====================
-
-            function encodeSyncKey(account) {
-                const payload = {
-                    v: 2,
-                    name: account.name,
-                    type: account.type,
-                    token: getCloudToken(),
-                    gistId: account.sync.gistId,
-                    smartMerge: account.type === 'shared'
-                };
-                const bytes = new TextEncoder().encode(JSON.stringify(payload));
-                let bin = '';
-                bytes.forEach(b => { bin += String.fromCharCode(b); });
-                return 'COOKBOOK-SYNC:' + btoa(bin);
-            }
-
-            function decodeSyncKey(rawStr) {
-                const cleaned = String(rawStr || '').trim();
-                const prefix = 'COOKBOOK-SYNC:';
-                if (!cleaned.startsWith(prefix)) throw new Error('That does not look like a valid Share Code');
-                const b64 = cleaned.slice(prefix.length).trim();
-                const bin = atob(b64);
-                const bytes = new Uint8Array(bin.length);
-                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-                const parsed = JSON.parse(new TextDecoder().decode(bytes));
-                if (!parsed || !parsed.token) throw new Error('This Share Code is incomplete');
-                return {
-                    name: String(parsed.name || 'Shared Cookbook').trim(),
-                    type: parsed.type === 'shared' ? 'shared' : 'personal',
-                    token: String(parsed.token || '').trim(),
-                    gistId: String(parsed.gistId || '').trim(),
-                    smartMerge: parsed.type === 'shared'
-                };
-            }
-
-            let editorWantsNewSeparateGist = false;
-            let editorPickedExistingGist = false;
-            let editorPickedBookLabel = '';
-
-            function updateAccountGistModeNote() {
-                const storageBox = document.getElementById('account-storage-box');
-                const blankRow = document.getElementById('account-edit-blank-row');
-                const note = document.getElementById('account-gist-mode-note');
-                const newBtn = document.getElementById('btn-account-new-gist');
-                const pickBtn = document.getElementById('btn-account-scan-gists');
-                const primaryBtn = document.getElementById('btn-account-primary-save');
-                const gistEl = document.getElementById('account-edit-gist');
-                const editIdEl = document.getElementById('account-edit-id');
-                const gistVal = (gistEl ? gistEl.value : '').trim();
-                const editId = (editIdEl ? editIdEl.value : '').trim();
-                const hasToken = Boolean(getCloudToken());
-
-                if (storageBox) storageBox.classList.toggle('hidden', !hasToken);
-                if (blankRow) blankRow.classList.toggle('hidden', Boolean(editId || (editorPickedExistingGist && gistVal)));
-
-                if (newBtn && pickBtn) {
-                    const isNewSelected = editorWantsNewSeparateGist && !gistVal;
-                    newBtn.className = `min-h-[38px] px-3 py-2 rounded-xl border text-xs font-bold transition ${
-                        isNewSelected
-                            ? 'bg-crimson text-blush border-rosewood/70 shadow-card'
-                            : 'bg-obsidian hover:bg-merlot/70 border-bordeaux text-blush'
-                    }`;
-                    pickBtn.className = `min-h-[38px] px-3 py-2 rounded-xl border text-xs font-bold transition ${
-                        editorPickedExistingGist && gistVal
-                            ? 'bg-crimson text-blush border-rosewood/70 shadow-card'
-                            : 'bg-obsidian hover:bg-merlot/70 border-bordeaux text-rosewood hover:text-blush'
-                    }`;
-                }
-
-                if (primaryBtn) {
-                    if (editorPickedExistingGist && gistVal) {
-                        primaryBtn.textContent = 'Save & Load Recipes';
-                    } else if (!editId) {
-                        primaryBtn.textContent = 'Create Cookbook';
-                    } else {
-                        primaryBtn.textContent = 'Save Cookbook';
-                    }
-                }
-
-                if (!note) return;
-                if (editorWantsNewSeparateGist && !gistVal) {
-                    note.innerHTML = `<span class="text-emerald-300 font-semibold">Ready!</span> Creates a brand-new separate cloud copy without touching your other cookbooks.`;
-                } else if (editorPickedExistingGist && gistVal) {
-                    const label = editorPickedBookLabel ? `"${escapeHtml(editorPickedBookLabel)}"` : 'your selected cookbook';
-                    note.innerHTML = `<span class="text-emerald-300 font-semibold">Selected ${label}.</span> Tap <strong>Save &amp; Load Recipes</strong> below to open it here.`;
-                } else if (gistVal) {
-                    note.innerHTML = `Connected to its own saved cloud copy. Tap <strong>Pick Saved Book</strong> anytime if you want to switch it.`;
-                } else {
-                    note.innerHTML = `Tap <strong>Start Brand-New</strong> for a fresh separate cookbook, or <strong>Pick Saved Book</strong> to connect an existing one.`;
-                }
-            }
-
-            async function renderGistScannerInto(containerEl, gistInputEl, editingAccountId = '', onPickedCallback = null) {
-                const token = getCloudToken();
-                if (!token) {
-                    showToast('Save your Cloud Key above first to see saved cookbooks');
-                    return;
-                }
-                containerEl.classList.remove('hidden');
-                containerEl.innerHTML = `<p class="text-xs text-mutedrose">Looking for your saved cookbooks...</p>`;
-                try {
-                    const matches = await listCookbookGists(token);
-                    if (matches.length === 0) {
-                        containerEl.innerHTML = `<p class="text-xs text-mutedrose">No saved cookbooks found yet. Tap <strong>Start Brand-New</strong> to create your first one.</p>`;
-                        return;
-                    }
-                    const usedByOthers = getOtherAccountsGistIds(editingAccountId);
-                    const currentGistVal = (gistInputEl ? gistInputEl.value : '').trim();
-
-                    const enriched = await Promise.all(matches.slice(0, 12).map(async g => {
-                        let count = 0;
-                        let title = 'The Cookbook';
-                        try {
-                            const content = await fetchGistContent(token, g.id);
-                            if (content) {
-                                count = Array.isArray(content.recipes) ? content.recipes.length : 0;
-                                title = content.cookbookTitle || title;
-                            }
-                        } catch (_) {}
-                        return {
-                            id: g.id,
-                            updated: g.updated_at,
-                            count,
-                            title,
-                            usedBy: usedByOthers.get(g.id) || ''
-                        };
-                    }));
-
-                    containerEl.innerHTML = `
-                        <p class="text-xs font-bold text-rosewood">Tap a saved cloud cookbook to connect:</p>
-                        ${enriched.map(g => {
-                            const isSelected = currentGistVal && currentGistVal === g.id;
-                            const labelBadge = g.usedBy
-                                ? `<span class="px-1.5 py-0.5 rounded bg-merlot/70 text-[10px] font-bold text-blush">In use: ${escapeHtml(g.usedBy)}</span>`
-                                : (isSelected ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[10px] font-bold text-emerald-300">Connected</span>` : `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-[10px] font-bold text-sky-300">Available</span>`);
-                            const updatedStr = new Date(g.updated).toLocaleDateString([], { month: 'short', day: 'numeric' });
-                            return `
-                                <button type="button" data-pick-gist-id="${escapeHtml(g.id)}" data-pick-gist-title="${escapeHtml(g.title)}"
-                                    class="w-full text-left p-2.5 rounded-xl bg-velvet hover:bg-merlot/60 border ${isSelected ? 'border-rosewood' : 'border-bordeaux'} flex items-center justify-between gap-2 transition">
-                                    <div class="min-w-0 space-y-0.5">
-                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                            <p class="text-xs font-bold text-blush truncate">${escapeHtml(g.title)}</p>
-                                            ${labelBadge}
-                                        </div>
-                                        <p class="text-[11px] text-mutedrose">${g.count} ${g.count === 1 ? 'recipe' : 'recipes'} · Updated ${updatedStr}</p>
-                                    </div>
-                                    <span class="text-[11px] font-bold text-blush px-2.5 py-1 rounded-lg bg-crimson shrink-0">Choose</span>
-                                </button>
-                            `;
-                        }).join('')}
-                    `;
-
-                    containerEl.onclick = e => {
-                        const pick = e.target.closest('[data-pick-gist-id]');
-                        if (!pick) return;
-                        gistInputEl.value = pick.dataset.pickGistId;
-                        containerEl.classList.add('hidden');
-                        if (typeof onPickedCallback === 'function') {
-                            onPickedCallback(pick.dataset.pickGistId, pick.dataset.pickGistTitle || '');
-                        }
-                        showToast(`Selected "${pick.dataset.pickGistTitle || 'cookbook'}"`);
-                    };
-                } catch (err) {
-                    containerEl.innerHTML = `<p class="text-xs text-rose-400 font-semibold">${escapeHtml(err.message || 'Could not load saved cookbooks')}</p>`;
-                }
-            }
+            // ==================== ACCOUNT & COOKBOOKS MODAL ====================
 
             function renderAccountsModalIfOpen() {
                 const modal = document.getElementById('modal-accounts');
@@ -6070,34 +6773,37 @@
                 const listEl = document.getElementById('accounts-list');
                 const subEl = document.getElementById('accounts-modal-subtitle');
                 const diagEl = document.getElementById('accounts-active-diag');
+                const copyBtn = document.getElementById('btn-copy-active-sync-key');
                 const transferBox = document.getElementById('accounts-transfer-box');
                 const transferSel = document.getElementById('accounts-transfer-target');
                 const activeAcc = getActiveAccount();
-                const hasToken = Boolean(getCloudToken());
                 if (!listEl || !activeAcc) return;
 
                 updateSyncIndicators();
 
                 if (subEl) {
-                    subEl.textContent = `Open: ${activeAcc.name} (${activeAcc.type === 'shared' ? 'Shared' : 'Private'})`;
+                    subEl.textContent = `${activeAcc.name} · ${activeAcc.type === 'shared' ? 'Shared' : 'Private'}`;
                 }
 
                 if (diagEl) {
-                    if (!hasToken) {
-                        diagEl.textContent = `Save your Cloud Key above first to share "${activeAcc.name}" across devices or with a friend.`;
-                    } else if (!activeAcc.sync.gistId) {
-                        diagEl.textContent = `Tap Sync Now above to create "${activeAcc.name}" in the cloud, then copy its Share Code.`;
+                    if (!fbUser) {
+                        diagEl.textContent = 'Sign in above to share a cookbook with a friend.';
+                    } else if (activeAcc.type === 'shared' && activeAcc.inviteCode) {
+                        diagEl.innerHTML = `Invite Code: <strong class="font-mono text-blush tracking-wider">${escapeHtml(activeAcc.inviteCode)}</strong>`;
+                    } else if (activeAcc.type === 'shared') {
+                        diagEl.textContent = `Tap Edit on "${activeAcc.name}" and Save to get an invite code.`;
                     } else {
-                        diagEl.textContent = `Copy a Share Code to open "${activeAcc.name}" on Chrome, iPad, or a friend's phone.`;
+                        diagEl.textContent = 'Switch this cookbook to Shared in Edit to invite a friend.';
                     }
+                }
+                if (copyBtn) {
+                    copyBtn.disabled = !(fbUser && activeAcc.type === 'shared' && activeAcc.inviteCode);
+                    copyBtn.classList.toggle('opacity-50', copyBtn.disabled);
                 }
 
                 listEl.innerHTML = accountsStore.accounts.map(acc => {
                     const isActive = acc.id === activeAcc.id;
                     const isShared = acc.type === 'shared';
-                    const syncLabel = !hasToken
-                        ? 'This device only'
-                        : (acc.sync.gistId ? 'Separate cloud copy linked' : 'Ready to sync');
                     const recipeCount = Array.isArray(acc.state && acc.state.recipes) ? acc.state.recipes.length : 0;
 
                     return `
@@ -6111,7 +6817,7 @@
                                     ${isActive ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold leading-none bg-crimson text-blush">Open</span>' : ''}
                                 </div>
                                 <p class="text-xs text-mutedrose truncate">
-                                    ${recipeCount} ${recipeCount === 1 ? 'recipe' : 'recipes'} · ${syncLabel}
+                                    ${recipeCount} ${recipeCount === 1 ? 'recipe' : 'recipes'}
                                 </p>
                             </button>
                             <button type="button" data-edit-account="${escapeHtml(acc.id)}"
@@ -6139,34 +6845,36 @@
                 const form = document.getElementById('form-account-editor');
                 const heading = document.getElementById('account-editor-heading');
                 const delBtn = document.getElementById('btn-delete-account');
-                const gistPicker = document.getElementById('account-gist-picker');
-                if (gistPicker) gistPicker.classList.add('hidden');
+                const blankRow = document.getElementById('account-edit-blank-row');
+                const primaryBtn = document.getElementById('btn-account-primary-save');
+                const typeSel = document.getElementById('account-edit-type');
                 pendingDeleteAccountConfirmId = null;
-                editorPickedExistingGist = false;
-                editorPickedBookLabel = '';
-                if (delBtn) delBtn.textContent = 'Remove Cookbook';
 
                 if (accountId) {
                     const acc = accountsStore.accounts.find(a => a.id === accountId);
                     if (!acc) return;
-                    editorWantsNewSeparateGist = false;
                     heading.textContent = `Edit "${acc.name}"`;
                     document.getElementById('account-edit-id').value = acc.id;
                     document.getElementById('account-edit-name').value = acc.name;
-                    document.getElementById('account-edit-type').value = acc.type;
-                    document.getElementById('account-edit-gist').value = acc.sync.gistId || '';
-                    if (delBtn) delBtn.classList.toggle('hidden', accountsStore.accounts.length <= 1);
+                    typeSel.value = acc.type;
+                    typeSel.disabled = acc.role === 'member';
+                    if (blankRow) blankRow.classList.add('hidden');
+                    if (primaryBtn) primaryBtn.textContent = 'Save Cookbook';
+                    if (delBtn) {
+                        delBtn.textContent = acc.role === 'member' ? 'Leave Cookbook' : 'Delete Cookbook';
+                        delBtn.classList.toggle('hidden', accountsStore.accounts.length <= 1);
+                    }
                 } else {
-                    editorWantsNewSeparateGist = true;
                     heading.textContent = 'New Cookbook';
                     document.getElementById('account-edit-id').value = '';
                     document.getElementById('account-edit-name').value = '';
-                    document.getElementById('account-edit-type').value = 'shared';
-                    document.getElementById('account-edit-gist').value = '';
+                    typeSel.value = 'shared';
+                    typeSel.disabled = false;
                     document.getElementById('account-edit-startblank').checked = true;
+                    if (blankRow) blankRow.classList.remove('hidden');
+                    if (primaryBtn) primaryBtn.textContent = 'Create Cookbook';
                     if (delBtn) delBtn.classList.add('hidden');
                 }
-                updateAccountGistModeNote();
                 form.classList.remove('hidden');
             }
 
@@ -6174,63 +6882,80 @@
                 const editId = document.getElementById('account-edit-id').value.trim();
                 const name = document.getElementById('account-edit-name').value.trim();
                 const type = document.getElementById('account-edit-type').value === 'shared' ? 'shared' : 'personal';
-                const gistId = document.getElementById('account-edit-gist').value.trim();
-                const token = getCloudToken();
+                const fb = getFb();
 
                 if (!name) {
                     showToast('Please enter a name for this cookbook');
                     return;
                 }
 
-                const shouldPull = Boolean(editorPickedExistingGist && gistId);
-                const shouldForceNewGist = Boolean(!shouldPull && !gistId && (editorWantsNewSeparateGist || !editId));
-                let targetAcc = null;
+                const saveBtn = document.getElementById('btn-account-primary-save');
+                if (saveBtn) saveBtn.disabled = true;
 
-                if (editId) {
-                    targetAcc = accountsStore.accounts.find(a => a.id === editId);
-                    if (!targetAcc) return;
-                    targetAcc.name = name;
-                    targetAcc.type = type;
-                    targetAcc.sync.token = token;
-                    targetAcc.sync.gistId = gistId;
-                    targetAcc.sync.autoSync = true;
-                    targetAcc.sync.smartMerge = type === 'shared';
-                    saveAccountsStore();
-                    if (targetAcc.id !== accountsStore.activeAccountId) {
-                        switchAccount(targetAcc.id, false);
+                try {
+                    if (editId) {
+                        const targetAcc = accountsStore.accounts.find(a => a.id === editId);
+                        if (!targetAcc) return;
+                        targetAcc.name = name;
+                        if (targetAcc.role !== 'member') targetAcc.type = type;
+
+                        if (fbUser && fb && targetAcc.cookbookId) {
+                            const updated = await fb.updateCookbookSettingsInCloud(fbUser.uid, targetAcc, {
+                                name: targetAcc.name,
+                                type: targetAcc.type
+                            });
+                            targetAcc.name = updated.name;
+                            targetAcc.type = updated.type;
+                            targetAcc.inviteCode = updated.inviteCode || targetAcc.inviteCode || '';
+                        }
+                        saveAccountsStore();
+                        if (targetAcc.id !== accountsStore.activeAccountId) {
+                            switchAccount(targetAcc.id, true);
+                        } else {
+                            updateAccountButtonIndicator();
+                            updateSyncIndicators();
+                        }
+                        document.getElementById('form-account-editor').classList.add('hidden');
+                        renderAccountsModal();
+                        showToast(`Updated "${targetAcc.name}"!`);
                     } else {
-                        syncConfig = targetAcc.sync;
-                        updateAccountButtonIndicator();
-                        updateSyncIndicators();
-                    }
-                } else {
-                    const startBlank = document.getElementById('account-edit-startblank').checked;
-                    targetAcc = {
-                        id: `acc-${Date.now().toString(36)}`,
-                        name,
-                        type,
-                        sync: { token, gistId, autoSync: true, smartMerge: type === 'shared' },
-                        state: getDefaultState(startBlank)
-                    };
-                    if (type === 'shared') {
-                        targetAcc.state.cookbookTitle = name;
-                    }
-                    accountsStore.accounts.push(targetAcc);
-                    saveAccountsStore();
-                    switchAccount(targetAcc.id, false);
-                }
+                        const startBlank = document.getElementById('account-edit-startblank').checked;
+                        const newState = getDefaultState(startBlank);
+                        if (type === 'shared') newState.cookbookTitle = name;
+                        const targetAcc = {
+                            id: `acc-${Date.now().toString(36)}`,
+                            name,
+                            type,
+                            cookbookId: '',
+                            role: 'owner',
+                            inviteCode: '',
+                            sync: { token: '', gistId: '', autoSync: true, smartMerge: type === 'shared' },
+                            state: newState
+                        };
 
-                document.getElementById('form-account-editor').classList.add('hidden');
-                renderAccountsModal();
+                        if (fbUser && fb) {
+                            const created = await fb.createCookbookInCloud(fbUser.uid, fbUser.username, {
+                                name,
+                                type,
+                                stateObj: newState
+                            });
+                            targetAcc.cookbookId = created.cookbookId;
+                            targetAcc.inviteCode = created.inviteCode;
+                            targetAcc.id = `cb-${created.cookbookId}`;
+                        }
 
-                if (token) {
-                    if (shouldPull) {
-                        await pullFromCloud(true, false);
-                    } else {
-                        await pushToCloud(false, false, shouldForceNewGist);
+                        accountsStore.accounts.push(targetAcc);
+                        saveAccountsStore();
+                        document.getElementById('form-account-editor').classList.add('hidden');
+                        switchAccount(targetAcc.id, true);
+                        showToast(targetAcc.inviteCode
+                            ? `Created "${name}"! Invite Code: ${targetAcc.inviteCode}`
+                            : `Created "${name}"!`);
                     }
-                } else {
-                    showToast(`Saved "${name}" on this device`);
+                } catch (err) {
+                    showToast(friendlySyncErrorMessage(err));
+                } finally {
+                    if (saveBtn) saveBtn.disabled = false;
                 }
             }
 
@@ -6899,12 +7624,11 @@
                     showToast('Macro targets updated!');
                 });
 
-                // Unified Cookbooks & Cloud Sync Modal Events
+                // Unified Account & Cookbooks Modal Events
                 document.getElementById('btn-open-accounts').addEventListener('click', () => {
-                    isEditingCloudKey = !getCloudToken();
-                    document.getElementById('cloud-key-input').value = getCloudToken();
                     document.getElementById('form-account-editor').classList.add('hidden');
                     document.getElementById('accounts-paste-panel').classList.add('hidden');
+                    setAuthModeUI(fbAuthMode);
                     renderAccountsModal();
                     document.getElementById('modal-accounts').classList.remove('hidden');
                 });
@@ -6931,58 +7655,69 @@
                     }
                     isEditingGeminiKey = false;
                     setGeminiApiKey(key);
-                    showToast(getCloudToken()
-                        ? 'Gemini AI Key saved & synced encrypted to cloud!'
+                    showToast(fbUser
+                        ? 'Gemini AI Key saved to your account!'
                         : 'Gemini AI Key saved on this device!');
                 });
                 document.getElementById('btn-clear-gemini-key').addEventListener('click', () => {
                     isEditingGeminiKey = true;
                     document.getElementById('gemini-key-input').value = '';
                     setGeminiApiKey('');
-                    showToast(getCloudToken() ? 'Gemini AI Key removed & synced' : 'Gemini AI Key removed');
+                    showToast(fbUser ? 'Gemini AI Key removed from your account' : 'Gemini AI Key removed');
                 });
 
-                // Single App-Wide Cloud Key Controls
-                document.getElementById('btn-toggle-cloud-key').addEventListener('click', () => {
-                    isEditingCloudKey = true;
-                    document.getElementById('cloud-key-input').value = getCloudToken();
-                    updateSyncIndicators();
-                    document.getElementById('cloud-key-input').focus();
-                });
-                document.getElementById('btn-cancel-cloud-key').addEventListener('click', () => {
-                    isEditingCloudKey = false;
-                    updateSyncIndicators();
-                });
-                document.getElementById('btn-save-cloud-key').addEventListener('click', async () => {
-                    const key = document.getElementById('cloud-key-input').value.trim();
-                    if (!key) {
-                        showToast('Please paste your GitHub Cloud Key');
+                // Username Sign In / Create Account / Sign Out Controls
+                document.getElementById('btn-auth-mode-signin').addEventListener('click', () => setAuthModeUI('signin'));
+                document.getElementById('btn-auth-mode-signup').addEventListener('click', () => setAuthModeUI('signup'));
+                document.getElementById('auth-username-form').addEventListener('submit', async e => {
+                    e.preventDefault();
+                    const fb = getFb();
+                    const errEl = document.getElementById('auth-error-msg');
+                    const submitBtn = document.getElementById('btn-auth-submit');
+                    const userInp = document.getElementById('auth-username-input');
+                    const pwInp = document.getElementById('auth-password-input');
+                    if (errEl) {
+                        errEl.textContent = '';
+                        errEl.classList.add('hidden');
+                    }
+                    if (!fb) {
+                        if (errEl) {
+                            errEl.textContent = 'Still connecting — try again in a second.';
+                            errEl.classList.remove('hidden');
+                        }
                         return;
                     }
-                    setGlobalCloudToken(key);
-                    isEditingCloudKey = false;
-                    syncStatus = 'idle';
-                    lastSyncError = '';
-                    updateSyncIndicators();
-                    renderAccountsModal();
-                    updateAccountGistModeNote();
-                    await smartSyncNow();
+                    const username = userInp.value.trim();
+                    const password = pwInp.value;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = fbAuthMode === 'signup' ? 'Creating...' : 'Signing in...';
+                    try {
+                        if (fbAuthMode === 'signup') {
+                            await fb.signUpUsername(username, password);
+                        } else {
+                            await fb.signInUsername(username, password);
+                        }
+                        pwInp.value = '';
+                    } catch (err) {
+                        if (errEl) {
+                            errEl.textContent = (err && err.message) ? err.message : 'Could not sign in.';
+                            errEl.classList.remove('hidden');
+                        }
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = fbAuthMode === 'signup' ? 'Create Account' : 'Sign In';
+                    }
                 });
-                document.getElementById('btn-disconnect-cloud-key').addEventListener('click', () => {
-                    setGlobalCloudToken('');
-                    isEditingCloudKey = true;
-                    syncStatus = 'disconnected';
-                    lastSyncedAt = null;
-                    lastSyncError = '';
-                    lastRemoteSummary = '';
-                    document.getElementById('cloud-key-input').value = '';
-                    updateSyncIndicators();
-                    renderAccountsModal();
-                    updateAccountGistModeNote();
-                    showToast('Cloud Key disconnected');
-                });
-                document.getElementById('btn-cloud-sync-now').addEventListener('click', () => {
-                    smartSyncNow();
+                document.getElementById('btn-sign-out').addEventListener('click', async () => {
+                    const fb = getFb();
+                    if (!fb) return;
+                    if ((pushDebounceTimer || pendingCloudPush) && fbUser) {
+                        clearTimeout(pushDebounceTimer);
+                        pushDebounceTimer = null;
+                        await syncActiveCookbookToCloud(true);
+                    }
+                    await fb.signOutUser();
+                    showToast('Signed out');
                 });
 
                 // Cookbook Add / Edit / Switch Controls
@@ -6992,28 +7727,6 @@
                 });
                 document.getElementById('btn-close-account-editor').addEventListener('click', () => {
                     document.getElementById('form-account-editor').classList.add('hidden');
-                });
-                document.getElementById('btn-account-new-gist').addEventListener('click', () => {
-                    editorWantsNewSeparateGist = true;
-                    editorPickedExistingGist = false;
-                    editorPickedBookLabel = '';
-                    document.getElementById('account-edit-gist').value = '';
-                    document.getElementById('account-gist-picker').classList.add('hidden');
-                    updateAccountGistModeNote();
-                });
-                document.getElementById('btn-account-scan-gists').addEventListener('click', () => {
-                    const editId = document.getElementById('account-edit-id').value.trim();
-                    renderGistScannerInto(
-                        document.getElementById('account-gist-picker'),
-                        document.getElementById('account-edit-gist'),
-                        editId,
-                        (_gistId, bookTitle) => {
-                            editorWantsNewSeparateGist = false;
-                            editorPickedExistingGist = true;
-                            editorPickedBookLabel = bookTitle || '';
-                            updateAccountGistModeNote();
-                        }
-                    );
                 });
                 document.getElementById('accounts-list').addEventListener('click', e => {
                     const editBtn = e.target.closest('[data-edit-account]');
@@ -7031,41 +7744,53 @@
                     e.preventDefault();
                     saveAccountFromEditor();
                 });
-                document.getElementById('btn-delete-account').addEventListener('click', () => {
+                document.getElementById('btn-delete-account').addEventListener('click', async () => {
                     const editId = document.getElementById('account-edit-id').value.trim();
                     if (!editId || accountsStore.accounts.length <= 1) return;
+                    const acc = accountsStore.accounts.find(a => a.id === editId);
+                    if (!acc) return;
                     const delBtn = document.getElementById('btn-delete-account');
                     if (pendingDeleteAccountConfirmId !== editId) {
                         pendingDeleteAccountConfirmId = editId;
-                        delBtn.textContent = 'Tap again to confirm removal';
+                        delBtn.textContent = acc.role === 'member' ? 'Tap again to leave' : 'Tap again to confirm delete';
                         return;
                     }
                     pendingDeleteAccountConfirmId = null;
+                    const fb = getFb();
+                    if (fbUser && fb && acc.cookbookId) {
+                        try {
+                            await fb.leaveOrDeleteCookbook(fbUser.uid, acc.cookbookId, acc.role === 'owner', acc.inviteCode || '');
+                        } catch (err) {
+                            showToast(friendlySyncErrorMessage(err));
+                            return;
+                        }
+                    }
                     const wasActive = editId === accountsStore.activeAccountId;
                     accountsStore.accounts = accountsStore.accounts.filter(a => a.id !== editId);
                     saveAccountsStore();
                     document.getElementById('form-account-editor').classList.add('hidden');
                     if (wasActive && accountsStore.accounts.length > 0) {
                         accountsStore.activeAccountId = '';
-                        switchAccount(accountsStore.accounts[0].id, false);
+                        switchAccount(accountsStore.accounts[0].id, true);
                     } else {
                         renderAccountsModal();
                     }
-                    showToast('Cookbook removed from this device');
+                    showToast(acc.role === 'member' ? 'Left shared cookbook' : 'Cookbook deleted');
                 });
 
-                // 1-Tap Copy & Join with Share Code
+                // Invite Code Sharing & Joining
                 document.getElementById('btn-copy-active-sync-key').addEventListener('click', () => {
                     const acc = getActiveAccount();
-                    if (!acc || !getCloudToken()) {
-                        showToast('Save your Cloud Key above first');
+                    if (!fbUser) {
+                        showToast('Sign in with your username first');
                         return;
                     }
-                    const keyStr = encodeSyncKey(acc);
-                    if (copyTextSafe(keyStr)) {
-                        showToast(acc.sync.gistId
-                            ? `Copied Share Code for "${acc.name}"!`
-                            : `Copied Share Code! (Tap Sync Now first so it uploads)`);
+                    if (!acc || acc.type !== 'shared' || !acc.inviteCode) {
+                        showToast('Tap Edit on this cookbook and set it to Shared to get an Invite Code');
+                        return;
+                    }
+                    if (copyTextSafe(acc.inviteCode)) {
+                        showToast(`Copied Invite Code: ${acc.inviteCode}`);
                     }
                 });
                 document.getElementById('btn-toggle-paste-key').addEventListener('click', () => {
@@ -7081,89 +7806,80 @@
                     document.getElementById('accounts-paste-panel').classList.add('hidden');
                 });
                 document.getElementById('btn-import-sync-key').addEventListener('click', async () => {
+                    const fb = getFb();
+                    if (!fbUser || !fb) {
+                        showToast('Sign in with your username first to join a shared cookbook');
+                        return;
+                    }
+                    const btn = document.getElementById('btn-import-sync-key');
                     const raw = document.getElementById('input-paste-sync-key').value;
+                    btn.disabled = true;
+                    btn.textContent = 'Joining...';
                     try {
-                        const info = decodeSyncKey(raw);
-                        if (!getCloudToken() && info.token) {
-                            setGlobalCloudToken(info.token);
-                            isEditingCloudKey = false;
-                        }
-                        let existing = accountsStore.accounts.find(a =>
-                            (info.gistId && a.sync.gistId === info.gistId) ||
-                            (a.name.toLowerCase() === info.name.toLowerCase() && !a.sync.gistId)
-                        );
-                        if (!existing && accountsStore.accounts.length === 1 && !accountsStore.accounts[0].sync.gistId && info.type === 'personal') {
-                            existing = accountsStore.accounts[0];
-                        }
-
-                        if (existing) {
-                            existing.name = info.name;
-                            existing.type = info.type;
-                            existing.sync.token = getCloudToken() || info.token;
-                            existing.sync.gistId = info.gistId;
-                            existing.sync.autoSync = true;
-                            existing.sync.smartMerge = info.type === 'shared';
-                            saveAccountsStore();
-                            if (existing.id !== accountsStore.activeAccountId) {
-                                switchAccount(existing.id, false);
-                            } else {
-                                syncConfig = existing.sync;
-                                updateAccountButtonIndicator();
-                            }
-                        } else {
-                            const created = {
-                                id: `acc-${Date.now().toString(36)}`,
-                                name: info.name,
-                                type: info.type,
-                                sync: {
-                                    token: getCloudToken() || info.token,
-                                    gistId: info.gistId,
-                                    autoSync: true,
-                                    smartMerge: info.type === 'shared'
-                                },
+                        const res = await fb.joinCookbookByInviteCode(fbUser.uid, fbUser.username, raw);
+                        let target = accountsStore.accounts.find(a => a.cookbookId === res.cookbookId);
+                        if (!target) {
+                            target = {
+                                id: `cb-${res.cookbookId}`,
+                                cookbookId: res.cookbookId,
+                                name: res.name || 'Shared Cookbook',
+                                type: 'shared',
+                                role: 'member',
+                                inviteCode: String(raw || '').trim().toUpperCase(),
+                                sync: { token: '', gistId: '', autoSync: true, smartMerge: true },
                                 state: getDefaultState(true)
                             };
-                            accountsStore.accounts.push(created);
+                            accountsStore.accounts.push(target);
                             saveAccountsStore();
-                            switchAccount(created.id, false);
                         }
-
                         document.getElementById('accounts-paste-panel').classList.add('hidden');
-                        renderAccountsModal();
-                        await pullFromCloud(true, false);
+                        switchAccount(target.id, true);
+                        showToast(`Joined "${target.name}"!`);
                     } catch (err) {
-                        showToast(err.message || 'Could not read that Share Code');
+                        showToast(friendlySyncErrorMessage(err));
+                    } finally {
+                        btn.disabled = false;
+                        btn.textContent = 'Join Cookbook';
                     }
                 });
 
                 // Copy Recipes Between Cookbooks
-                document.getElementById('btn-transfer-recipes').addEventListener('click', () => {
+                document.getElementById('btn-transfer-recipes').addEventListener('click', async () => {
                     const targetId = document.getElementById('accounts-transfer-target').value;
                     const targetAcc = accountsStore.accounts.find(a => a.id === targetId);
                     if (!targetAcc) return;
                     const existingTitles = new Set((targetAcc.state.recipes || []).map(r => r.title.trim().toLowerCase()));
                     const now = Date.now();
-                    let copied = 0;
+                    const newlyCopied = [];
                     (state.recipes || []).forEach((rec, i) => {
                         const key = rec.title.trim().toLowerCase();
                         if (!existingTitles.has(key)) {
-                            targetAcc.state.recipes.unshift({
+                            const cloned = {
                                 ...JSON.parse(JSON.stringify(rec)),
                                 id: `rec-${now}-${i}`,
                                 updatedAt: now
-                            });
+                            };
+                            targetAcc.state.recipes.unshift(cloned);
+                            newlyCopied.push(cloned);
                             existingTitles.add(key);
-                            copied += 1;
                         }
                     });
-                    if (copied === 0) {
+                    if (newlyCopied.length === 0) {
                         showToast(`"${targetAcc.name}" already has all of these recipes`);
                         return;
                     }
                     targetAcc.state.updatedAt = now;
                     saveAccountsStore();
+                    const fb = getFb();
+                    if (fbUser && fb && targetAcc.cookbookId) {
+                        try {
+                            await fb.copyRecipesToCookbookInCloud(fbUser.uid, targetAcc.cookbookId, newlyCopied);
+                        } catch (err) {
+                            showToast(friendlySyncErrorMessage(err));
+                        }
+                    }
                     renderAccountsModal();
-                    showToast(`Copied ${copied} ${copied === 1 ? 'recipe' : 'recipes'} to "${targetAcc.name}"`);
+                    showToast(`Copied ${newlyCopied.length} ${newlyCopied.length === 1 ? 'recipe' : 'recipes'} to "${targetAcc.name}"`);
                 });
 
                 // Settings & Themes Modal
@@ -7263,10 +7979,10 @@
                 });
 
                 function flushPendingPushOnExit() {
-                    if ((pushDebounceTimer || pendingCloudPush) && getCloudToken()) {
+                    if ((pushDebounceTimer || pendingCloudPush) && fbUser && getFb()) {
                         clearTimeout(pushDebounceTimer);
                         pushDebounceTimer = null;
-                        pushToCloud(true, true);
+                        syncActiveCookbookToCloud(true);
                     }
                 }
 
@@ -7275,9 +7991,6 @@
                         flushPendingPushOnExit();
                         applyPendingNativeIconSwap();
                     } else if (document.visibilityState === 'visible') {
-                        if (getCloudToken() && syncConfig.gistId) {
-                            pullFromCloud(false, true);
-                        }
                         checkForAppUpdate(false);
                     }
                 });
@@ -7285,12 +7998,6 @@
                 window.addEventListener('pagehide', () => {
                     flushPendingPushOnExit();
                     applyPendingNativeIconSwap();
-                });
-
-                window.addEventListener('focus', () => {
-                    if (getCloudToken() && syncConfig.gistId) {
-                        pullFromCloud(false, true);
-                    }
                 });
             }
 
@@ -7300,15 +8007,13 @@
             renderHeaderTargets();
             renderCategoryPills();
             bindEvents();
+            setAuthModeUI('signin');
             updateGroceryBadge();
             updateSyncIndicators();
             updateGeminiKeyUI();
             updateAccountButtonIndicator();
             switchTab('recipes');
-
-            if (getCloudToken() && syncConfig.gistId) {
-                pullFromCloud(false, true);
-            }
+            initFirebaseBridge();
             checkForAppUpdate(false);
         })();
     </script>

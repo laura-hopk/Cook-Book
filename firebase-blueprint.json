@@ -1,0 +1,411 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-minimal user identity mapped to Firebase Auth UID (username only, no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "username", "createdAt", "updatedAt"]
+    },
+    "UserPrivateSecrets": {
+      "title": "UserPrivateSecrets",
+      "description": "Strictly owner-only private user preferences and encrypted/private Gemini API key.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "geminiApiKey": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "activeCookbookId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "geminiApiKey", "activeCookbookId", "updatedAt"]
+    },
+    "UserMembership": {
+      "title": "UserMembership",
+      "description": "Index of cookbooks that a user owns or has joined.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cookbookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "member"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "type": {
+          "type": "string",
+          "enum": ["personal", "shared"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "cookbookId", "role", "name", "type", "joinedAt"]
+    },
+    "Cookbook": {
+      "title": "Cookbook",
+      "description": "A personal or shared cookbook containing metadata, macro targets, and weekly meal plan.",
+      "type": "object",
+      "properties": {
+        "cookbookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "type": {
+          "type": "string",
+          "enum": ["personal", "shared"]
+        },
+        "cookbookTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "theme": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "appIcon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "targets": {
+          "type": "object",
+          "description": "Daily calorie and protein min/max targets"
+        },
+        "week": {
+          "type": "object",
+          "description": "Weekly meal plan mapping day names to meal slot recipe ID lists"
+        },
+        "inviteCode": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]*$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cookbookId",
+        "ownerId",
+        "name",
+        "type",
+        "cookbookTitle",
+        "theme",
+        "appIcon",
+        "targets",
+        "week",
+        "inviteCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CookbookMember": {
+      "title": "CookbookMember",
+      "description": "Authoritative membership record guarding all cookbook subcollections.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cookbookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "member"]
+        },
+        "inviteCodeUsed": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "cookbookId", "username", "role", "inviteCodeUsed", "joinedAt"]
+    },
+    "CookbookInvite": {
+      "title": "CookbookInvite",
+      "description": "Unguessable invite code lookup document for joining a shared cookbook.",
+      "type": "object",
+      "properties": {
+        "inviteCode": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "cookbookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cookbookName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["inviteCode", "cookbookId", "ownerId", "cookbookName", "createdAt"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "A recipe belonging to a cookbook.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cookbookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "calories": {
+          "type": "number"
+        },
+        "protein": {
+          "type": "number"
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "Ingredient lines (max 80 entries)"
+        },
+        "instructions": {
+          "type": "array",
+          "description": "Preparation steps (max 60 entries)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "cookbookId",
+        "authorId",
+        "title",
+        "category",
+        "calories",
+        "protein",
+        "time",
+        "ingredients",
+        "instructions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroceryItem": {
+      "title": "GroceryItem",
+      "description": "A consolidated grocery item belonging to a cookbook.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cookbookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "count": {
+          "type": "number"
+        },
+        "weekCount": {
+          "type": "number"
+        },
+        "manualCount": {
+          "type": "number"
+        },
+        "checked": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "cookbookId",
+        "key",
+        "label",
+        "count",
+        "weekCount",
+        "manualCount",
+        "checked",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User's username profile document (owner-only read/write, no PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateSecrets" },
+      "description": "Strictly owner-only private user config including active cookbook and Gemini API key."
+    },
+    "/users/{userId}/memberships/{cookbookId}": {
+      "schema": { "$ref": "#/entities/UserMembership" },
+      "description": "User's list of owned and joined cookbooks."
+    },
+    "/cookbooks/{cookbookId}": {
+      "schema": { "$ref": "#/entities/Cookbook" },
+      "description": "Personal or shared cookbook metadata, targets, and weekly meal plan."
+    },
+    "/cookbooks/{cookbookId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/CookbookMember" },
+      "description": "Authoritative membership records guarding cookbook access."
+    },
+    "/cookbooks/{cookbookId}/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "Recipes stored inside a cookbook."
+    },
+    "/cookbooks/{cookbookId}/groceries/{groceryId}": {
+      "schema": { "$ref": "#/entities/GroceryItem" },
+      "description": "Consolidated grocery items stored inside a cookbook."
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/CookbookInvite" },
+      "description": "Exact-code invite lookup documents for joining shared cookbooks."
+    }
+  }
+}

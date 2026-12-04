@@ -1,0 +1,398 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== GLOBAL PRIMITIVES ====================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsername(name) {
+      return name is string && name.size() >= 3 && name.size() <= 24 && name.matches('^[a-z0-9_.-]+$');
+    }
+
+    function isValidInviteCode(code) {
+      return code is string && code.size() >= 8 && code.size() <= 32 && code.matches('^[A-Z0-9\\-]+$');
+    }
+
+    function isCookbookMember(cookbookId) {
+      return exists(/databases/$(database)/documents/cookbooks/$(cookbookId)/members/$(request.auth.uid));
+    }
+
+    function isCookbookOwner(cookbookId) {
+      return exists(/databases/$(database)/documents/cookbooks/$(cookbookId))
+        && get(/databases/$(database)/documents/cookbooks/$(cookbookId)).data.ownerId == request.auth.uid;
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'username', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'username', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && isValidUsername(data.username)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateSecrets(data, userId) {
+      return data.keys().hasAll(['userId', 'geminiApiKey', 'activeCookbookId', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'geminiApiKey', 'activeCookbookId', 'updatedAt'])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid
+        && data.geminiApiKey is string && data.geminiApiKey.size() <= 256
+        && data.activeCookbookId is string && data.activeCookbookId.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserMembership(data, userId, cookbookId) {
+      return data.keys().hasAll(['userId', 'cookbookId', 'role', 'name', 'type', 'joinedAt'])
+        && data.keys().hasOnly(['userId', 'cookbookId', 'role', 'name', 'type', 'joinedAt'])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid
+        && data.cookbookId is string && data.cookbookId == cookbookId && isValidId(data.cookbookId)
+        && data.role in ['owner', 'member']
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 60
+        && data.type in ['personal', 'shared']
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidTargets(t) {
+      return t is map
+        && t.keys().hasAll(['calMin', 'calMax', 'protMin', 'protMax'])
+        && t.keys().hasOnly(['calMin', 'calMax', 'protMin', 'protMax'])
+        && t.calMin is number && t.calMin >= 500 && t.calMin <= 10000
+        && t.calMax is number && t.calMax >= 500 && t.calMax <= 10000
+        && t.protMin is number && t.protMin >= 0 && t.protMin <= 1000
+        && t.protMax is number && t.protMax >= 0 && t.protMax <= 1000;
+    }
+
+    function isValidCookbookData(data, cookbookId) {
+      return data.keys().hasAll([
+          'cookbookId', 'ownerId', 'name', 'type', 'cookbookTitle',
+          'theme', 'appIcon', 'targets', 'week', 'inviteCode', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'cookbookId', 'ownerId', 'name', 'type', 'cookbookTitle',
+          'theme', 'appIcon', 'targets', 'week', 'inviteCode', 'createdAt', 'updatedAt'
+        ])
+        && data.cookbookId is string && data.cookbookId == cookbookId && isValidId(data.cookbookId)
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 60
+        && data.type in ['personal', 'shared']
+        && data.cookbookTitle is string && data.cookbookTitle.size() >= 1 && data.cookbookTitle.size() <= 80
+        && data.theme is string && data.theme.size() >= 1 && data.theme.size() <= 40
+        && data.appIcon is string && data.appIcon.size() >= 1 && data.appIcon.size() <= 40
+        && isValidTargets(data.targets)
+        && data.week is map && data.week.keys().size() <= 7
+        && data.inviteCode is string && data.inviteCode.size() <= 32 && data.inviteCode.matches('^[A-Z0-9\\-]*$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCookbookMember(data, cookbookId, memberId) {
+      return data.keys().hasAll(['uid', 'cookbookId', 'username', 'role', 'inviteCodeUsed', 'joinedAt'])
+        && data.keys().hasOnly(['uid', 'cookbookId', 'username', 'role', 'inviteCodeUsed', 'joinedAt'])
+        && data.uid is string && data.uid == memberId && data.uid == request.auth.uid
+        && data.cookbookId is string && data.cookbookId == cookbookId && isValidId(data.cookbookId)
+        && isValidUsername(data.username)
+        && data.role in ['owner', 'member']
+        && data.inviteCodeUsed is string && data.inviteCodeUsed.size() <= 32
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidCookbookInvite(data, inviteCode) {
+      return data.keys().hasAll(['inviteCode', 'cookbookId', 'ownerId', 'cookbookName', 'createdAt'])
+        && data.keys().hasOnly(['inviteCode', 'cookbookId', 'ownerId', 'cookbookName', 'createdAt'])
+        && data.inviteCode is string && data.inviteCode == inviteCode && isValidInviteCode(data.inviteCode)
+        && data.cookbookId is string && isValidId(data.cookbookId)
+        && data.ownerId is string && data.ownerId == request.auth.uid
+        && data.cookbookName is string && data.cookbookName.size() >= 1 && data.cookbookName.size() <= 60
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRecipe(data, cookbookId, recipeId) {
+      return data.keys().hasAll([
+          'id', 'cookbookId', 'authorId', 'title', 'category',
+          'calories', 'protein', 'time', 'ingredients', 'instructions', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'cookbookId', 'authorId', 'title', 'category',
+          'calories', 'protein', 'time', 'ingredients', 'instructions', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == recipeId && isValidId(data.id)
+        && data.cookbookId is string && data.cookbookId == cookbookId && isValidId(data.cookbookId)
+        && data.authorId is string && isValidId(data.authorId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 40
+        && data.calories is number && data.calories >= 0 && data.calories <= 10000
+        && data.protein is number && data.protein >= 0 && data.protein <= 1000
+        && data.time is string && data.time.size() <= 40
+        && data.ingredients is list && data.ingredients.size() <= 80
+        && (data.ingredients.size() == 0 || (data.ingredients[0] is string && data.ingredients[0].size() <= 300))
+        && data.instructions is list && data.instructions.size() <= 60
+        && (data.instructions.size() == 0 || (data.instructions[0] is string && data.instructions[0].size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGroceryItem(data, cookbookId, groceryId) {
+      return data.keys().hasAll([
+          'id', 'cookbookId', 'key', 'label', 'count',
+          'weekCount', 'manualCount', 'checked', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'cookbookId', 'key', 'label', 'count',
+          'weekCount', 'manualCount', 'checked', 'updatedAt'
+        ])
+        && data.id is string && data.id == groceryId && isValidId(data.id)
+        && data.cookbookId is string && data.cookbookId == cookbookId && isValidId(data.cookbookId)
+        && data.key is string && data.key.size() >= 1 && data.key.size() <= 120
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 160
+        && data.count is number && data.count >= 1 && data.count <= 999
+        && data.weekCount is number && data.weekCount >= 0 && data.weekCount <= 999
+        && data.manualCount is number && data.manualCount >= 0 && data.manualCount <= 999
+        && data.checked is bool
+        && data.updatedAt is timestamp;
+    }
+
+    // ==================== COLLECTION RULES ====================
+
+    // 1. User Profile (Owner-only, no PII, no listing)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'updatedAt']);
+      allow delete: if false;
+
+      // 1a. Strictly private user secrets (Gemini API key & active cookbook pointer)
+      match /private/{docId} {
+        allow get: if isSignedIn() && isValidId(userId) && docId == 'secrets' && request.auth.uid == userId;
+        allow list: if false;
+        allow create: if isSignedIn()
+          && isValidId(userId)
+          && docId == 'secrets'
+          && request.auth.uid == userId
+          && isValidUserPrivateSecrets(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isSignedIn()
+          && isValidId(userId)
+          && docId == 'secrets'
+          && request.auth.uid == userId
+          && isValidUserPrivateSecrets(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['geminiApiKey', 'activeCookbookId', 'updatedAt']);
+        allow delete: if false;
+      }
+
+      // 1b. User's cookbook memberships index
+      match /memberships/{cookbookId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(cookbookId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && resource.data.userId == request.auth.uid;
+        allow create: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(cookbookId)
+          && request.auth.uid == userId
+          && isValidUserMembership(incoming(), userId, cookbookId)
+          && incoming().joinedAt == request.time
+          && existsAfter(/databases/$(database)/documents/cookbooks/$(cookbookId)/members/$(userId));
+        allow update: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(cookbookId)
+          && request.auth.uid == userId
+          && isValidUserMembership(incoming(), userId, cookbookId)
+          && incoming().userId == existing().userId
+          && incoming().cookbookId == existing().cookbookId
+          && incoming().role == existing().role
+          && incoming().joinedAt == existing().joinedAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'type']);
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(cookbookId) && request.auth.uid == userId;
+      }
+    }
+
+    // 2. Cookbooks (Master Parent Resource)
+    match /cookbooks/{cookbookId} {
+      allow get: if isSignedIn()
+        && isValidId(cookbookId)
+        && (existing().ownerId == request.auth.uid || isCookbookMember(cookbookId));
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn()
+        && isValidId(cookbookId)
+        && isValidCookbookData(incoming(), cookbookId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/cookbooks/$(cookbookId)/members/$(request.auth.uid));
+      allow update: if isSignedIn()
+        && isValidId(cookbookId)
+        && isValidCookbookData(incoming(), cookbookId)
+        && incoming().cookbookId == existing().cookbookId
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Owner full settings & meal plan update
+          (existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'type', 'cookbookTitle', 'theme', 'appIcon', 'targets', 'week', 'inviteCode', 'updatedAt'
+            ]))
+          ||
+          // Tier 2: Shared member collaborative update (cannot change name, type, ownerId, or inviteCode)
+          (existing().type == 'shared'
+            && isCookbookMember(cookbookId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'cookbookTitle', 'theme', 'appIcon', 'targets', 'week', 'updatedAt'
+            ]))
+        );
+      allow delete: if isSignedIn() && isValidId(cookbookId) && existing().ownerId == request.auth.uid;
+
+      // 2a. Cookbook Members (Master Gate)
+      match /members/{memberId} {
+        allow get: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(memberId)
+          && (request.auth.uid == memberId || isCookbookMember(cookbookId));
+        allow list: if isSignedIn()
+          && isValidId(cookbookId)
+          && isCookbookMember(cookbookId)
+          && resource.data.cookbookId == cookbookId;
+        allow create: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(memberId)
+          && isValidCookbookMember(incoming(), cookbookId, memberId)
+          && incoming().joinedAt == request.time
+          && (
+            // Owner bootstrapping self-membership atomically during cookbook creation
+            (incoming().role == 'owner'
+              && existsAfter(/databases/$(database)/documents/cookbooks/$(cookbookId))
+              && getAfter(/databases/$(database)/documents/cookbooks/$(cookbookId)).data.ownerId == request.auth.uid)
+            ||
+            // Friend joining a shared cookbook with matching inviteCode
+            (incoming().role == 'member'
+              && exists(/databases/$(database)/documents/cookbooks/$(cookbookId))
+              && get(/databases/$(database)/documents/cookbooks/$(cookbookId)).data.type == 'shared'
+              && get(/databases/$(database)/documents/cookbooks/$(cookbookId)).data.inviteCode.size() >= 8
+              && incoming().inviteCodeUsed == get(/databases/$(database)/documents/cookbooks/$(cookbookId)).data.inviteCode)
+          );
+        allow update: if false;
+        allow delete: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(memberId)
+          && (request.auth.uid == memberId || isCookbookOwner(cookbookId));
+      }
+
+      // 2b. Recipes Subcollection (Master Gate)
+      match /recipes/{recipeId} {
+        allow get: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(recipeId)
+          && isCookbookMember(cookbookId);
+        allow list: if isSignedIn()
+          && isValidId(cookbookId)
+          && isCookbookMember(cookbookId)
+          && resource.data.cookbookId == cookbookId;
+        allow create: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(recipeId)
+          && isValidRecipe(incoming(), cookbookId, recipeId)
+          && incoming().authorId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isCookbookMember(cookbookId);
+        allow update: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(recipeId)
+          && isValidRecipe(incoming(), cookbookId, recipeId)
+          && incoming().id == existing().id
+          && incoming().cookbookId == existing().cookbookId
+          && incoming().authorId == existing().authorId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'category', 'calories', 'protein', 'time', 'ingredients', 'instructions', 'updatedAt'
+          ])
+          && isCookbookMember(cookbookId);
+        allow delete: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(recipeId)
+          && isCookbookMember(cookbookId);
+      }
+
+      // 2c. Groceries Subcollection (Master Gate)
+      match /groceries/{groceryId} {
+        allow get: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(groceryId)
+          && isCookbookMember(cookbookId);
+        allow list: if isSignedIn()
+          && isValidId(cookbookId)
+          && isCookbookMember(cookbookId)
+          && resource.data.cookbookId == cookbookId;
+        allow create: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(groceryId)
+          && isValidGroceryItem(incoming(), cookbookId, groceryId)
+          && incoming().updatedAt == request.time
+          && isCookbookMember(cookbookId);
+        allow update: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(groceryId)
+          && isValidGroceryItem(incoming(), cookbookId, groceryId)
+          && incoming().id == existing().id
+          && incoming().cookbookId == existing().cookbookId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'key', 'label', 'count', 'weekCount', 'manualCount', 'checked', 'updatedAt'
+          ])
+          && isCookbookMember(cookbookId);
+        allow delete: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(groceryId)
+          && isCookbookMember(cookbookId);
+      }
+    }
+
+    // 3. Invite Code Lookup (Exact get only — NO listing/enumeration)
+    match /invites/{inviteCode} {
+      allow get: if isSignedIn() && isValidInviteCode(inviteCode);
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidInviteCode(inviteCode)
+        && isValidCookbookInvite(incoming(), inviteCode)
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/cookbooks/$(incoming().cookbookId))
+        && getAfter(/databases/$(database)/documents/cookbooks/$(incoming().cookbookId)).data.ownerId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidInviteCode(inviteCode) && existing().ownerId == request.auth.uid;
+    }
+  }
+}
