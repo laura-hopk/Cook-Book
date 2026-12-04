@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.12" />
+    <meta name="app-version" content="2026.12.04.14" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -156,6 +156,89 @@
         html:not(.dark) .hover\:bg-crimson:hover {
             color: #ffffff !important;
         }
+
+        /* Keep the header book emblem crisp white on its colored background in Light Mode */
+        html:not(.dark) #header-book-emblem {
+            background-image: linear-gradient(135deg, rgb(var(--c-crimson)), rgb(var(--c-rosewood))) !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
+        }
+        html:not(.dark) #header-book-emblem svg {
+            color: #ffffff !important;
+        }
+        html[data-theme="cloud-silver"] #header-book-emblem {
+            background-image: linear-gradient(135deg, #cbd5e1, #94a3b8) !important;
+            border-color: rgba(255, 255, 255, 0.55) !important;
+        }
+
+        /* Playful full-rainbow theme backgrounds & accents (high-contrast crisp white text on buttons) */
+        html[data-rainbow="dark"],
+        html[data-rainbow="dark"] body {
+            background-image: linear-gradient(135deg, #5e113a 0%, #66300e 24%, #0d4a36 48%, #11356e 74%, #451573 100%) !important;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        html[data-rainbow="dark"] header {
+            border-bottom-width: 2px;
+            border-bottom-color: transparent !important;
+            background-color: transparent !important;
+            background-image: linear-gradient(rgba(15, 15, 24, 0.78), rgba(15, 15, 24, 0.78)),
+                              linear-gradient(90deg, #ff3b7f, #ff9f1c, #10b981, #38bdf8, #a855f7);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        html[data-rainbow="dark"] #header-book-emblem {
+            background-image: linear-gradient(135deg, #ff3b7f 0%, #ff9f1c 25%, #10b981 50%, #3b82f6 75%, #a855f7 100%) !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
+        }
+        html[data-rainbow="dark"] #header-book-emblem svg {
+            color: #ffffff !important;
+        }
+        html[data-rainbow="dark"] .bg-crimson,
+        html[data-rainbow="dark"] .bg-crimson\/90 {
+            background-image: linear-gradient(115deg, #e11d48 0%, #d97706 26%, #059669 52%, #2563eb 76%, #9333ea 100%) !important;
+            color: #ffffff !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+
+        html[data-rainbow="light"],
+        html[data-rainbow="light"] body {
+            background-image: linear-gradient(135deg, #ffc8db 0%, #ffe3ad 25%, #bbf7d9 50%, #c2e3ff 75%, #e2ceff 100%) !important;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        html[data-rainbow="light"] header {
+            border-bottom-width: 2px;
+            border-bottom-color: transparent !important;
+            background-color: transparent !important;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)),
+                              linear-gradient(90deg, #ff7eb3, #ffbe5c, #4ade80, #60a5fa, #c084fc);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        html[data-rainbow="light"] #header-book-emblem {
+            background-image: linear-gradient(135deg, #ff8fab 0%, #ffd166 25%, #6ee7b7 50%, #7dd3fc 75%, #c4b5fd 100%) !important;
+            border-color: rgba(255, 255, 255, 0.6) !important;
+        }
+        html[data-rainbow="light"] #header-book-emblem svg {
+            color: #ffffff !important;
+        }
+        html[data-rainbow="light"] .bg-crimson,
+        html[data-rainbow="light"] .bg-crimson\/90 {
+            background-image: linear-gradient(115deg, #f43f5e 0%, #ea580c 26%, #10b981 52%, #3b82f6 76%, #9333ea 100%) !important;
+            color: #ffffff !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Clean collapsible accordion styling inside Settings */
+        details.settings-accordion > summary {
+            list-style: none;
+        }
+        details.settings-accordion > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.settings-accordion[open] .settings-chevron {
+            transform: rotate(180deg);
+        }
     </style>
 </head>
 <body class="min-h-screen bg-obsidian text-blush antialiased selection:bg-crimson selection:text-blush">
@@ -167,7 +250,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-3">
                 <!-- Emblem, Cookbook Title & Live Macro Target Subtitle -->
                 <div class="flex items-center gap-3 w-full md:w-auto min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-velvet border border-rosewood/40 flex items-center justify-center shadow-card shrink-0">
+                    <div id="header-book-emblem" class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-velvet border border-rosewood/40 flex items-center justify-center shadow-card shrink-0">
                         <svg class="w-5 h-5 text-blush" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
@@ -885,92 +968,131 @@
     </div>
 
     <!-- ==================== MODAL 6: SETTINGS & THEMES ==================== -->
-    <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4">
-        <div class="w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-5">
+    <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-4 sm:p-5 space-y-3">
+            <!-- Header -->
             <div class="flex items-center justify-between gap-3">
-                <div>
-                    <h3 class="text-base sm:text-lg font-extrabold text-blush">Settings &amp; Themes</h3>
-                    <p class="text-xs text-mutedrose">Customize your cookbook title, palette, app icon, and API key</p>
+                <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-extrabold text-blush leading-tight">Settings &amp; Themes</h3>
+                    <p class="text-[11px] text-mutedrose truncate">Customize your cookbook title, palette, app icon, and API key</p>
                 </div>
                 <button id="btn-close-settings" type="button" aria-label="Close"
-                    class="w-9 h-9 rounded-xl bg-obsidian/70 hover:bg-merlot text-mutedrose hover:text-blush flex items-center justify-center shrink-0">✕</button>
+                    class="w-8 h-8 rounded-xl bg-obsidian/70 hover:bg-merlot text-mutedrose hover:text-blush flex items-center justify-center shrink-0">✕</button>
             </div>
 
-            <!-- Cookbook Name -->
-            <div class="space-y-2">
-                <label for="settings-title-input" class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">Cookbook Name</label>
-                <div class="flex gap-2">
+            <!-- Cookbook Name (Compact inline row) -->
+            <div class="p-3 rounded-xl bg-obsidian/75 border border-bordeaux/70 flex flex-col sm:flex-row sm:items-center gap-2">
+                <label for="settings-title-input" class="text-[11px] font-extrabold uppercase tracking-wider text-rosewood shrink-0 sm:w-28">Cookbook Name</label>
+                <div class="flex gap-2 flex-1 min-w-0">
                     <input id="settings-title-input" type="text" maxlength="50" placeholder="The Cookbook"
-                        class="flex-1 min-w-0 min-h-[40px] px-3.5 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                        class="flex-1 min-w-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
                     <button id="btn-save-title" type="button"
-                        class="min-h-[40px] px-4 py-2 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
+                        class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
                         Save
                     </button>
                 </div>
             </div>
 
-            <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <label class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Color Theme (17 Palettes)</label>
-                    <span class="text-[11px] text-mutedrose">Each theme includes 5 meal colors</span>
-                </div>
-
-                <!-- Live Active Recipe Label Colors Preview -->
-                <div class="p-3 rounded-xl bg-obsidian/80 border border-bordeaux/70 space-y-2">
-                    <p class="text-[11px] font-bold text-mutedrose">Active Recipe Label Colors</p>
-                    <div id="active-meal-colors-preview" class="flex flex-wrap gap-1.5"></div>
-                </div>
-
-                <div id="theme-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-            </div>
-
-            <!-- App Icon Color Picker & Favicon Preview (below themes — no Android rebuild needed) -->
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-obsidian/80 border border-bordeaux/70 space-y-3.5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <img id="settings-icon-preview" src="" alt="Theme App Icon Preview" class="w-12 h-12 rounded-2xl border border-bordeaux shadow-card shrink-0" />
-                        <div class="space-y-0.5 min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-blush truncate">App Icon Color &amp; Favicon</span>
-                                <img id="settings-favicon-preview" src="" alt="Favicon" class="w-4 h-4 rounded shrink-0" />
-                            </div>
-                            <p id="settings-native-status" class="text-[11px] text-mutedrose leading-snug">
-                                Pick any built-in icon color below — works on Android without rebuilding
-                            </p>
+            <!-- 1. Color Theme Accordion (Open by default) -->
+            <details open class="settings-accordion rounded-xl bg-obsidian/75 border border-bordeaux/70 overflow-hidden">
+                <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Color Theme</span>
+                        <span class="text-[11px] text-mutedrose shrink-0">(21 Palettes)</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="settings-active-theme-name" class="text-[11px] font-semibold text-blush truncate max-w-[140px]">Velvet Wine</span>
+                        <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </summary>
+                <div class="px-3.5 pb-3.5 pt-2 border-t border-bordeaux/50 space-y-2.5">
+                    <!-- Live Active Recipe Label Colors Preview -->
+                    <div class="px-2.5 py-2 rounded-lg bg-velvet/75 border border-bordeaux/60 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-bold text-mutedrose">Active Recipe Label Colors:</span>
+                            <div id="active-meal-colors-preview" class="flex flex-wrap gap-1"></div>
                         </div>
+                        <span class="text-[10px] text-mutedrose">Each theme includes 5 meal colors</span>
                     </div>
-                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
-                        <button id="btn-download-current-icon" type="button"
-                            class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
-                            Save Icon
-                        </button>
-                        <button id="btn-download-all-icons" type="button"
-                            class="min-h-[36px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
-                            All 16 (.zip)
-                        </button>
-                    </div>
-                </div>
 
-                <!-- Built-In App Icon Color Selector (16 Android-bundled icons + Auto) -->
-                <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <span class="text-[11px] font-bold text-rosewood">Choose Home Screen Icon Color</span>
-                        <div class="flex items-center gap-2">
-                            <span id="settings-icon-active-label" class="text-[11px] text-mutedrose">Auto</span>
-                            <button id="btn-app-icon-auto" type="button"
-                                class="px-2 py-0.5 rounded-lg border text-[11px] font-bold transition bg-velvet hover:bg-merlot/70 text-blush border-bordeaux">
-                                Match Theme
+                    <div id="theme-options-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                </div>
+            </details>
+
+            <!-- 2. App Icon Color & Favicon Accordion -->
+            <details class="settings-accordion rounded-xl bg-obsidian/75 border border-bordeaux/70 overflow-hidden">
+                <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img id="settings-summary-icon-thumb" src="" alt="" class="w-6 h-6 rounded-lg border border-bordeaux/80 shrink-0" />
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood truncate">App Icon Color &amp; Favicon</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="settings-summary-icon-name" class="text-[11px] font-semibold text-mutedrose truncate max-w-[140px]">Auto</span>
+                        <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </summary>
+                <div class="px-3.5 pb-3.5 pt-2.5 border-t border-bordeaux/50 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img id="settings-icon-preview" src="" alt="Theme App Icon Preview" class="w-11 h-11 rounded-2xl border border-bordeaux shadow-card shrink-0" />
+                            <div class="space-y-0.5 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-extrabold text-blush truncate">App Icon Color &amp; Favicon</span>
+                                    <img id="settings-favicon-preview" src="" alt="Favicon" class="w-4 h-4 rounded shrink-0" />
+                                </div>
+                                <p id="settings-native-status" class="text-[11px] text-mutedrose leading-snug">
+                                    Pick any built-in icon color below — works on Android without rebuilding
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
+                            <button id="btn-download-current-icon" type="button"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-blush transition">
+                                Save Icon
+                            </button>
+                            <button id="btn-download-all-icons" type="button"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
+                                All 21 (.zip)
                             </button>
                         </div>
                     </div>
-                    <div id="app-icon-picker-grid" class="flex flex-wrap gap-2.5"></div>
-                </div>
-            </div>
 
-            <!-- AI Recipe Importer API Key -->
-            <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">AI Recipe Importer (API Key)</label>
-                <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-bordeaux/80 space-y-2.5">
+                    <!-- Built-In App Icon Color Selector (21 icons + Auto) -->
+                    <div class="pt-2.5 border-t border-bordeaux/50 space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-[11px] font-bold text-rosewood">Choose Home Screen Icon Color</span>
+                            <div class="flex items-center gap-2">
+                                <span id="settings-icon-active-label" class="text-[11px] text-mutedrose">Auto</span>
+                                <button id="btn-app-icon-auto" type="button"
+                                    class="px-2 py-0.5 rounded-lg border text-[11px] font-bold transition bg-velvet hover:bg-merlot/70 text-blush border-bordeaux">
+                                    Match Theme
+                                </button>
+                            </div>
+                        </div>
+                        <div id="app-icon-picker-grid" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- 3. AI Recipe Importer API Key Accordion -->
+            <details class="settings-accordion rounded-xl bg-obsidian/75 border border-bordeaux/70 overflow-hidden">
+                <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="settings-gemini-summary-dot" class="w-2 h-2 rounded-full bg-mutedrose/50 shrink-0"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood truncate">AI Recipe Importer (API Key)</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="settings-gemini-summary-text" class="text-[11px] font-semibold text-mutedrose">Not set</span>
+                        <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </summary>
+                <div class="px-3.5 pb-3.5 pt-2.5 border-t border-bordeaux/50 space-y-2">
                     <div id="gemini-connected-view" class="hidden flex items-center justify-between gap-2.5">
                         <div class="min-w-0">
                             <div class="flex items-center gap-2">
@@ -997,9 +1119,9 @@
                         </p>
                         <div class="flex gap-2">
                             <input id="gemini-key-input" type="password" placeholder="AIzaSy..."
-                                class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                                class="flex-1 min-w-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
                             <button id="btn-save-gemini-key" type="button"
-                                class="min-h-[38px] px-4 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
+                                class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition shrink-0">
                                 Save Key
                             </button>
                         </div>
@@ -1010,29 +1132,34 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </details>
 
-            <!-- Cookbook Data & App Updates -->
-            <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                    <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</label>
-                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.12</span>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap">
+            <!-- 4. App Updates & Data Accordion -->
+            <details class="settings-accordion rounded-xl bg-obsidian/75 border border-bordeaux/70 overflow-hidden">
+                <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.14</span>
+                        <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </summary>
+                <div class="px-3.5 pb-3.5 pt-2.5 border-t border-bordeaux/50 flex items-center gap-2 flex-wrap">
                     <button id="btn-check-update" type="button"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
+                        class="min-h-[36px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
                         Check for App Update
                     </button>
                     <button id="btn-start-blank" type="button"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-obsidian hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
+                        class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
                         Start Blank Cookbook
                     </button>
                     <button id="btn-reset-defaults" type="button"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-mutedrose transition">
+                        class="min-h-[36px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-mutedrose transition">
                         Restore Starter Recipes
                     </button>
                 </div>
-            </div>
+            </details>
         </div>
     </div>
 
@@ -1254,21 +1381,22 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.12';
+            const APP_VERSION = '2026.12.04.14';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
             const MEAL_SLOTS = ['Breakfast', 'Coffee & Shakes', 'Lunch', 'Dinner', 'Snacks'];
 
-            // Original 16 icon aliases already bundled in the Android APK (no rebuild required)
+            // All 21 theme icon aliases (exported in theme-icons.zip for Android APK / PWA)
             const BUNDLED_ICON_IDS = [
                 'velvet-wine', 'midnight-sapphire', 'botanical-pine', 'roasted-espresso',
                 'royal-amethyst', 'porcelain-rose', 'bioluminescent-reef', 'smoked-terracotta',
                 'obsidian-gold', 'tokyo-neon', 'nordic-glacier', 'spiced-olive',
-                'ember-dusk', 'matcha-oat', 'coastal-linen', 'apricot-honey'
+                'ember-dusk', 'matcha-oat', 'coastal-linen', 'apricot-honey',
+                'lavender-mist', 'graphite-dark', 'cloud-silver', 'prism-dark', 'pastel-rainbow'
             ];
 
-            // 17 Curated Color Themes — each with full UI tokens & 5 distinct meal-slot colors
+            // 21 Curated Color Themes — each with full UI tokens & 5 distinct meal-slot colors
             const THEMES = [
                 {
                     id: 'velvet-wine',
@@ -1451,12 +1579,58 @@
                     name: 'Lavender Mist',
                     desc: 'Soft lilac cream & royal violet',
                     mode: 'light',
-                    fallbackIcon: 'royal-amethyst',
                     vars: {
                         obsidian: '248 245 253', velvet: '255 255 255', bordeaux: '221 208 242', merlot: '235 225 250',
                         crimson: '124 58 237', rosewood: '109 40 217', blush: '36 22 58', mutedrose: '107 90 135'
                     },
                     slots: { breakfast: '#D97706', coffee: '#0284C7', lunch: '#059669', dinner: '#E11D48', snacks: '#7C3AED' }
+                },
+                {
+                    id: 'graphite-dark',
+                    name: 'Graphite Dark',
+                    desc: 'Classic dark grey & silver',
+                    mode: 'dark',
+                    vars: {
+                        obsidian: '19 20 22', velvet: '30 32 36', bordeaux: '58 61 68', merlot: '76 80 89',
+                        crimson: '107 114 128', rosewood: '209 213 219', blush: '245 246 248', mutedrose: '156 163 175'
+                    },
+                    slots: { breakfast: '#F59E0B', coffee: '#38BDF8', lunch: '#10B981', dinner: '#FB7185', snacks: '#C084FC' }
+                },
+                {
+                    id: 'cloud-silver',
+                    name: 'Cloud Minimal',
+                    desc: 'Crisp white & soft light grey',
+                    mode: 'light',
+                    iconStyle: 'light-minimal',
+                    vars: {
+                        obsidian: '243 244 246', velvet: '255 255 255', bordeaux: '214 218 224', merlot: '229 231 235',
+                        crimson: '63 68 78', rosewood: '55 65 81', blush: '17 24 39', mutedrose: '107 114 128'
+                    },
+                    slots: { breakfast: '#D97706', coffee: '#0284C7', lunch: '#059669', dinner: '#E11D48', snacks: '#7C3AED' }
+                },
+                {
+                    id: 'prism-dark',
+                    name: 'Neon Rainbow',
+                    desc: 'Dark mode prism spectrum',
+                    mode: 'dark',
+                    rainbow: 'dark',
+                    vars: {
+                        obsidian: '15 15 22', velvet: '25 25 36', bordeaux: '58 54 84', merlot: '82 68 118',
+                        crimson: '168 85 247', rosewood: '125 211 252', blush: '248 250 252', mutedrose: '165 168 194'
+                    },
+                    slots: { breakfast: '#FF9F1C', coffee: '#00D2FF', lunch: '#2EE59D', dinner: '#FF4D79', snacks: '#C084FC' }
+                },
+                {
+                    id: 'pastel-rainbow',
+                    name: 'Pastel Rainbow',
+                    desc: 'Bright white & sherbet prism',
+                    mode: 'light',
+                    rainbow: 'light',
+                    vars: {
+                        obsidian: '252 250 255', velvet: '255 255 255', bordeaux: '226 218 242', merlot: '242 236 252',
+                        crimson: '147 51 234', rosewood: '124 58 237', blush: '33 24 54', mutedrose: '112 99 138'
+                    },
+                    slots: { breakfast: '#EA580C', coffee: '#0284C7', lunch: '#059669', dinner: '#E11D48', snacks: '#9333EA' }
                 }
             ];
 
@@ -2532,6 +2706,15 @@
                 if (keyDot) {
                     keyDot.className = `w-2 h-2 rounded-full ${hasKey ? 'bg-emerald-400' : 'bg-mutedrose/50'} shrink-0`;
                 }
+                const summaryDot = document.getElementById('settings-gemini-summary-dot');
+                const summaryText = document.getElementById('settings-gemini-summary-text');
+                if (summaryDot) {
+                    summaryDot.className = `w-2 h-2 rounded-full ${hasKey ? 'bg-emerald-400' : 'bg-mutedrose/50'} shrink-0`;
+                }
+                if (summaryText) {
+                    summaryText.textContent = hasKey ? 'Saved' : 'Not set';
+                    summaryText.className = `text-[11px] font-semibold ${hasKey ? 'text-emerald-400' : 'text-mutedrose'}`;
+                }
             }
 
             function saveAccountsStore() {
@@ -2652,9 +2835,71 @@
 
             function buildThemeIconSvg(theme) {
                 const isLight = theme.mode === 'light';
-                const bg1 = isLight ? rgbStrToHex(theme.vars.crimson) : rgbStrToHex(theme.vars.crimson);
+
+                if (theme.rainbow === 'dark') {
+                    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+                        <defs>
+                            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FF3B7F"/>
+                                <stop offset="25%" stop-color="#FF9F1C"/>
+                                <stop offset="50%" stop-color="#10B981"/>
+                                <stop offset="75%" stop-color="#3B82F6"/>
+                                <stop offset="100%" stop-color="#A855F7"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+                        <rect x="28" y="28" width="456" height="456" rx="92" fill="#12121C" fill-opacity="0.72"/>
+                        <rect x="20" y="20" width="472" height="472" rx="98" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="10"/>
+                        <circle cx="256" cy="256" r="168" fill="url(#bg)" opacity="0.22"/>
+                        <g transform="translate(94, 96) scale(13.5)">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                                  fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>`;
+                }
+
+                if (theme.rainbow === 'light') {
+                    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+                        <defs>
+                            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FF8FAB"/>
+                                <stop offset="25%" stop-color="#FFD166"/>
+                                <stop offset="50%" stop-color="#6EE7B7"/>
+                                <stop offset="75%" stop-color="#7DD3FC"/>
+                                <stop offset="100%" stop-color="#C4B5FD"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+                        <rect x="20" y="20" width="472" height="472" rx="98" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="10"/>
+                        <circle cx="256" cy="256" r="168" fill="#FFFFFF" opacity="0.22"/>
+                        <g transform="translate(94, 96) scale(13.5)">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                                  fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>`;
+                }
+
+                if (theme.iconStyle === 'light-minimal') {
+                    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+                        <defs>
+                            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#CBD5E1"/>
+                                <stop offset="100%" stop-color="#94A3B8"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+                        <rect x="20" y="20" width="472" height="472" rx="98" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="10"/>
+                        <circle cx="256" cy="256" r="168" fill="#FFFFFF" opacity="0.16"/>
+                        <g transform="translate(94, 96) scale(13.5)">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                                  fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>`;
+                }
+
+                const bg1 = rgbStrToHex(theme.vars.crimson);
                 const bg2 = isLight ? rgbStrToHex(theme.vars.rosewood) : rgbStrToHex(theme.vars.obsidian);
-                const rim = isLight ? 'rgba(255,255,255,0.28)' : rgbStrToHex(theme.vars.bordeaux);
+                const rim = isLight ? 'rgba(255,255,255,0.34)' : rgbStrToHex(theme.vars.bordeaux);
                 const glow = isLight ? '#ffffff' : rgbStrToHex(theme.vars.rosewood);
                 const ink = isLight ? '#ffffff' : rgbStrToHex(theme.vars.blush);
 
@@ -2668,10 +2913,10 @@
                     </defs>
                     <rect width="512" height="512" rx="116" fill="url(#bg)"/>
                     <rect x="20" y="20" width="472" height="472" rx="98" fill="none" stroke="${rim}" stroke-width="10"/>
-                    <circle cx="256" cy="256" r="168" fill="${glow}" opacity="${isLight ? '0.14' : '0.12'}"/>
+                    <circle cx="256" cy="256" r="168" fill="${glow}" opacity="${isLight ? '0.16' : '0.12'}"/>
                     <g transform="translate(94, 96) scale(13.5)">
                         <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                              fill="none" stroke="${ink}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+                              fill="none" stroke="${ink}" stroke-width="${isLight ? '2' : '1.85'}" stroke-linecap="round" stroke-linejoin="round"/>
                     </g>
                 </svg>`;
             }
@@ -2805,8 +3050,10 @@
 
                 const previewEl = document.getElementById('settings-icon-preview');
                 const favPreviewEl = document.getElementById('settings-favicon-preview');
+                const summaryThumbEl = document.getElementById('settings-summary-icon-thumb');
                 if (previewEl) previewEl.src = svgDataUrl;
                 if (favPreviewEl) favPreviewEl.src = svgDataUrl;
+                if (summaryThumbEl) summaryThumbEl.src = svgDataUrl;
 
                 const pngUrl = await renderThemeIconPngDataUrl(theme, 180);
                 if (pngUrl) {
@@ -2839,7 +3086,7 @@
                         el.textContent = 'Native App mode — Home Screen icon synced with theme';
                     }
                 } else {
-                    el.textContent = 'Web / PWA mode — tap Save Icon for Shortcuts or All 16 (.zip) for Android/iOS';
+                    el.textContent = `Web / PWA mode — tap Save Icon for Shortcuts or All ${BUNDLED_ICON_IDS.length} (.zip) for Android/iOS`;
                 }
             }
 
@@ -2898,7 +3145,8 @@
             }
 
             async function downloadAllThemeIconsZip() {
-                showToast('Bundling all 16 theme icons (.zip)...');
+                const count = BUNDLED_ICON_IDS.length;
+                showToast(`Bundling all ${count} theme icons (.zip)...`);
                 try {
                     const files = [];
                     const bundledThemes = THEMES.filter(t => BUNDLED_ICON_IDS.includes(t.id));
@@ -2920,7 +3168,7 @@
                     a.click();
                     document.body.removeChild(a);
                     setTimeout(() => URL.revokeObjectURL(url), 4000);
-                    showToast('Downloaded theme-icons.zip (all 16 icons)!');
+                    showToast(`Downloaded theme-icons.zip (all ${files.length} icons)!`);
                 } catch (_) {
                     showToast('Could not bundle icons');
                 }
@@ -2972,8 +3220,18 @@
                 });
 
                 root.classList.toggle('dark', theme.mode === 'dark');
+                root.dataset.theme = theme.id;
+                if (theme.rainbow) {
+                    root.dataset.rainbow = theme.rainbow;
+                } else {
+                    delete root.dataset.rainbow;
+                }
+
                 const metaTheme = document.getElementById('meta-theme-color');
                 if (metaTheme) metaTheme.setAttribute('content', rgbStrToHex(theme.vars.obsidian));
+
+                const activeThemeNameEl = document.getElementById('settings-active-theme-name');
+                if (activeThemeNameEl) activeThemeNameEl.textContent = theme.name;
 
                 applyAppIcon(state.appIcon || 'auto', false);
                 renderActiveMealColorsPreview();
@@ -4407,16 +4665,17 @@
             function renderAppIconPicker() {
                 const grid = document.getElementById('app-icon-picker-grid');
                 const labelEl = document.getElementById('settings-icon-active-label');
+                const summaryNameEl = document.getElementById('settings-summary-icon-name');
                 const autoBtnEl = document.getElementById('btn-app-icon-auto');
                 if (!grid) return;
 
                 const currentChoice = state.appIcon || 'auto';
                 const effective = getEffectiveIconTheme();
-                if (labelEl) {
-                    labelEl.textContent = currentChoice === 'auto'
-                        ? `Auto (${effective.name})`
-                        : effective.name;
-                }
+                const displayLabel = currentChoice === 'auto'
+                    ? `Auto (${effective.name})`
+                    : effective.name;
+                if (labelEl) labelEl.textContent = displayLabel;
+                if (summaryNameEl) summaryNameEl.textContent = displayLabel;
                 if (autoBtnEl) {
                     autoBtnEl.className = `px-2 py-0.5 rounded-lg border text-[11px] font-bold transition ${
                         currentChoice === 'auto'
@@ -4431,12 +4690,12 @@
                     const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildThemeIconSvg(t));
                     return `
                         <button type="button" data-icon-id="${t.id}" title="${escapeHtml(t.name)}" aria-label="${escapeHtml(t.name)}"
-                            class="w-11 h-11 rounded-2xl p-0.5 flex items-center justify-center transition ${
+                            class="w-10 h-10 rounded-xl p-0.5 flex items-center justify-center transition ${
                                 isSelected
                                     ? 'ring-2 ring-rosewood ring-offset-2 ring-offset-obsidian scale-105'
                                     : 'opacity-85 hover:opacity-100 hover:scale-105'
                             }">
-                            <img src="${svgDataUrl}" alt="${escapeHtml(t.name)}" class="w-10 h-10 rounded-xl block shadow-card" />
+                            <img src="${svgDataUrl}" alt="${escapeHtml(t.name)}" class="w-9 h-9 rounded-lg block shadow-card" />
                         </button>
                     `;
                 }).join('');
@@ -4459,24 +4718,44 @@
                     const c3 = rgbStrToHex(t.vars.crimson);
                     const c4 = rgbStrToHex(t.vars.rosewood);
 
+                    const rainbowGrad = t.rainbow === 'dark'
+                        ? 'linear-gradient(90deg, #ff3b7f, #ff9f1c, #10b981, #38bdf8, #a855f7)'
+                        : t.rainbow === 'light'
+                            ? 'linear-gradient(90deg, #ff8fab, #ffd166, #6ee7b7, #7dd3fc, #c4b5fd)'
+                            : '';
+
+                    const swatchesHtml = rainbowGrad
+                        ? `<div class="h-3.5 w-full rounded-md border border-white/15" style="background:${rainbowGrad};"></div>`
+                        : `<div class="flex items-center gap-1 p-0.5 rounded-md" style="background-color:${bg};">
+                               <span class="w-3.5 h-3.5 rounded border border-black/15" style="background-color:${c1};"></span>
+                               <span class="w-3.5 h-3.5 rounded border border-black/15" style="background-color:${c2};"></span>
+                               <span class="w-3.5 h-3.5 rounded border border-black/15" style="background-color:${c3};"></span>
+                               <span class="w-3.5 h-3.5 rounded border border-black/15" style="background-color:${c4};"></span>
+                           </div>`;
+
+                    const activeBadgeStyle = rainbowGrad
+                        ? `background:${rainbowGrad}; color:#ffffff; text-shadow:0 1px 2px rgba(0,0,0,0.35);`
+                        : `background-color:${c3}; color:${t.mode === 'light' ? '#ffffff' : text};`;
+
+                    const rainbowCardBg = t.rainbow === 'dark'
+                        ? 'background:linear-gradient(135deg, #5e113a 0%, #66300e 24%, #0d4a36 48%, #11356e 74%, #451573 100%);'
+                        : t.rainbow === 'light'
+                            ? 'background:linear-gradient(135deg, #ffc8db 0%, #ffe3ad 25%, #bbf7d9 50%, #c2e3ff 75%, #e2ceff 100%);'
+                            : `background-color:${cardBg};`;
+
                     return `
                         <button type="button" data-theme-id="${t.id}"
-                            style="background-color:${cardBg}; border-color:${border}; color:${text};"
-                            class="p-3 rounded-xl border-2 text-left transition space-y-2 hover:scale-[1.01]">
-                            <div class="flex items-center justify-between gap-2">
+                            style="${rainbowCardBg} border-color:${border}; color:${text};"
+                            class="p-2.5 rounded-xl border-2 text-left transition space-y-1.5 hover:scale-[1.01]">
+                            <div class="flex items-start justify-between gap-1.5">
                                 <div class="min-w-0">
-                                    <p class="text-xs font-extrabold truncate" style="color:${text};">${escapeHtml(t.name)}</p>
-                                    <p class="text-[11px] truncate" style="color:${muted};">${escapeHtml(t.desc)}</p>
+                                    <p class="text-[11px] font-extrabold truncate leading-tight" style="color:${text};">${escapeHtml(t.name)}</p>
+                                    <p class="text-[10px] truncate mt-0.5" style="color:${muted};">${escapeHtml(t.desc)}</p>
                                 </div>
-                                ${active ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0" style="background-color:${c3}; color:${t.mode === 'light' ? '#ffffff' : text};">Active</span>` : ''}
+                                ${active ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold shrink-0" style="${activeBadgeStyle}">Active</span>` : ''}
                             </div>
-                            <div class="flex items-center justify-between gap-2 pt-0.5">
-                                <div class="flex items-center gap-1 p-1 rounded-lg" style="background-color:${bg};">
-                                    <span class="w-4 h-4 rounded-md border border-white/15" style="background-color:${c1};"></span>
-                                    <span class="w-4 h-4 rounded-md border border-white/15" style="background-color:${c2};"></span>
-                                    <span class="w-4 h-4 rounded-md border border-white/15" style="background-color:${c3};"></span>
-                                    <span class="w-4 h-4 rounded-md border border-white/15" style="background-color:${c4};"></span>
-                                </div>
+                            <div class="flex items-center">
+                                ${swatchesHtml}
                             </div>
                         </button>
                     `;
