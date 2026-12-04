@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.10" />
+    <meta name="app-version" content="2026.12.04.11" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -271,9 +271,19 @@
             <div class="flex items-center justify-between gap-3 flex-wrap">
                 <div>
                     <h2 class="text-base sm:text-lg font-extrabold text-blush">Meal Plan</h2>
-                    <p class="text-xs text-mutedrose">See your whole week at a glance — tap any day to view or edit its recipes.</p>
+                    <p id="mealplan-subtitle" class="text-xs text-mutedrose">See your whole week at a glance — tap any day to view or edit its recipes.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
+                    <div id="mealplan-view-toggle" class="inline-flex p-0.5 rounded-xl bg-velvet border border-bordeaux/80">
+                        <button type="button" data-mealplan-mode="day"
+                            class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold bg-crimson text-blush transition">
+                            Day View
+                        </button>
+                        <button type="button" data-mealplan-mode="all"
+                            class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold text-mutedrose hover:text-blush transition">
+                            Weekly View
+                        </button>
+                    </div>
                     <button id="btn-generate-week" type="button"
                         class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush shadow-card transition flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -295,11 +305,14 @@
                 </div>
             </div>
 
-            <!-- Compact 7-Day Calendar Grid (all days visible at once) -->
+            <!-- Compact 7-Day Calendar Grid (shown in Day View) -->
             <div id="weekly-days-stack" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
 
-            <!-- Selected Day Recipes Drawer/Panel -->
+            <!-- Selected Day Recipes Panel (shown in Day View) -->
             <div id="weekly-selected-day-panel" class="p-4 sm:p-5 rounded-2xl bg-velvet border border-bordeaux/80 shadow-card space-y-3.5"></div>
+
+            <!-- Full Weekly View Grid (all 7 days & recipes visible at once) -->
+            <div id="weekly-all-days-grid" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
         </section>
 
         <!-- ==================== TAB 3: GROCERIES ==================== -->
@@ -964,7 +977,7 @@
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                                 <p class="text-xs font-extrabold text-blush truncate">Gemini API Key Saved</p>
                             </div>
-                            <p class="text-[11px] text-mutedrose mt-0.5 leading-snug">Shared across all cookbooks on this device for AI recipe pasting, photo scans, URL lookups &amp; macro estimates.</p>
+                            <p class="text-[11px] text-mutedrose mt-0.5 leading-snug">Shared across all cookbooks and encrypted in Cloud Sync so it carries over to your other devices.</p>
                         </div>
                         <button id="btn-toggle-gemini-key" type="button" class="text-xs font-bold text-rosewood hover:underline shrink-0">
                             Change Key
@@ -980,7 +993,7 @@
                             <button id="btn-cancel-gemini-key" type="button" class="hidden text-xs text-mutedrose hover:text-blush">Cancel</button>
                         </div>
                         <p class="text-[11px] text-mutedrose leading-snug">
-                            Used for <strong>AI Recipe Importer</strong> across all cookbooks. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-rosewood font-semibold underline hover:text-blush">aistudio.google.com/apikey</a>. Kept private on this device.
+                            Used for <strong>AI Recipe Importer</strong> across all cookbooks. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-rosewood font-semibold underline hover:text-blush">aistudio.google.com/apikey</a>. Syncs encrypted via Cloud Sync.
                         </p>
                         <div class="flex gap-2">
                             <input id="gemini-key-input" type="password" placeholder="AIzaSy..."
@@ -1003,7 +1016,7 @@
             <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</label>
-                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.10</span>
+                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.11</span>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="btn-check-update" type="button"
@@ -1241,7 +1254,7 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.10';
+            const APP_VERSION = '2026.12.04.11';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -2282,7 +2295,8 @@
                                 localStorage.getItem(GEMINI_KEY_STORAGE) ||
                                 ''
                             ).trim();
-                            return { activeAccountId: activeId, cloudToken: firstToken, geminiApiKey: sharedGeminiKey, accounts };
+                            const geminiKeyUpdatedAt = Number(parsed.geminiKeyUpdatedAt) || (sharedGeminiKey ? 1 : 0);
+                            return { activeAccountId: activeId, cloudToken: firstToken, geminiApiKey: sharedGeminiKey, geminiKeyUpdatedAt, accounts };
                         }
                     }
                 } catch (_) {}
@@ -2309,6 +2323,7 @@
                     activeAccountId: migratedAccount.id,
                     cloudToken: migratedToken,
                     geminiApiKey: migratedGeminiKey,
+                    geminiKeyUpdatedAt: migratedGeminiKey ? 1 : 0,
                     accounts: [migratedAccount]
                 };
                 try {
@@ -2357,6 +2372,7 @@
             let selectedDay = getTodayName();
             let weeklySelectedDay = selectedDay;
             let macroCalcUnit = 'imperial';
+            let mealPlanViewMode = 'day';
             let activeDetailRecipeId = null;
 
             let syncStatus = getCloudToken() ? 'idle' : 'disconnected';
@@ -2376,6 +2392,98 @@
             let aiImportImage = null;
             let isAiImporting = false;
 
+            function bytesToBase64(bytes) {
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                return btoa(bin);
+            }
+
+            function base64ToBytes(b64) {
+                const bin = atob(String(b64 || ''));
+                const out = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+                return out;
+            }
+
+            async function deriveGeminiSyncAesKey(cloudToken) {
+                const enc = new TextEncoder();
+                const baseKey = await window.crypto.subtle.importKey(
+                    'raw',
+                    enc.encode(String(cloudToken || '')),
+                    { name: 'PBKDF2' },
+                    false,
+                    ['deriveKey']
+                );
+                return window.crypto.subtle.deriveKey(
+                    {
+                        name: 'PBKDF2',
+                        salt: enc.encode('velvet-cookbook-gemini-sync-v1'),
+                        iterations: 60000,
+                        hash: 'SHA-256'
+                    },
+                    baseKey,
+                    { name: 'AES-GCM', length: 256 },
+                    false,
+                    ['encrypt', 'decrypt']
+                );
+            }
+
+            async function encryptGeminiKeyForCloud(apiKey, cloudToken) {
+                try {
+                    const cleanKey = String(apiKey || '').trim();
+                    const cleanTok = String(cloudToken || '').trim();
+                    if (!cleanKey || !cleanTok || !window.crypto || !window.crypto.subtle) return null;
+                    const aesKey = await deriveGeminiSyncAesKey(cleanTok);
+                    const iv = window.crypto.getRandomValues(new Uint8Array(12));
+                    const encrypted = await window.crypto.subtle.encrypt(
+                        { name: 'AES-GCM', iv },
+                        aesKey,
+                        new TextEncoder().encode(cleanKey)
+                    );
+                    return {
+                        v: 1,
+                        iv: bytesToBase64(iv),
+                        ct: bytesToBase64(new Uint8Array(encrypted))
+                    };
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            async function decryptGeminiKeyFromCloud(encObj, cloudToken) {
+                try {
+                    const cleanTok = String(cloudToken || '').trim();
+                    if (!encObj || encObj.v !== 1 || !encObj.iv || !encObj.ct || !cleanTok || !window.crypto || !window.crypto.subtle) return null;
+                    const aesKey = await deriveGeminiSyncAesKey(cleanTok);
+                    const decrypted = await window.crypto.subtle.decrypt(
+                        { name: 'AES-GCM', iv: base64ToBytes(encObj.iv) },
+                        aesKey,
+                        base64ToBytes(encObj.ct)
+                    );
+                    return new TextDecoder().decode(decrypted).trim() || null;
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            async function applyRemoteGeminiKey(remote, cloudToken) {
+                if (!remote || typeof remote !== 'object') return;
+                const remoteTs = Number(remote.geminiKeyUpdatedAt) || 0;
+                const localKey = getGeminiApiKey();
+                const localTs = Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || 0;
+
+                if (remote.geminiKeyEnc && typeof remote.geminiKeyEnc === 'object') {
+                    if (!localKey || remoteTs > localTs) {
+                        const decrypted = await decryptGeminiKeyFromCloud(remote.geminiKeyEnc, cloudToken);
+                        if (decrypted) {
+                            setGeminiApiKey(decrypted, { fromCloud: true, updatedAt: remoteTs || Date.now(), syncCloud: false });
+                        }
+                    }
+                } else if (remote.geminiKeyEnc === null && remoteTs > localTs && localKey) {
+                    setGeminiApiKey('', { fromCloud: true, updatedAt: remoteTs, syncCloud: false });
+                }
+            }
+
             function getGeminiApiKey() {
                 const storeKey = String((accountsStore && accountsStore.geminiApiKey) || '').trim();
                 if (storeKey) return storeKey;
@@ -2386,11 +2494,12 @@
                 }
             }
 
-            function setGeminiApiKey(key) {
+            function setGeminiApiKey(key, { fromCloud = false, updatedAt = Date.now(), syncCloud = true } = {}) {
                 const clean = String(key || '').trim();
                 lastWorkingGeminiModel = '';
                 if (accountsStore) {
                     accountsStore.geminiApiKey = clean;
+                    accountsStore.geminiKeyUpdatedAt = Number(updatedAt) || Date.now();
                     saveAccountsStore();
                 }
                 try {
@@ -2398,6 +2507,9 @@
                     else localStorage.removeItem(GEMINI_KEY_STORAGE);
                 } catch (_) {}
                 updateGeminiKeyUI();
+                if (!fromCloud && syncCloud && getCloudToken()) {
+                    pushToCloud(true, false);
+                }
             }
 
             function updateGeminiKeyUI() {
@@ -2986,7 +3098,25 @@
             function renderWeeklyView() {
                 const container = document.getElementById('weekly-days-stack');
                 const panel = document.getElementById('weekly-selected-day-panel');
+                const allGrid = document.getElementById('weekly-all-days-grid');
+                const subtitleEl = document.getElementById('mealplan-subtitle');
                 if (!container) return;
+
+                const isAllMode = mealPlanViewMode === 'all';
+                container.classList.toggle('hidden', isAllMode);
+                if (panel) panel.classList.toggle('hidden', isAllMode);
+                if (allGrid) allGrid.classList.toggle('hidden', !isAllMode);
+                if (subtitleEl) {
+                    subtitleEl.textContent = isAllMode
+                        ? 'All 7 days and their scheduled recipes at once.'
+                        : 'See your whole week at a glance — tap any day to view or edit its recipes.';
+                }
+                document.querySelectorAll('[data-mealplan-mode]').forEach(btn => {
+                    const active = btn.dataset.mealplanMode === (isAllMode ? 'all' : 'day');
+                    btn.classList.toggle('bg-crimson', active);
+                    btn.classList.toggle('text-blush', active);
+                    btn.classList.toggle('text-mutedrose', !active);
+                });
 
                 const todayName = getTodayName();
                 if (!DAYS.includes(weeklySelectedDay)) weeklySelectedDay = todayName;
@@ -2997,7 +3127,88 @@
                 const recipeById = new Map((state.recipes || []).map(r => [r.id, r]));
                 const t = state.targets || { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 };
 
-                // 7-Day Compact Overview Calendar Grid
+                const buildDayMealCards = (dayName, compact = false) => {
+                    const list = [];
+                    MEAL_SLOTS.forEach(slot => {
+                        const slotKey = getSlotKey(slot);
+                        const ids = (state.week && state.week[dayName] && state.week[dayName][slot]) || [];
+                        ids.forEach((id, idx) => {
+                            const rec = recipeById.get(id);
+                            if (!rec) return;
+                            list.push(`
+                                <div class="${compact ? 'p-2.5' : 'p-3'} rounded-xl bg-obsidian/80 border border-bordeaux/70 flex items-center justify-between gap-2 slot-border-${slotKey}">
+                                    <button type="button" data-open-recipe="${escapeHtml(rec.id)}" class="min-w-0 flex-1 text-left group">
+                                        <span class="inline-block text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border mb-1 slot-badge-${slotKey}">${escapeHtml(slot)}</span>
+                                        <p class="text-xs sm:text-sm font-bold text-blush group-hover:text-rosewood transition truncate">${escapeHtml(rec.title)}</p>
+                                        <p class="text-[11px] text-mutedrose mt-0.5">${Number(rec.calories) || 0} kcal · <span class="text-rosewood font-semibold">${Number(rec.protein) || 0}g P</span>${compact ? '' : ` · ${escapeHtml(rec.time || '10 min')}`}</p>
+                                    </button>
+                                    <button type="button" data-weekly-remove-meal="${escapeHtml(dayName)}|${escapeHtml(slot)}|${idx}" aria-label="Remove meal"
+                                        class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-velvet hover:bg-crimson/40 border border-bordeaux text-xs text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
+                                        ✕
+                                    </button>
+                                </div>
+                            `);
+                        });
+                    });
+                    return list;
+                };
+
+                // Full Weekly View Mode: show all 7 days and their recipes at once
+                if (isAllMode && allGrid) {
+                    allGrid.innerHTML = DAYS.map(day => {
+                        const isToday = day === todayName;
+                        const totals = getDayTotals(day);
+                        const calPct = t.calMax > 0 ? Math.min(100, Math.round((totals.calories / t.calMax) * 100)) : 0;
+                        const onTarget = totals.calories >= t.calMin && totals.calories <= t.calMax;
+                        const overTarget = totals.calories > t.calMax;
+                        const barColor = totals.calories === 0
+                            ? 'bg-bordeaux/50'
+                            : (onTarget ? 'bg-emerald-400' : (overTarget ? 'bg-rose-400' : 'bg-crimson'));
+                        const mealsHtml = buildDayMealCards(day, true);
+
+                        return `
+                            <div id="weekly-all-day-${day}" class="p-4 rounded-2xl bg-velvet border ${isToday ? 'border-rosewood/70 ring-1 ring-rosewood/30' : 'border-bordeaux/80'} shadow-card flex flex-col gap-3">
+                                <div class="space-y-2 pb-2.5 border-b border-bordeaux/60">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <h3 class="text-sm sm:text-base font-extrabold text-blush truncate">${day}</h3>
+                                            ${isToday ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-crimson text-blush leading-none shrink-0">Today</span>' : ''}
+                                        </div>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <button type="button" data-weekly-generate-day="${day}" title="Generate balanced ${day}"
+                                                class="min-h-[28px] px-2 py-1 rounded-lg bg-crimson/90 hover:bg-rosewood hover:text-obsidian text-[11px] font-bold text-blush transition flex items-center gap-1">
+                                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                                </svg>
+                                                <span>Balance</span>
+                                            </button>
+                                            <button type="button" data-open-slot-picker="${day}|Breakfast"
+                                                class="min-h-[28px] px-2 py-1 rounded-lg bg-obsidian hover:bg-merlot/70 border border-bordeaux text-[11px] font-bold text-blush transition">
+                                                + Add
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                                        <span class="font-bold text-blush">${totals.calories > 0 ? `${totals.calories.toLocaleString()} kcal` : 'No meals'}</span>
+                                        <span class="font-bold text-rosewood">${totals.protein > 0 ? `${totals.protein}g protein` : '—'}</span>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full bg-obsidian overflow-hidden">
+                                        <div class="h-full rounded-full transition-all ${barColor}" style="width: ${calPct}%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 flex-1">
+                                    ${mealsHtml.length > 0
+                                        ? mealsHtml.join('')
+                                        : `<p class="text-xs text-mutedrose/70 italic text-center py-4">No recipes scheduled for ${day}</p>`
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    return;
+                }
+
+                // 7-Day Compact Overview Calendar Grid (Day View)
                 container.innerHTML = DAYS.map(day => {
                     const isToday = day === todayName;
                     const isSelected = day === weeklySelectedDay;
@@ -3048,55 +3259,47 @@
                     `;
                 }).join('');
 
-                // Selected Day Recipes Detail Panel
+                // Selected Day Recipes Detail Panel (with Prev/Next Day arrows)
                 if (!panel) return;
                 const selDay = weeklySelectedDay;
                 const selIsToday = selDay === todayName;
                 const selTotals = getDayTotals(selDay);
                 const selOnTarget = selTotals.calories >= t.calMin && selTotals.calories <= t.calMax;
-
-                const mealsHtml = [];
-                MEAL_SLOTS.forEach(slot => {
-                    const slotKey = getSlotKey(slot);
-                    const ids = (state.week && state.week[selDay] && state.week[selDay][slot]) || [];
-                    ids.forEach((id, idx) => {
-                        const rec = recipeById.get(id);
-                        if (!rec) return;
-                        mealsHtml.push(`
-                            <div class="p-3 rounded-xl bg-obsidian/80 border border-bordeaux/70 flex items-center justify-between gap-2.5 slot-border-${slotKey}">
-                                <button type="button" data-open-recipe="${escapeHtml(rec.id)}" class="min-w-0 flex-1 text-left group">
-                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border mb-1 slot-badge-${slotKey}">${escapeHtml(slot)}</span>
-                                    <p class="text-xs sm:text-sm font-bold text-blush group-hover:text-rosewood transition truncate">${escapeHtml(rec.title)}</p>
-                                    <p class="text-[11px] text-mutedrose mt-0.5">${Number(rec.calories) || 0} kcal · <span class="text-rosewood font-semibold">${Number(rec.protein) || 0}g P</span> · ${escapeHtml(rec.time || '10 min')}</p>
-                                </button>
-                                <button type="button" data-weekly-remove-meal="${escapeHtml(selDay)}|${escapeHtml(slot)}|${idx}" aria-label="Remove meal"
-                                    class="w-8 h-8 rounded-lg bg-velvet hover:bg-crimson/40 border border-bordeaux text-xs text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
-                                    ✕
-                                </button>
-                            </div>
-                        `);
-                    });
-                });
+                const mealsHtml = buildDayMealCards(selDay, false);
 
                 panel.innerHTML = `
-                    <div class="flex items-center justify-between gap-3 flex-wrap pb-3 border-b border-bordeaux/60">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <h3 class="text-base sm:text-lg font-extrabold text-blush">${selDay}'s Recipes</h3>
-                                ${selIsToday ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-crimson text-blush">Today</span>' : ''}
-                                ${selTotals.calories > 0 ? `
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                                        selOnTarget
-                                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40'
-                                            : 'bg-obsidian text-mutedrose border-bordeaux'
-                                    }">
-                                        ${selTotals.calories.toLocaleString()} kcal · ${selTotals.protein}g P
-                                    </span>
-                                ` : ''}
+                    <div class="space-y-3 pb-3 border-b border-bordeaux/60">
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" data-weekly-step-day="-1" aria-label="Previous day" title="Previous day"
+                                class="w-8 h-8 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <div class="min-w-0 flex-1 text-center">
+                                <div class="flex items-center justify-center gap-2 flex-wrap">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-blush">${selDay}'s Recipes</h3>
+                                    ${selIsToday ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-crimson text-blush">Today</span>' : ''}
+                                    ${selTotals.calories > 0 ? `
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                                            selOnTarget
+                                                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40'
+                                                : 'bg-obsidian text-mutedrose border-bordeaux'
+                                        }">
+                                            ${selTotals.calories.toLocaleString()} kcal · ${selTotals.protein}g P
+                                        </span>
+                                    ` : ''}
+                                </div>
+                                <p class="text-xs text-mutedrose mt-0.5">Tap any recipe to view ingredients &amp; instructions.</p>
                             </div>
-                            <p class="text-xs text-mutedrose mt-0.5">Tap any recipe to view ingredients &amp; instructions.</p>
+                            <button type="button" data-weekly-step-day="1" aria-label="Next day" title="Next day"
+                                class="w-8 h-8 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
                         </div>
-                        <div class="flex items-center gap-2 flex-wrap">
+                        <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
                             <button type="button" data-weekly-generate-day="${selDay}"
                                 class="min-h-[34px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush shadow-card transition flex items-center gap-1.5">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -4566,6 +4769,7 @@
                         try {
                             const remote = await fetchGistContent(token, syncConfig.gistId);
                             if (remote && accountsStore.activeAccountId === targetAccountId) {
+                                await applyRemoteGeminiKey(remote, token);
                                 state = mergeCookbookStates(state, remote);
                                 activeAcc.state = state;
                                 saveAccountsStore();
@@ -4581,7 +4785,21 @@
 
                     if (accountsStore.activeAccountId !== targetAccountId) return;
 
-                    const compactJson = JSON.stringify(state);
+                    const uploadObj = { ...state };
+                    const localGemKey = getGeminiApiKey();
+                    const localGemTs = Number(accountsStore && accountsStore.geminiKeyUpdatedAt) || 0;
+                    if (localGemKey) {
+                        const enc = await encryptGeminiKeyForCloud(localGemKey, token);
+                        if (enc) {
+                            uploadObj.geminiKeyEnc = enc;
+                            uploadObj.geminiKeyUpdatedAt = localGemTs || Date.now();
+                        }
+                    } else if (localGemTs > 0) {
+                        uploadObj.geminiKeyEnc = null;
+                        uploadObj.geminiKeyUpdatedAt = localGemTs;
+                    }
+
+                    const compactJson = JSON.stringify(uploadObj);
                     const accTag = activeAcc ? `${activeAcc.name} · ${activeAcc.type === 'shared' ? 'Shared' : 'Private'}` : 'Personal';
                     const payloadStr = JSON.stringify({
                         description: `The Cookbook Sync (${accTag})`,
@@ -4680,6 +4898,7 @@
                     if (silent && localMutationSeq !== startSeq) return;
 
                     if (remote) {
+                        await applyRemoteGeminiKey(remote, token);
                         const normalizedRemote = normalizeStateObject(remote, true);
 
                         if (silent && state.recipes.length > 0 && normalizedRemote.recipes.length === 0 && (normalizedRemote.updatedAt || 0) <= (state.updatedAt || 0)) {
@@ -5414,6 +5633,13 @@
                 });
 
                 // Meal Plan View events
+                document.getElementById('mealplan-view-toggle').addEventListener('click', e => {
+                    const btn = e.target.closest('[data-mealplan-mode]');
+                    if (!btn) return;
+                    mealPlanViewMode = btn.dataset.mealplanMode === 'all' ? 'all' : 'day';
+                    renderWeeklyView();
+                });
+
                 document.getElementById('weekly-days-stack').addEventListener('click', e => {
                     const dayBtn = e.target.closest('[data-weekly-select-day]');
                     if (dayBtn) {
@@ -5423,7 +5649,17 @@
                     }
                 });
 
-                document.getElementById('weekly-selected-day-panel').addEventListener('click', e => {
+                const handleMealPlanActionClick = e => {
+                    const stepBtn = e.target.closest('[data-weekly-step-day]');
+                    if (stepBtn) {
+                        const delta = Number(stepBtn.dataset.weeklyStepDay) || 0;
+                        const curIdx = Math.max(0, DAYS.indexOf(weeklySelectedDay));
+                        const nextIdx = (curIdx + delta + DAYS.length) % DAYS.length;
+                        weeklySelectedDay = DAYS[nextIdx];
+                        selectedDay = weeklySelectedDay;
+                        renderWeeklyView();
+                        return;
+                    }
                     const genDayBtn = e.target.closest('[data-weekly-generate-day]');
                     if (genDayBtn) {
                         generateBalancedDay(genDayBtn.dataset.weeklyGenerateDay);
@@ -5473,7 +5709,10 @@
                     }
                     const card = e.target.closest('[data-open-recipe]');
                     if (card) openRecipeDetail(card.dataset.openRecipe);
-                });
+                };
+
+                document.getElementById('weekly-selected-day-panel').addEventListener('click', handleMealPlanActionClick);
+                document.getElementById('weekly-all-days-grid').addEventListener('click', handleMealPlanActionClick);
 
                 document.getElementById('btn-generate-week').addEventListener('click', generateBalancedWeek);
 
@@ -5486,13 +5725,23 @@
                 });
 
                 document.getElementById('btn-jump-today').addEventListener('click', () => {
-                    weeklySelectedDay = getTodayName();
-                    selectedDay = weeklySelectedDay;
+                    const todayName = getTodayName();
+                    weeklySelectedDay = todayName;
+                    selectedDay = todayName;
                     renderWeeklyView();
-                    const panel = document.getElementById('weekly-selected-day-panel');
-                    if (panel) {
-                        panel.classList.add('ring-2', 'ring-crimson');
-                        setTimeout(() => panel.classList.remove('ring-2', 'ring-crimson'), 900);
+                    if (mealPlanViewMode === 'all') {
+                        const card = document.getElementById(`weekly-all-day-${todayName}`);
+                        if (card) {
+                            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            card.classList.add('ring-2', 'ring-crimson');
+                            setTimeout(() => card.classList.remove('ring-2', 'ring-crimson'), 1100);
+                        }
+                    } else {
+                        const panel = document.getElementById('weekly-selected-day-panel');
+                        if (panel) {
+                            panel.classList.add('ring-2', 'ring-crimson');
+                            setTimeout(() => panel.classList.remove('ring-2', 'ring-crimson'), 900);
+                        }
                     }
                 });
 
@@ -5810,13 +6059,15 @@
                     }
                     isEditingGeminiKey = false;
                     setGeminiApiKey(key);
-                    showToast('Gemini AI Key saved on this device!');
+                    showToast(getCloudToken()
+                        ? 'Gemini AI Key saved & synced encrypted to cloud!'
+                        : 'Gemini AI Key saved on this device!');
                 });
                 document.getElementById('btn-clear-gemini-key').addEventListener('click', () => {
                     isEditingGeminiKey = true;
                     document.getElementById('gemini-key-input').value = '';
                     setGeminiApiKey('');
-                    showToast('Gemini AI Key removed');
+                    showToast(getCloudToken() ? 'Gemini AI Key removed & synced' : 'Gemini AI Key removed');
                 });
 
                 // Single App-Wide Cloud Key Controls
