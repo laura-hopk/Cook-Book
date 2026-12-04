@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.11" />
+    <meta name="app-version" content="2026.12.04.12" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -292,7 +292,7 @@
                         <span>Generate Balanced Week</span>
                     </button>
                     <button id="btn-jump-today" type="button"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-rosewood/50 text-xs font-bold text-blush transition flex items-center gap-1.5">
+                        class="hidden min-h-[38px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-rosewood/50 text-xs font-bold text-blush transition flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
@@ -300,16 +300,16 @@
                     </button>
                     <button id="btn-clear-week" type="button"
                         class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
-                        Clear Whole Week
+                        Clear All
                     </button>
                 </div>
             </div>
 
-            <!-- Compact 7-Day Calendar Grid (shown in Day View) -->
-            <div id="weekly-days-stack" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
-
-            <!-- Selected Day Recipes Panel (shown in Day View) -->
+            <!-- Selected Day Recipes Panel (shown first in Day View) -->
             <div id="weekly-selected-day-panel" class="p-4 sm:p-5 rounded-2xl bg-velvet border border-bordeaux/80 shadow-card space-y-3.5"></div>
+
+            <!-- Compact 7-Day Calendar Grid (shown below selected day in Day View) -->
+            <div id="weekly-days-stack" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
 
             <!-- Full Weekly View Grid (all 7 days & recipes visible at once) -->
             <div id="weekly-all-days-grid" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
@@ -1016,7 +1016,7 @@
             <div class="pt-3 border-t border-bordeaux/60 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</label>
-                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.11</span>
+                    <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.12</span>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="btn-check-update" type="button"
@@ -1254,7 +1254,7 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.11';
+            const APP_VERSION = '2026.12.04.12';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
             const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -3106,10 +3106,12 @@
                 container.classList.toggle('hidden', isAllMode);
                 if (panel) panel.classList.toggle('hidden', isAllMode);
                 if (allGrid) allGrid.classList.toggle('hidden', !isAllMode);
+                const jumpTodayBtn = document.getElementById('btn-jump-today');
+                if (jumpTodayBtn) jumpTodayBtn.classList.toggle('hidden', !isAllMode);
                 if (subtitleEl) {
                     subtitleEl.textContent = isAllMode
                         ? 'All 7 days and their scheduled recipes at once.'
-                        : 'See your whole week at a glance — tap any day to view or edit its recipes.';
+                        : 'View your selected day above or tap another day below.';
                 }
                 document.querySelectorAll('[data-mealplan-mode]').forEach(btn => {
                     const active = btn.dataset.mealplanMode === (isAllMode ? 'all' : 'day');
@@ -3299,7 +3301,7 @@
                                 </svg>
                             </button>
                         </div>
-                        <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+                        <div class="flex items-center justify-center gap-2 flex-wrap">
                             <button type="button" data-weekly-generate-day="${selDay}"
                                 class="min-h-[34px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush shadow-card transition flex items-center gap-1.5">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
