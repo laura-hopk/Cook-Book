@@ -344,7 +344,7 @@
             <div class="flex items-center justify-between gap-3 flex-wrap">
                 <div>
                     <h2 class="text-base sm:text-lg font-extrabold text-blush">Weekly Meal Schedule</h2>
-                    <p class="text-xs text-mutedrose">Tap any day to edit meals, or tap a meal card to view its recipe.</p>
+                    <p class="text-xs text-mutedrose">See your whole week at a glance — tap any day to view its recipes.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="btn-generate-week" type="button"
@@ -359,7 +359,7 @@
                         <svg class="w-3.5 h-3.5 text-rosewood shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        <span id="btn-jump-today-label">Jump to Today</span>
+                        <span id="btn-jump-today-label">Today</span>
                     </button>
                     <button id="btn-clear-week" type="button"
                         class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-crimson/30 border border-bordeaux text-xs font-semibold text-rosewood transition">
@@ -368,7 +368,11 @@
                 </div>
             </div>
 
-            <div id="weekly-days-stack" class="space-y-3.5"></div>
+            <!-- Compact 7-Day Calendar Grid (all days visible at once) -->
+            <div id="weekly-days-stack" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+
+            <!-- Selected Day Recipes Drawer/Panel -->
+            <div id="weekly-selected-day-panel" class="p-4 sm:p-5 rounded-2xl bg-velvet border border-bordeaux/80 shadow-card space-y-3.5"></div>
         </section>
 
         <!-- ==================== TAB 4: GROCERIES ==================== -->
@@ -555,10 +559,18 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="recipe-form-ingredients" class="block text-xs font-semibold text-mutedrose mb-1">Ingredients (one per line)</label>
-                    <textarea id="recipe-form-ingredients" rows="4" required placeholder="2 slices protein bread&#10;1/2 cup liquid egg whites"
-                        class="w-full px-3 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush"></textarea>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <label class="block text-xs font-semibold text-mutedrose">Ingredients</label>
+                            <span id="recipe-form-ingredients-count" class="px-1.5 py-0.5 rounded-md bg-obsidian border border-bordeaux text-[10px] font-bold text-rosewood">0</span>
+                        </div>
+                        <button id="btn-add-ingredient-row" type="button"
+                            class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-merlot/70 border border-bordeaux text-[11px] font-bold text-rosewood hover:text-blush transition">
+                            + Add Ingredient
+                        </button>
+                    </div>
+                    <div id="recipe-form-ingredients-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
                 </div>
 
                 <div>
@@ -593,19 +605,14 @@
                     class="w-9 h-9 rounded-xl bg-obsidian/70 hover:bg-merlot text-mutedrose hover:text-blush flex items-center justify-center shrink-0">✕</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                    <label for="picker-day-select" class="block text-xs font-semibold text-mutedrose mb-1">Day</label>
-                    <select id="picker-day-select"
-                        class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush">
-                        <option value="Monday">Monday</option>
-                        <option value="Tuesday">Tuesday</option>
-                        <option value="Wednesday">Wednesday</option>
-                        <option value="Thursday">Thursday</option>
-                        <option value="Friday">Friday</option>
-                        <option value="Saturday">Saturday</option>
-                        <option value="Sunday">Sunday</option>
-                    </select>
+            <div class="space-y-3">
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-semibold text-mutedrose">Day of Week</label>
+                        <span id="picker-day-label" class="text-xs font-bold text-rosewood">Monday</span>
+                    </div>
+                    <input type="hidden" id="picker-day-select" value="Monday" />
+                    <div id="picker-day-buttons" class="grid grid-cols-7 gap-1.5"></div>
                 </div>
                 <div>
                     <label for="picker-slot-select" class="block text-xs font-semibold text-mutedrose mb-1">Meal Slot</label>
@@ -653,11 +660,14 @@
 
     <!-- ==================== MODAL 5: MACRO TARGETS ==================== -->
     <div id="modal-targets" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-4">
-        <form id="form-targets" class="w-full max-w-md rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base sm:text-lg font-extrabold text-blush">Daily Macro Targets</h3>
+        <form id="form-targets" class="w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-velvet border border-bordeaux shadow-velvet p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-blush">Daily Macro Targets</h3>
+                    <p class="text-xs text-mutedrose">Set your daily goals or calculate a personalized estimate</p>
+                </div>
                 <button id="btn-close-targets" type="button" aria-label="Close"
-                    class="w-9 h-9 rounded-xl bg-obsidian/70 hover:bg-merlot text-mutedrose hover:text-blush flex items-center justify-center">✕</button>
+                    class="w-9 h-9 rounded-xl bg-obsidian/70 hover:bg-merlot text-mutedrose hover:text-blush flex items-center justify-center shrink-0">✕</button>
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <div>
@@ -681,6 +691,123 @@
                         class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
                 </div>
             </div>
+
+            <!-- Button to open Macro Calculator section inside Macro Targets -->
+            <div>
+                <button id="btn-toggle-macro-calc" type="button"
+                    class="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-obsidian/90 hover:bg-merlot/60 border border-rosewood/50 text-xs font-bold text-rosewood hover:text-blush transition flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                        <span>Calculate My Macros</span>
+                    </span>
+                    <span id="macro-calc-chevron" class="text-[11px] font-semibold text-mutedrose">Show</span>
+                </button>
+            </div>
+
+            <!-- Interactive Macro Calculator Section -->
+            <div id="macro-calc-section" class="hidden p-4 rounded-2xl bg-obsidian/85 border border-bordeaux/80 space-y-3.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Macro Calculator</span>
+                    <div class="inline-flex rounded-lg bg-velvet border border-bordeaux p-0.5 text-[11px] font-bold">
+                        <button type="button" data-calc-unit="imperial" class="px-2.5 py-1 rounded-md bg-crimson text-blush transition">ft / lbs</button>
+                        <button type="button" data-calc-unit="metric" class="px-2.5 py-1 rounded-md text-mutedrose hover:text-blush transition">cm / kg</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="calc-sex" class="block text-[11px] font-semibold text-mutedrose mb-1">Sex</label>
+                        <select id="calc-sex"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush">
+                            <option value="female">Female</option>
+                            <option value="male">Male</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="calc-age" class="block text-[11px] font-semibold text-mutedrose mb-1">Age (years)</label>
+                        <input id="calc-age" type="number" min="14" max="100" value="28"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush" />
+                    </div>
+                </div>
+
+                <!-- Imperial Height & Weight -->
+                <div id="calc-imperial-fields" class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label for="calc-height-ft" class="block text-[11px] font-semibold text-mutedrose mb-1">Height (ft)</label>
+                        <input id="calc-height-ft" type="number" min="3" max="8" value="5"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush" />
+                    </div>
+                    <div>
+                        <label for="calc-height-in" class="block text-[11px] font-semibold text-mutedrose mb-1">Height (in)</label>
+                        <input id="calc-height-in" type="number" min="0" max="11" value="5"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush" />
+                    </div>
+                    <div>
+                        <label for="calc-weight-lbs" class="block text-[11px] font-semibold text-mutedrose mb-1">Weight (lbs)</label>
+                        <input id="calc-weight-lbs" type="number" min="60" max="600" value="145"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush" />
+                    </div>
+                </div>
+
+                <!-- Metric Height & Weight -->
+                <div id="calc-metric-fields" class="hidden grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="calc-height-cm" class="block text-[11px] font-semibold text-mutedrose mb-1">Height (cm)</label>
+                        <input id="calc-height-cm" type="number" min="100" max="240" value="165"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush" />
+                    </div>
+                    <div>
+                        <label for="calc-weight-kg" class="block text-[11px] font-semibold text-mutedrose mb-1">Weight (kg)</label>
+                        <input id="calc-weight-kg" type="number" min="30" max="280" value="66"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="calc-activity" class="block text-[11px] font-semibold text-mutedrose mb-1">Activity Level</label>
+                        <select id="calc-activity"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush">
+                            <option value="1.2">Sedentary (desk job)</option>
+                            <option value="1.375" selected>Lightly Active (1–3 days/wk)</option>
+                            <option value="1.55">Moderately Active (3–5 days/wk)</option>
+                            <option value="1.725">Very Active (6–7 days/wk)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="calc-deficit" class="block text-[11px] font-semibold text-mutedrose mb-1">Goal / Deficit</label>
+                        <select id="calc-deficit"
+                            class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush">
+                            <option value="0">Maintain Weight (0 kcal)</option>
+                            <option value="-250">Mild Deficit (-250 kcal)</option>
+                            <option value="-500" selected>Moderate Deficit (-500 kcal)</option>
+                            <option value="-750">Larger Deficit (-750 kcal)</option>
+                            <option value="custom">Custom Deficit...</option>
+                            <option value="250">Lean Surplus (+250 kcal)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="calc-custom-deficit-wrap" class="hidden">
+                    <label for="calc-custom-deficit" class="block text-[11px] font-semibold text-mutedrose mb-1">Custom Daily Deficit (kcal to subtract)</label>
+                    <input id="calc-custom-deficit" type="number" min="0" max="1500" step="25" value="400"
+                        class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-xs text-blush" />
+                </div>
+
+                <div id="macro-calc-result" class="hidden p-3 rounded-xl bg-velvet/90 border border-rosewood/40 text-xs space-y-1"></div>
+
+                <button id="btn-run-macro-calc" type="button"
+                    class="w-full min-h-[38px] px-4 py-2 rounded-xl bg-crimson/90 hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
+                    Calculate &amp; Fill Targets
+                </button>
+
+                <p class="text-[11px] text-mutedrose/80 leading-snug">
+                    Disclaimer: These numbers are estimates based on standard formulas (Mifflin-St Jeor) and are not medical or nutrition advice. Individual needs vary — adjust based on your progress or consult a healthcare professional.
+                </p>
+            </div>
+
             <div class="pt-2 border-t border-bordeaux/60 flex items-center justify-end gap-2">
                 <button id="btn-cancel-targets" type="button"
                     class="min-h-[38px] px-4 py-1.5 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-semibold text-mutedrose transition">
@@ -1171,7 +1298,14 @@
             const ACCOUNTS_STORAGE_KEY = 'velvet_macro_accounts_v2';
             const NATIVE_ICON_KEY = 'velvet_macro_native_icon_v1';
             const GEMINI_KEY_STORAGE = 'velvet_macro_gemini_key_v1';
-            const GEMINI_MODEL = 'gemini-3-flash-preview';
+            const GEMINI_MODELS = [
+                'gemini-3.1-flash-lite',
+                'gemini-3.1-flash-lite-preview',
+                'gemini-2.5-flash-lite',
+                'gemini-2.5-flash',
+                'gemini-4-hydrogen'
+            ];
+            let lastWorkingGeminiModel = '';
             const APP_VERSION = '2026.12.04.8';
             const GIST_FILENAME = 'velvet-macro-cookbook-data.json';
             const DEFAULT_TITLE = 'The Cookbook';
@@ -1575,6 +1709,296 @@
                 return String(label || '').trim().toLowerCase().replace(/\s+/g, ' ');
             }
 
+            // ==================== SMART INGREDIENT SIMPLIFIER & QUANTITY CALCULATOR ====================
+
+            const GROCERY_UNIT_ALIASES = {
+                tsp: 'tsp', tsps: 'tsp', teaspoon: 'tsp', teaspoons: 'tsp',
+                tbsp: 'tbsp', tbsps: 'tbsp', tbs: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp',
+                cup: 'cup', cups: 'cup', c: 'cup',
+                oz: 'oz', ounce: 'oz', ounces: 'oz',
+                lb: 'lb', lbs: 'lb', pound: 'lb', pounds: 'lb',
+                g: 'g', gm: 'g', gms: 'g', gram: 'g', grams: 'g',
+                kg: 'kg', kgs: 'kg', kilogram: 'kg', kilograms: 'kg',
+                ml: 'ml', mls: 'ml', milliliter: 'ml', milliliters: 'ml',
+                l: 'l', liter: 'l', liters: 'l', litre: 'l', litres: 'l',
+                slice: 'slice', slices: 'slice',
+                scoop: 'scoop', scoops: 'scoop',
+                clove: 'clove', cloves: 'clove',
+                can: 'can', cans: 'can',
+                bottle: 'bottle', bottles: 'bottle',
+                bag: 'bag', bags: 'bag',
+                box: 'box', boxes: 'box',
+                jar: 'jar', jars: 'jar',
+                pack: 'pack', packs: 'pack', pkg: 'pack', package: 'pack', packages: 'pack',
+                bunch: 'bunch', bunches: 'bunch',
+                head: 'head', heads: 'head',
+                stalk: 'stalk', stalks: 'stalk',
+                sprig: 'sprig', sprigs: 'sprig',
+                piece: 'piece', pieces: 'piece',
+                fillet: 'fillet', fillets: 'fillet',
+                patty: 'patty', patties: 'patty',
+                tortilla: 'tortilla', tortillas: 'tortilla',
+                wrap: 'wrap', wraps: 'wrap',
+                pinch: 'pinch', pinches: 'pinch',
+                dash: 'dash', dashes: 'dash',
+                splash: 'splash', splashes: 'splash',
+                drop: 'drop', drops: 'drop'
+            };
+
+            function parseNumberToken(str) {
+                if (!str) return null;
+                let s = String(str).trim()
+                    .replace(/½/g, ' 1/2').replace(/¼/g, ' 1/4').replace(/¾/g, ' 3/4')
+                    .replace(/⅓/g, ' 1/3').replace(/⅔/g, ' 2/3').replace(/⅛/g, ' 1/8')
+                    .replace(/⅜/g, ' 3/8').replace(/⅝/g, ' 5/8').replace(/⅞/g, ' 7/8')
+                    .replace(/\s+/g, ' ').trim();
+                const mixed = s.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+                if (mixed) {
+                    const den = Number(mixed[3]);
+                    return den ? Number(mixed[1]) + Number(mixed[2]) / den : null;
+                }
+                const frac = s.match(/^(\d+)\/(\d+)$/);
+                if (frac) {
+                    const den = Number(frac[2]);
+                    return den ? Number(frac[1]) / den : null;
+                }
+                const num = Number(s);
+                return Number.isFinite(num) && num > 0 ? num : null;
+            }
+
+            function simplifyIngredientName(rawName) {
+                let s = String(rawName || '').trim();
+                // Remove leading "of "
+                s = s.replace(/^of\s+/i, '').trim();
+                // Remove trailing prep notes after comma or semicolon
+                s = s.replace(/\s*[,;]\s*(halved|quartered|diced|chopped|finely|coarsely|minced|sliced|shredded|grated|peeled|cored|seeded|crushed|melted|softened|beaten|whisked|drained|rinsed|cooked|toasted|roasted|baked|cut\b|divided|to taste|optional|for\s+serving|for\s+garnish|for\s+dusting|at room temp).*$/i, '').trim();
+                // Remove leading non-essential modifiers
+                s = s.replace(/^(?:fresh\s+or\s+thawed|warm\s+or\s+cold|cold\s+or\s+warm|fresh|frozen|thawed|cold|warm|hot|measured|whole|large|medium|small|raw|cooked|boneless\s+skinless|boneless|skinless|lean|ripe|optional)\s+/i, '').trim();
+                // Second pass for stacked modifiers like "medium red" or "large whole"
+                s = s.replace(/^(?:whole|large|medium|small|measured|cold|warm|fresh|frozen|thawed|chopped|diced|sliced|shredded|minced|peeled)\s+/i, '').trim();
+                // Remove trailing cut-shape words
+                s = s.replace(/\s+(?:chunks|wedges|cubes|strips|halves)$/i, '').trim();
+                // Clean stray trailing punctuation
+                s = s.replace(/[-–—,:;]+$/g, '').trim();
+
+                // Normalize verbose protein powder variants into a unified grocery staple
+                const lc = s.toLowerCase();
+                if (lc.includes('protein powder') && (lc.includes('whey') || lc.includes('unflavored') || lc.includes('vanilla') || lc.includes('chocolate'))) {
+                    s = 'protein powder';
+                }
+
+                if (!s) return '';
+                return s.charAt(0).toUpperCase() + s.slice(1);
+            }
+
+            function canonicalizeGroceryKey(simplifiedLabel) {
+                let k = normalizeGroceryKey(simplifiedLabel);
+                // Strip leading articles and standardize simple plurals so "egg" & "eggs", "tomato" & "tomatoes" merge
+                k = k.replace(/^(?:a|an|the)\s+/, '');
+                if (k.length > 4 && k.endsWith('ies')) {
+                    k = k.slice(0, -3) + 'y';
+                } else if (k.length > 4 && /(tomato|potato)es$/.test(k)) {
+                    k = k.slice(0, -2);
+                } else if (k.length > 3 && k.endsWith('s') && !/(whites|oats|berries|greens|seeds|nuts|chips|flakes|crumbs|noodles|beans|peas|lentils|sprouts|spices|herbs|hummus|couscous|asparagus|molasses|dressings)$/.test(k) && !k.endsWith('ss')) {
+                    k = k.slice(0, -1);
+                }
+                return k.trim();
+            }
+
+            function parseIngredientForGrocery(rawLine) {
+                let text = String(rawLine || '').trim();
+                if (!text) return null;
+
+                // Strip bullets and "Optional dip:" prefixes
+                text = text.replace(/^[•*\-–—]\s*/, '').replace(/^optional(?:\s+\w+)?:\s*/i, '').trim();
+                // Remove parenthetical notes e.g. "(~90 kcal / 7g protein per slice)", "(or water)"
+                text = text.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+                if (!text) return null;
+
+                let min = null;
+                let max = null;
+                let unit = '';
+                let rest = text;
+
+                // Handle informal leading unit without number: "Splash of milk", "Pinch of cinnamon", "Drop of vanilla"
+                const informalMatch = rest.match(/^(pinch|dash|splash|drop)s?\s+(?:of\s+)?(.+)$/i);
+                if (informalMatch) {
+                    min = 1;
+                    max = 1;
+                    unit = informalMatch[1].toLowerCase();
+                    rest = informalMatch[2].trim();
+                } else {
+                    // Match leading quantity (number, mixed fraction, unicode fraction, decimal, or range like 1–2 / 6-8)
+                    const numPat = '(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?|[½¼¾⅓⅔⅛⅜⅝⅞]|\\d+\\s*[½¼¾⅓⅔⅛⅜⅝⅞])';
+                    const qtyRegex = new RegExp(`^~?(${numPat})(?:\\s*[-–—to]+\\s*(${numPat}))?(?:\\s*(measured|heaping|level|packed))?\\s*(.*)$`, 'i');
+                    const m = rest.match(qtyRegex);
+                    if (m) {
+                        const parsedMin = parseNumberToken(m[1]);
+                        const parsedMax = m[2] ? parseNumberToken(m[2]) : parsedMin;
+                        if (parsedMin !== null) {
+                            min = parsedMin;
+                            max = parsedMax !== null ? Math.max(parsedMin, parsedMax) : parsedMin;
+                            rest = (m[4] || '').trim();
+
+                            // Check for attached or spaced unit (e.g. "150g", "2 tbsp", "1/2 cup")
+                            const unitMatch = rest.match(/^([a-zA-Z]+)\.?(?:\s+of\b)?(?:\s+|$)(.*)$/);
+                            if (unitMatch) {
+                                const rawUnit = unitMatch[1].toLowerCase();
+                                const mapped = GROCERY_UNIT_ALIASES[rawUnit];
+                                // Avoid treating single-letter "a" or "c" unless it's clearly a unit before another word
+                                if (mapped && (rawUnit !== 'c' || unitMatch[2].trim().length > 0)) {
+                                    unit = mapped;
+                                    rest = unitMatch[2].trim();
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // If stripping quantity left empty text, fall back to original text without parens
+                const simplified = simplifyIngredientName(rest || text);
+                if (!simplified) return null;
+                const key = canonicalizeGroceryKey(simplified) || normalizeGroceryKey(simplified);
+
+                return {
+                    key,
+                    label: simplified,
+                    amount: min !== null ? { min, max: max !== null ? max : min, unit } : null
+                };
+            }
+
+            function formatPrettyNumber(val) {
+                const n = Number(val) || 0;
+                if (n <= 0) return '0';
+                const whole = Math.floor(n + 1e-6);
+                const frac = n - whole;
+                const commonFracs = [
+                    [0, ''],
+                    [1 / 8, '1/8'],
+                    [1 / 4, '1/4'],
+                    [1 / 3, '1/3'],
+                    [3 / 8, '3/8'],
+                    [1 / 2, '1/2'],
+                    [5 / 8, '5/8'],
+                    [2 / 3, '2/3'],
+                    [3 / 4, '3/4'],
+                    [7 / 8, '7/8'],
+                    [1, '1']
+                ];
+                for (const [target, label] of commonFracs) {
+                    if (Math.abs(frac - target) < 0.045) {
+                        if (target === 1) return String(whole + 1);
+                        if (target === 0) return String(whole);
+                        return whole > 0 ? `${whole} ${label}` : label;
+                    }
+                }
+                const rounded = Math.round(n * 10) / 10;
+                return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1).replace(/\.0$/, '');
+            }
+
+            function pluralizeGroceryUnit(unit, qty) {
+                if (!unit) return '';
+                const singular = qty <= 1.01;
+                const invariable = new Set(['tsp', 'tbsp', 'oz', 'g', 'kg', 'ml', 'l', 'lb']);
+                if (invariable.has(unit)) return unit === 'l' ? 'L' : unit;
+                if (singular) return unit;
+                if (unit === 'box' || unit === 'bunch' || unit === 'pinch' || unit === 'dash' || unit === 'splash') return unit + 'es';
+                if (unit === 'patty') return 'patties';
+                return unit + 's';
+            }
+
+            function formatGroceryAmountBadge(item) {
+                const allAmounts = [
+                    ...(Array.isArray(item.weekAmounts) ? item.weekAmounts : []),
+                    ...(Array.isArray(item.manualAmounts) ? item.manualAmounts : [])
+                ].filter(a => a && Number(a.min) > 0);
+
+                if (allAmounts.length === 0) {
+                    return item.count > 1 ? `×${item.count}` : '';
+                }
+
+                // Group by unit family for smart addition
+                let volTspMin = 0, volTspMax = 0, hasVol = false;
+                let wtOzMin = 0, wtOzMax = 0, hasWtOz = false;
+                let wtGMin = 0, wtGMax = 0, hasWtG = false;
+                let liqMlMin = 0, liqMlMax = 0, hasLiqMl = false;
+                const otherUnits = new Map();
+
+                allAmounts.forEach(a => {
+                    const u = String(a.unit || '').toLowerCase();
+                    const mn = Number(a.min) || 0;
+                    const mx = Math.max(mn, Number(a.max) || mn);
+                    if (u === 'tsp' || u === 'tbsp' || u === 'cup') {
+                        const mult = u === 'cup' ? 48 : (u === 'tbsp' ? 3 : 1);
+                        volTspMin += mn * mult;
+                        volTspMax += mx * mult;
+                        hasVol = true;
+                    } else if (u === 'oz' || u === 'lb') {
+                        const mult = u === 'lb' ? 16 : 1;
+                        wtOzMin += mn * mult;
+                        wtOzMax += mx * mult;
+                        hasWtOz = true;
+                    } else if (u === 'g' || u === 'kg') {
+                        const mult = u === 'kg' ? 1000 : 1;
+                        wtGMin += mn * mult;
+                        wtGMax += mx * mult;
+                        hasWtG = true;
+                    } else if (u === 'ml' || u === 'l') {
+                        const mult = u === 'l' ? 1000 : 1;
+                        liqMlMin += mn * mult;
+                        liqMlMax += mx * mult;
+                        hasLiqMl = true;
+                    } else {
+                        const cur = otherUnits.get(u) || { min: 0, max: 0 };
+                        cur.min += mn;
+                        cur.max += mx;
+                        otherUnits.set(u, cur);
+                    }
+                });
+
+                const parts = [];
+                const formatPair = (mn, mx, unit) => {
+                    const minStr = formatPrettyNumber(mn);
+                    const maxStr = formatPrettyNumber(mx);
+                    const numPart = Math.abs(mx - mn) < 0.01 ? minStr : `${minStr}–${maxStr}`;
+                    const uLabel = pluralizeGroceryUnit(unit, mx);
+                    return uLabel ? `${numPart} ${uLabel}` : numPart;
+                };
+
+                if (hasVol) {
+                    if (volTspMax >= 12) {
+                        parts.push(formatPair(volTspMin / 48, volTspMax / 48, 'cup'));
+                    } else if (volTspMax >= 3) {
+                        parts.push(formatPair(volTspMin / 3, volTspMax / 3, 'tbsp'));
+                    } else {
+                        parts.push(formatPair(volTspMin, volTspMax, 'tsp'));
+                    }
+                }
+                if (hasWtOz) {
+                    if (wtOzMin >= 16 && Math.abs((wtOzMin / 16) * 4 - Math.round((wtOzMin / 16) * 4)) < 0.15) {
+                        parts.push(formatPair(wtOzMin / 16, wtOzMax / 16, 'lb'));
+                    } else {
+                        parts.push(formatPair(wtOzMin, wtOzMax, 'oz'));
+                    }
+                }
+                if (hasWtG) {
+                    if (wtGMin >= 1000) parts.push(formatPair(wtGMin / 1000, wtGMax / 1000, 'kg'));
+                    else parts.push(formatPair(wtGMin, wtGMax, 'g'));
+                }
+                if (hasLiqMl) {
+                    if (liqMlMin >= 1000) parts.push(formatPair(liqMlMin / 1000, liqMlMax / 1000, 'l'));
+                    else parts.push(formatPair(liqMlMin, liqMlMax, 'ml'));
+                }
+
+                // Skip minor "splash/pinch/dash/drop" if a real volume measurement already exists for the same item
+                otherUnits.forEach((val, u) => {
+                    if (hasVol && (u === 'splash' || u === 'pinch' || u === 'dash' || u === 'drop')) return;
+                    parts.push(formatPair(val.min, val.max, u));
+                });
+
+                return parts.join(' + ');
+            }
+
             function makeGroceryId() {
                 return 'groc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
             }
@@ -1651,7 +2075,10 @@
 
             function buildGroceryItemsFromWeekAndLegacy(week, recipes, legacyCustom, legacyChecked) {
                 const recipeById = new Map((recipes || []).map(r => [r.id, r]));
-                const checkedSet = new Set(Array.isArray(legacyChecked) ? legacyChecked.map(normalizeGroceryKey) : []);
+                const checkedSet = new Set(Array.isArray(legacyChecked) ? legacyChecked.map(k => {
+                    const p = parseIngredientForGrocery(k);
+                    return p ? p.key : normalizeGroceryKey(k);
+                }) : []);
                 const map = new Map();
 
                 DAYS.forEach(day => {
@@ -1661,25 +2088,27 @@
                             const rec = recipeById.get(id);
                             if (!rec || !Array.isArray(rec.ingredients)) return;
                             rec.ingredients.forEach(raw => {
-                                const label = String(raw || '').trim();
-                                const key = normalizeGroceryKey(label);
-                                if (!key) return;
-                                if (!map.has(key)) {
-                                    map.set(key, {
+                                const parsed = parseIngredientForGrocery(raw);
+                                if (!parsed) return;
+                                if (!map.has(parsed.key)) {
+                                    map.set(parsed.key, {
                                         id: makeGroceryId(),
-                                        key,
-                                        label,
+                                        key: parsed.key,
+                                        label: parsed.label,
                                         count: 1,
                                         weekCount: 1,
                                         manualCount: 0,
-                                        checked: checkedSet.has(key),
+                                        weekAmounts: parsed.amount ? [parsed.amount] : [],
+                                        manualAmounts: [],
+                                        checked: checkedSet.has(parsed.key),
                                         updatedAt: 0,
                                         sources: [rec.title]
                                     });
                                 } else {
-                                    const entry = map.get(key);
+                                    const entry = map.get(parsed.key);
                                     entry.weekCount += 1;
                                     entry.count = entry.weekCount + entry.manualCount;
+                                    if (parsed.amount) entry.weekAmounts.push(parsed.amount);
                                     if (!entry.sources.includes(rec.title)) entry.sources.push(rec.title);
                                 }
                             });
@@ -1689,23 +2118,26 @@
 
                 if (Array.isArray(legacyCustom)) {
                     legacyCustom.forEach(raw => {
-                        const label = String(typeof raw === 'string' ? raw : ((raw && (raw.label || raw.text)) || '')).trim();
-                        const key = normalizeGroceryKey(label);
-                        if (!key) return;
-                        if (map.has(key)) {
-                            const entry = map.get(key);
+                        const rawStr = String(typeof raw === 'string' ? raw : ((raw && (raw.label || raw.text)) || '')).trim();
+                        const parsed = parseIngredientForGrocery(rawStr);
+                        if (!parsed) return;
+                        if (map.has(parsed.key)) {
+                            const entry = map.get(parsed.key);
                             entry.manualCount += 1;
                             entry.count = entry.weekCount + entry.manualCount;
+                            if (parsed.amount) entry.manualAmounts.push(parsed.amount);
                             if (!entry.sources.includes('Custom')) entry.sources.push('Custom');
                         } else {
-                            map.set(key, {
+                            map.set(parsed.key, {
                                 id: makeGroceryId(),
-                                key,
-                                label,
+                                key: parsed.key,
+                                label: parsed.label,
                                 count: 1,
                                 weekCount: 0,
                                 manualCount: 1,
-                                checked: checkedSet.has(key),
+                                weekAmounts: [],
+                                manualAmounts: parsed.amount ? [parsed.amount] : [],
+                                checked: checkedSet.has(parsed.key),
                                 updatedAt: 0,
                                 sources: ['Custom']
                             });
@@ -1721,14 +2153,30 @@
                 const seen = new Map();
                 rawItems.forEach(item => {
                     if (!item || typeof item !== 'object') return;
-                    const label = String(item.label || item.text || '').trim();
-                    const key = normalizeGroceryKey(item.key || label);
+                    const rawLabel = String(item.label || item.text || '').trim();
+                    if (!rawLabel) return;
+
+                    const hasStructuredAmounts = Array.isArray(item.weekAmounts) || Array.isArray(item.manualAmounts);
+                    const parsed = parseIngredientForGrocery(rawLabel);
+                    const key = hasStructuredAmounts
+                        ? (canonicalizeGroceryKey(item.key || rawLabel) || normalizeGroceryKey(item.key || rawLabel))
+                        : (parsed ? parsed.key : normalizeGroceryKey(item.key || rawLabel));
+                    const label = hasStructuredAmounts ? rawLabel : (parsed ? parsed.label : rawLabel);
                     if (!key || !label) return;
+
                     const weekCount = Math.max(0, Number(item.weekCount) || 0);
                     const rawManual = Math.max(0, Number(item.manualCount) || 0);
                     const total = Math.max(1, Number(item.count) || (weekCount + rawManual) || 1);
                     const manualCount = (weekCount + rawManual > 0) ? rawManual : total;
                     const sources = Array.isArray(item.sources) ? item.sources.filter(Boolean) : [];
+
+                    let weekAmounts = Array.isArray(item.weekAmounts) ? item.weekAmounts.filter(Boolean) : [];
+                    let manualAmounts = Array.isArray(item.manualAmounts) ? item.manualAmounts.filter(Boolean) : [];
+                    if (!hasStructuredAmounts && parsed && parsed.amount) {
+                        for (let i = 0; i < weekCount; i++) weekAmounts.push({ ...parsed.amount });
+                        for (let i = 0; i < manualCount; i++) manualAmounts.push({ ...parsed.amount });
+                    }
+
                     if (!seen.has(key)) {
                         seen.set(key, {
                             id: item.id || makeGroceryId(),
@@ -1737,10 +2185,22 @@
                             count: Math.max(1, weekCount + manualCount),
                             weekCount,
                             manualCount,
+                            weekAmounts,
+                            manualAmounts,
                             checked: !!item.checked,
                             updatedAt: Number(item.updatedAt) || 0,
                             sources
                         });
+                    } else {
+                        const ex = seen.get(key);
+                        ex.weekCount += weekCount;
+                        ex.manualCount += manualCount;
+                        ex.count = Math.max(1, ex.weekCount + ex.manualCount);
+                        ex.weekAmounts.push(...weekAmounts);
+                        ex.manualAmounts.push(...manualAmounts);
+                        ex.checked = ex.checked && !!item.checked;
+                        ex.updatedAt = Math.max(ex.updatedAt, Number(item.updatedAt) || 0);
+                        sources.forEach(s => { if (!ex.sources.includes(s)) ex.sources.push(s); });
                     }
                 });
                 return Array.from(seen.values());
@@ -1960,6 +2420,8 @@
             let activeTab = 'recipes';
             let selectedCategory = 'All';
             let selectedDay = 'Monday';
+            let weeklySelectedDay = getTodayName();
+            let macroCalcUnit = 'imperial';
             let activeDetailRecipeId = null;
 
             let syncStatus = getCloudToken() ? 'idle' : 'disconnected';
@@ -1991,6 +2453,7 @@
 
             function setGeminiApiKey(key) {
                 const clean = String(key || '').trim();
+                lastWorkingGeminiModel = '';
                 if (accountsStore) {
                     accountsStore.geminiApiKey = clean;
                     saveAccountsStore();
@@ -2671,67 +3134,146 @@
 
             function renderWeeklyView() {
                 const container = document.getElementById('weekly-days-stack');
+                const panel = document.getElementById('weekly-selected-day-panel');
                 if (!container) return;
+
                 const todayName = getTodayName();
+                if (!DAYS.includes(weeklySelectedDay)) weeklySelectedDay = todayName;
+
                 const jumpLabel = document.getElementById('btn-jump-today-label');
-                if (jumpLabel) jumpLabel.textContent = `Jump to Today (${todayName.slice(0, 3)})`;
+                if (jumpLabel) jumpLabel.textContent = `Today (${todayName.slice(0, 3)})`;
 
                 const recipeById = new Map((state.recipes || []).map(r => [r.id, r]));
+                const t = state.targets || { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 };
 
+                // 7-Day Compact Overview Calendar Grid
                 container.innerHTML = DAYS.map(day => {
                     const isToday = day === todayName;
+                    const isSelected = day === weeklySelectedDay;
                     const totals = getDayTotals(day);
-                    const itemsHtml = [];
 
+                    let mealCount = 0;
+                    const activeSlotDots = [];
                     MEAL_SLOTS.forEach(slot => {
-                        const slotKey = getSlotKey(slot);
-                        const ids = (state.week && state.week[day] && state.week[day][slot]) || [];
-                        ids.forEach(id => {
-                            const rec = recipeById.get(id);
-                            if (!rec) return;
-                            itemsHtml.push(`
-                                <button type="button" data-open-recipe="${escapeHtml(rec.id)}"
-                                    class="w-full text-left p-2.5 rounded-xl bg-obsidian/80 hover:bg-merlot/40 border border-bordeaux/60 flex items-center justify-between gap-2 transition slot-border-${slotKey}">
-                                    <div class="min-w-0 flex-1">
-                                        <span class="inline-block text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border mb-1 slot-badge-${slotKey}">${escapeHtml(slot)}</span>
-                                        <p class="text-xs sm:text-sm font-bold text-blush truncate">${escapeHtml(rec.title)}</p>
-                                    </div>
-                                    <div class="text-right shrink-0">
-                                        <p class="text-xs font-bold text-blush">${Number(rec.calories) || 0} kcal</p>
-                                        <p class="text-[11px] font-semibold text-rosewood">${Number(rec.protein) || 0}g P</p>
-                                    </div>
-                                </button>
-                            `);
-                        });
+                        const ids = ((state.week && state.week[day] && state.week[day][slot]) || []).filter(id => recipeById.has(id));
+                        if (ids.length > 0) {
+                            mealCount += ids.length;
+                            activeSlotDots.push(`<span class="w-2 h-2 rounded-full slot-dot-${getSlotKey(slot)}" title="${escapeHtml(slot)}"></span>`);
+                        }
                     });
 
+                    const calPct = t.calMax > 0 ? Math.min(100, Math.round((totals.calories / t.calMax) * 100)) : 0;
+                    const onTarget = totals.calories >= t.calMin && totals.calories <= t.calMax;
+                    const overTarget = totals.calories > t.calMax;
+                    const barColor = totals.calories === 0
+                        ? 'bg-bordeaux/50'
+                        : (onTarget ? 'bg-emerald-400' : (overTarget ? 'bg-rose-400' : 'bg-crimson'));
+
                     return `
-                        <div id="weekly-day-${day}" class="p-4 rounded-2xl bg-velvet border ${isToday ? 'border-rosewood/80 ring-1 ring-rosewood/40' : 'border-bordeaux/80'} shadow-card space-y-3 transition">
-                            <div class="flex items-center justify-between gap-2 flex-wrap">
-                                <button type="button" data-jump-day="${day}" class="text-left group">
-                                    <div class="flex items-center gap-2">
-                                        <h3 class="text-sm sm:text-base font-extrabold text-blush group-hover:text-rosewood transition">${day}</h3>
-                                        ${isToday ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-crimson text-blush">Today</span>' : ''}
-                                    </div>
-                                    <p class="text-xs text-mutedrose">${totals.calories.toLocaleString()} kcal · <span class="text-rosewood font-semibold">${totals.protein}g protein</span></p>
-                                </button>
-                                <div class="flex items-center gap-1.5">
-                                    <button type="button" data-open-slot-picker="${day}|Breakfast"
-                                        class="min-h-[32px] px-2.5 py-1 rounded-lg bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-blush transition">
-                                        + Meal
-                                    </button>
-                                    <button type="button" data-jump-day="${day}"
-                                        class="min-h-[32px] px-2.5 py-1 rounded-lg bg-crimson/90 hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
-                                        Edit Day
-                                    </button>
+                        <button type="button" id="weekly-day-${day}" data-weekly-select-day="${day}"
+                            class="text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-2.5 min-h-[118px] ${
+                                isSelected
+                                    ? 'bg-merlot/40 border-rosewood ring-2 ring-rosewood/50 shadow-card'
+                                    : (isToday
+                                        ? 'bg-velvet border-rosewood/60 hover:border-rosewood'
+                                        : 'bg-velvet border-bordeaux/80 hover:border-rosewood/50')
+                            }">
+                            <div class="flex items-center justify-between gap-1 w-full">
+                                <span class="text-xs sm:text-sm font-extrabold ${isSelected ? 'text-blush' : 'text-blush/90'}">${day.slice(0, 3)}</span>
+                                ${isToday
+                                    ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-crimson text-blush leading-none">Today</span>'
+                                    : `<span class="text-[10px] font-semibold text-mutedrose">${mealCount} ${mealCount === 1 ? 'meal' : 'meals'}</span>`}
+                            </div>
+
+                            <div class="space-y-1 w-full">
+                                <p class="text-xs font-extrabold text-blush leading-tight">
+                                    ${totals.calories > 0 ? `${totals.calories.toLocaleString()} <span class="text-[10px] font-normal text-mutedrose">kcal</span>` : '<span class="text-mutedrose/70 font-semibold">No meals</span>'}
+                                </p>
+                                <p class="text-[11px] font-bold text-rosewood leading-tight">
+                                    ${totals.protein > 0 ? `${totals.protein}g protein` : '—'}
+                                </p>
+                                <div class="w-full h-1.5 rounded-full bg-obsidian overflow-hidden mt-1">
+                                    <div class="h-full rounded-full transition-all ${barColor}" style="width: ${calPct}%"></div>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                                ${itemsHtml.length ? itemsHtml.join('') : `<p class="text-xs text-mutedrose/70 italic">No meals planned for ${day}.</p>`}
+
+                            <div class="flex items-center justify-between gap-1 w-full pt-0.5">
+                                <div class="flex items-center gap-1 min-h-[10px]">
+                                    ${activeSlotDots.length ? activeSlotDots.join('') : '<span class="text-[10px] text-mutedrose/50">Tap to plan</span>'}
+                                </div>
+                                ${isToday ? `<span class="text-[10px] font-semibold text-mutedrose">${mealCount}m</span>` : ''}
                             </div>
-                        </div>
+                        </button>
                     `;
                 }).join('');
+
+                // Selected Day Recipes Detail Panel
+                if (!panel) return;
+                const selDay = weeklySelectedDay;
+                const selIsToday = selDay === todayName;
+                const selTotals = getDayTotals(selDay);
+                const selOnTarget = selTotals.calories >= t.calMin && selTotals.calories <= t.calMax;
+
+                const mealsHtml = [];
+                MEAL_SLOTS.forEach(slot => {
+                    const slotKey = getSlotKey(slot);
+                    const ids = (state.week && state.week[selDay] && state.week[selDay][slot]) || [];
+                    ids.forEach((id, idx) => {
+                        const rec = recipeById.get(id);
+                        if (!rec) return;
+                        mealsHtml.push(`
+                            <div class="p-3 rounded-xl bg-obsidian/80 border border-bordeaux/70 flex items-center justify-between gap-2.5 slot-border-${slotKey}">
+                                <button type="button" data-open-recipe="${escapeHtml(rec.id)}" class="min-w-0 flex-1 text-left group">
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border mb-1 slot-badge-${slotKey}">${escapeHtml(slot)}</span>
+                                    <p class="text-xs sm:text-sm font-bold text-blush group-hover:text-rosewood transition truncate">${escapeHtml(rec.title)}</p>
+                                    <p class="text-[11px] text-mutedrose mt-0.5">${Number(rec.calories) || 0} kcal · <span class="text-rosewood font-semibold">${Number(rec.protein) || 0}g P</span> · ${escapeHtml(rec.time || '10 min')}</p>
+                                </button>
+                                <button type="button" data-weekly-remove-meal="${escapeHtml(selDay)}|${escapeHtml(slot)}|${idx}" aria-label="Remove meal"
+                                    class="w-8 h-8 rounded-lg bg-velvet hover:bg-crimson/40 border border-bordeaux text-xs text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
+                                    ✕
+                                </button>
+                            </div>
+                        `);
+                    });
+                });
+
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between gap-3 flex-wrap pb-3 border-b border-bordeaux/60">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-base sm:text-lg font-extrabold text-blush">${selDay}'s Recipes</h3>
+                                ${selIsToday ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-crimson text-blush">Today</span>' : ''}
+                                ${selTotals.calories > 0 ? `
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                                        selOnTarget
+                                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40'
+                                            : 'bg-obsidian text-mutedrose border-bordeaux'
+                                    }">
+                                        ${selTotals.calories.toLocaleString()} kcal · ${selTotals.protein}g P
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <p class="text-xs text-mutedrose mt-0.5">Tap any recipe to view ingredients &amp; instructions.</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" data-open-slot-picker="${selDay}|Breakfast"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-obsidian hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-blush transition">
+                                + Add Meal
+                            </button>
+                            <button type="button" data-jump-day="${selDay}"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
+                                Open Daily View
+                            </button>
+                        </div>
+                    </div>
+                    ${mealsHtml.length > 0
+                        ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${mealsHtml.join('')}</div>`
+                        : `<div class="text-center py-8 px-4 rounded-xl bg-obsidian/50 border border-bordeaux/50 space-y-2">
+                               <p class="text-sm font-bold text-blush">No meals scheduled for ${selDay}</p>
+                               <p class="text-xs text-mutedrose">Tap <strong>+ Add Meal</strong> above or <strong>Generate Balanced Week</strong> to fill your calendar.</p>
+                           </div>`
+                    }
+                `;
             }
 
             // ==================== BALANCED DAY & WEEK GENERATOR ====================
@@ -2900,15 +3442,17 @@
                 let addedCount = 0;
 
                 lines.forEach(raw => {
-                    const label = String(raw || '').trim();
-                    const key = normalizeGroceryKey(label);
-                    if (!key) return;
-                    delete state.deletedGroceryKeys[key];
+                    const parsed = parseIngredientForGrocery(raw);
+                    if (!parsed) return;
+                    delete state.deletedGroceryKeys[parsed.key];
 
-                    if (byKey.has(key)) {
-                        const existing = byKey.get(key);
+                    if (byKey.has(parsed.key)) {
+                        const existing = byKey.get(parsed.key);
+                        if (!Array.isArray(existing.manualAmounts)) existing.manualAmounts = [];
+                        if (!Array.isArray(existing.weekAmounts)) existing.weekAmounts = [];
                         existing.manualCount = (Number(existing.manualCount) || 0) + 1;
                         existing.count = Math.max(1, (Number(existing.weekCount) || 0) + existing.manualCount);
+                        if (parsed.amount) existing.manualAmounts.push(parsed.amount);
                         existing.checked = false;
                         existing.updatedAt = now;
                         if (sourceTitle && !existing.sources.includes(sourceTitle)) {
@@ -2917,17 +3461,19 @@
                     } else {
                         const entry = {
                             id: makeGroceryId(),
-                            key,
-                            label,
+                            key: parsed.key,
+                            label: parsed.label,
                             count: 1,
                             weekCount: 0,
                             manualCount: 1,
+                            weekAmounts: [],
+                            manualAmounts: parsed.amount ? [parsed.amount] : [],
                             checked: false,
                             updatedAt: now,
                             sources: sourceTitle ? [sourceTitle] : []
                         };
                         state.groceryItems.push(entry);
-                        byKey.set(key, entry);
+                        byKey.set(parsed.key, entry);
                     }
                     addedCount += 1;
                 });
@@ -2959,14 +3505,19 @@
                             const rec = recipeById.get(id);
                             if (!rec || !Array.isArray(rec.ingredients)) return;
                             rec.ingredients.forEach(raw => {
-                                const label = String(raw || '').trim();
-                                const key = normalizeGroceryKey(label);
-                                if (!key) return;
-                                if (!weekMap.has(key)) {
-                                    weekMap.set(key, { label, count: 1, sources: [rec.title] });
+                                const parsed = parseIngredientForGrocery(raw);
+                                if (!parsed) return;
+                                if (!weekMap.has(parsed.key)) {
+                                    weekMap.set(parsed.key, {
+                                        label: parsed.label,
+                                        count: 1,
+                                        amounts: parsed.amount ? [parsed.amount] : [],
+                                        sources: [rec.title]
+                                    });
                                 } else {
-                                    const entry = weekMap.get(key);
+                                    const entry = weekMap.get(parsed.key);
                                     entry.count += 1;
+                                    if (parsed.amount) entry.amounts.push(parsed.amount);
                                     if (!entry.sources.includes(rec.title)) entry.sources.push(rec.title);
                                 }
                             });
@@ -2982,6 +3533,8 @@
                 if (!Array.isArray(state.groceryItems)) state.groceryItems = [];
                 if (!state.deletedGroceryKeys) state.deletedGroceryKeys = {};
                 const now = Date.now();
+                // Re-normalize existing list first so any older un-simplified entries merge cleanly
+                state.groceryItems = normalizeGroceryItems(state.groceryItems);
                 const existingMap = new Map(state.groceryItems.map(item => [item.key, item]));
 
                 // Update or add weekly ingredients without double-counting
@@ -2989,7 +3542,10 @@
                     delete state.deletedGroceryKeys[key];
                     if (existingMap.has(key)) {
                         const item = existingMap.get(key);
+                        item.label = wk.label;
                         item.weekCount = wk.count;
+                        item.weekAmounts = wk.amounts;
+                        if (!Array.isArray(item.manualAmounts)) item.manualAmounts = [];
                         item.count = Math.max(1, item.weekCount + (Number(item.manualCount) || 0));
                         item.updatedAt = now;
                         wk.sources.forEach(src => {
@@ -3003,6 +3559,8 @@
                             count: wk.count,
                             weekCount: wk.count,
                             manualCount: 0,
+                            weekAmounts: wk.amounts,
+                            manualAmounts: [],
                             checked: false,
                             updatedAt: now,
                             sources: wk.sources
@@ -3016,6 +3574,7 @@
                 state.groceryItems = state.groceryItems.filter(item => {
                     if (!weekMap.has(item.key)) {
                         item.weekCount = 0;
+                        item.weekAmounts = [];
                         const manual = Number(item.manualCount) || 0;
                         if (manual <= 0) {
                             state.deletedGroceryKeys[item.key] = now;
@@ -3029,7 +3588,7 @@
 
                 saveState();
                 renderGroceriesView();
-                if (notify) showToast(`Synced ${weekMap.size} ${weekMap.size === 1 ? 'ingredient' : 'ingredients'} from your Weekly Plan!`);
+                if (notify) showToast(`Synced ${weekMap.size} simplified ${weekMap.size === 1 ? 'ingredient' : 'ingredients'} from your Weekly Plan!`);
             }
 
             function renderGroceriesView() {
@@ -3058,20 +3617,31 @@
                     return;
                 }
 
-                const sorted = [...items].sort((a, b) => Number(a.checked) - Number(b.checked));
+                const sorted = [...items].sort((a, b) => {
+                    const chk = Number(a.checked) - Number(b.checked);
+                    if (chk !== 0) return chk;
+                    return (a.label || '').localeCompare(b.label || '');
+                });
                 container.innerHTML = sorted.map(item => {
-                    const sourcesText = (item.sources || []).slice(0, 2).join(', ');
+                    const amountBadge = formatGroceryAmountBadge(item);
+                    const usesLabel = item.count > 1 ? `Used ${item.count}×` : '';
+                    const sourcesList = (item.sources || []).slice(0, 2).join(', ');
+                    const extraSources = (item.sources || []).length > 2 ? ` +${item.sources.length - 2} more` : '';
+                    const metaText = [usesLabel, sourcesList ? `${sourcesList}${extraSources}` : ''].filter(Boolean).join(' · ');
+
                     return `
                         <div class="p-3 rounded-xl bg-velvet border ${item.checked ? 'border-bordeaux/40 opacity-65' : 'border-bordeaux/80'} flex items-start justify-between gap-2.5 transition">
                             <label class="flex items-start gap-3 flex-1 min-w-0 cursor-pointer">
                                 <input type="checkbox" data-toggle-grocery-id="${escapeHtml(item.id)}" ${item.checked ? 'checked' : ''}
                                     class="mt-0.5 w-4 h-4 rounded border-bordeaux bg-obsidian text-crimson shrink-0 cursor-pointer" />
                                 <span class="min-w-0 flex-1">
-                                    <span class="block text-sm font-semibold break-words ${item.checked ? 'line-through text-mutedrose' : 'text-blush'}">
-                                        ${escapeHtml(item.label)}
-                                        ${item.count > 1 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded-md bg-merlot/70 text-[10px] font-extrabold text-blush align-middle">×${item.count}</span>` : ''}
+                                    <span class="flex items-center gap-2 flex-wrap">
+                                        <span class="text-sm font-bold break-words ${item.checked ? 'line-through text-mutedrose' : 'text-blush'}">
+                                            ${escapeHtml(item.label)}
+                                        </span>
+                                        ${amountBadge ? `<span class="px-2 py-0.5 rounded-md bg-merlot/70 border border-rosewood/30 text-[11px] font-extrabold text-blush shrink-0">${escapeHtml(amountBadge)}</span>` : ''}
                                     </span>
-                                    ${sourcesText ? `<span class="block text-[11px] text-mutedrose/85 break-words mt-0.5">${escapeHtml(sourcesText)}</span>` : ''}
+                                    ${metaText ? `<span class="block text-[11px] text-mutedrose/85 break-words mt-0.5">${escapeHtml(metaText)}</span>` : ''}
                                 </span>
                             </label>
                             <button type="button" data-delete-grocery-id="${escapeHtml(item.id)}" aria-label="Remove item"
@@ -3121,6 +3691,59 @@
                 document.getElementById('modal-recipe-detail').classList.remove('hidden');
             }
 
+            function updateRecipeFormIngredientsCount() {
+                const listEl = document.getElementById('recipe-form-ingredients-list');
+                const badge = document.getElementById('recipe-form-ingredients-count');
+                if (!listEl || !badge) return;
+                const filled = Array.from(listEl.querySelectorAll('[data-ingredient-input]'))
+                    .filter(inp => inp.value.trim().length > 0).length;
+                badge.textContent = String(filled);
+            }
+
+            function appendRecipeIngredientRow(value = '', focusNew = false) {
+                const listEl = document.getElementById('recipe-form-ingredients-list');
+                if (!listEl) return null;
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                row.innerHTML = `
+                    <span class="w-1.5 h-1.5 rounded-full bg-rosewood/80 shrink-0"></span>
+                    <input type="text" data-ingredient-input placeholder="e.g., 2 slices protein bread"
+                        class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl bg-obsidian border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush placeholder-mutedrose/50" />
+                    <button type="button" data-remove-ingredient-row aria-label="Remove ingredient"
+                        class="w-8 h-8 rounded-lg bg-obsidian/80 hover:bg-crimson/40 border border-bordeaux text-xs text-mutedrose hover:text-blush flex items-center justify-center shrink-0 transition">
+                        ✕
+                    </button>
+                `;
+                const inp = row.querySelector('[data-ingredient-input]');
+                inp.value = String(value || '');
+                listEl.appendChild(row);
+                updateRecipeFormIngredientsCount();
+                if (focusNew) inp.focus();
+                return inp;
+            }
+
+            function setRecipeFormIngredients(items) {
+                const listEl = document.getElementById('recipe-form-ingredients-list');
+                if (!listEl) return;
+                listEl.innerHTML = '';
+                const clean = Array.isArray(items) ? items.map(s => String(s || '').trim()).filter(Boolean) : [];
+                if (clean.length === 0) {
+                    appendRecipeIngredientRow('');
+                    appendRecipeIngredientRow('');
+                } else {
+                    clean.forEach(item => appendRecipeIngredientRow(item));
+                }
+                updateRecipeFormIngredientsCount();
+            }
+
+            function getRecipeFormIngredients() {
+                const listEl = document.getElementById('recipe-form-ingredients-list');
+                if (!listEl) return [];
+                return Array.from(listEl.querySelectorAll('[data-ingredient-input]'))
+                    .map(inp => inp.value.trim())
+                    .filter(Boolean);
+            }
+
             function openRecipeForm(recipeId = null, prefill = null) {
                 const form = document.getElementById('form-recipe');
                 form.reset();
@@ -3144,7 +3767,7 @@
                     document.getElementById('recipe-form-calories').value = Number(rec.calories) || 0;
                     document.getElementById('recipe-form-protein').value = Number(rec.protein) || 0;
                     document.getElementById('recipe-form-time').value = rec.time || '10 min';
-                    document.getElementById('recipe-form-ingredients').value = (rec.ingredients || []).join('\n');
+                    setRecipeFormIngredients(rec.ingredients || []);
                     document.getElementById('recipe-form-instructions').value = (rec.instructions || []).join('\n');
                 } else if (prefill && typeof prefill === 'object') {
                     heading.textContent = 'Review AI Recipe';
@@ -3154,7 +3777,7 @@
                     document.getElementById('recipe-form-calories').value = Math.max(0, Math.round(Number(prefill.calories) || 0));
                     document.getElementById('recipe-form-protein').value = Math.max(0, Math.round(Number(prefill.protein) || 0));
                     document.getElementById('recipe-form-time').value = prefill.time || '15 min';
-                    document.getElementById('recipe-form-ingredients').value = (prefill.ingredients || []).join('\n');
+                    setRecipeFormIngredients(prefill.ingredients || []);
                     document.getElementById('recipe-form-instructions').value = (prefill.instructions || []).join('\n');
                     if (aiBanner) {
                         if (aiNoteEl) {
@@ -3174,6 +3797,7 @@
                 } else {
                     heading.textContent = 'Add New Recipe';
                     document.getElementById('recipe-form-id').value = '';
+                    setRecipeFormIngredients([]);
                 }
                 document.getElementById('modal-recipe-form').classList.remove('hidden');
             }
@@ -3375,77 +3999,186 @@
                         'Include a concise 1-sentence macroNote explaining whether macros came from the source or were estimated per serving.'
                     ].join(' ');
 
-                    const userPromptParts = [];
-                    if (rawInput) {
-                        userPromptParts.push(`User input:\n${rawInput}`);
-                    } else {
-                        userPromptParts.push('Extract the recipe from the attached photo/screenshot and calculate accurate per-serving calories and protein.');
-                    }
-                    if (useSearch) {
-                        userPromptParts.push(
-                            'If a URL or named online recipe is included, use Google Search to find the accurate ingredients, steps, and nutrition info. Return ONLY a raw valid JSON object (no markdown fences or extra text) with exact keys: {"title": string, "category": "Breakfast"|"Coffee & Shakes"|"Lunch"|"Dinner"|"Snacks", "calories": integer, "protein": integer, "time": string, "ingredients": string[], "instructions": string[], "macroNote": string}.'
-                        );
+                    const apiKey = getGeminiApiKey() || '';
+                    if (!apiKey) {
+                        throw new Error('Add your Gemini API key in Settings first.');
                     }
 
-                    const parts = [{ text: userPromptParts.join('\n\n') }];
-                    if (aiImportImage) {
-                        parts.push({
-                            inlineData: {
-                                mimeType: aiImportImage.mimeType,
-                                data: aiImportImage.data
+                    const JSON_FORMAT_INSTRUCTION =
+                        'Return ONLY a raw valid JSON object (no markdown fences or extra text) with exact keys: {"title": string, "category": "Breakfast"|"Coffee & Shakes"|"Lunch"|"Dinner"|"Snacks", "calories": integer, "protein": integer, "time": string, "ingredients": string[], "instructions": string[], "macroNote": string}.';
+
+                    const buildPayload = (withSearch, plainMode = false) => {
+                        const promptParts = [];
+                        if (plainMode) {
+                            promptParts.push(systemPrompt);
+                        }
+                        if (rawInput) {
+                            promptParts.push(`User input:\n${rawInput}`);
+                        } else {
+                            promptParts.push('Extract the recipe from the attached photo/screenshot and calculate accurate per-serving calories and protein.');
+                        }
+                        if (withSearch && !plainMode) {
+                            promptParts.push(
+                                `If a URL or named online recipe is included, use Google Search to find the accurate ingredients, steps, and nutrition info. ${JSON_FORMAT_INSTRUCTION}`
+                            );
+                        } else if (plainMode) {
+                            promptParts.push(JSON_FORMAT_INSTRUCTION);
+                        }
+
+                        const reqParts = [{ text: promptParts.join('\n\n') }];
+                        if (aiImportImage) {
+                            reqParts.push({
+                                inlineData: {
+                                    mimeType: aiImportImage.mimeType,
+                                    data: aiImportImage.data
+                                }
+                            });
+                        }
+
+                        if (plainMode) {
+                            return {
+                                contents: [{ role: 'user', parts: reqParts }]
+                            };
+                        }
+
+                        const reqPayload = {
+                            contents: [{ role: 'user', parts: reqParts }],
+                            systemInstruction: {
+                                parts: [{ text: systemPrompt }]
                             }
-                        });
-                    }
+                        };
+                        if (withSearch) {
+                            reqPayload.tools = [{ google_search: {} }];
+                        } else {
+                            reqPayload.generationConfig = {
+                                responseMimeType: 'application/json',
+                                responseSchema: {
+                                    type: 'OBJECT',
+                                    properties: {
+                                        title: { type: 'STRING' },
+                                        category: { type: 'STRING', enum: ['Breakfast', 'Coffee & Shakes', 'Lunch', 'Dinner', 'Snacks'] },
+                                        calories: { type: 'INTEGER' },
+                                        protein: { type: 'INTEGER' },
+                                        time: { type: 'STRING' },
+                                        ingredients: { type: 'ARRAY', items: { type: 'STRING' } },
+                                        instructions: { type: 'ARRAY', items: { type: 'STRING' } },
+                                        macroNote: { type: 'STRING' }
+                                    },
+                                    required: ['title', 'category', 'calories', 'protein', 'time', 'ingredients', 'instructions']
+                                }
+                            };
+                        }
+                        return reqPayload;
+                    };
 
-                    const payload = {
-                        contents: [{ role: 'user', parts }],
-                        systemInstruction: {
-                            parts: [{ text: systemPrompt }]
+                    const discoverAvailableModels = async () => {
+                        try {
+                            const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+                            const res = await fetch(listUrl);
+                            if (!res.ok) return [];
+                            const data = await res.json().catch(() => ({}));
+                            const models = Array.isArray(data.models) ? data.models : [];
+                            const candidates = models
+                                .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                                .map(m => String(m.name || '').replace(/^models\//, '').trim())
+                                .filter(name => {
+                                    if (!name) return false;
+                                    const lc = name.toLowerCase();
+                                    // Exclude deprecated 1.0/1.5/2.0 models and non-recipe specialized models
+                                    if (/gemini-(1\.0|1\.5|2\.0|pro\b)/.test(lc)) return false;
+                                    if (/(embedding|imagen|veo|lyria|tts|audio|live|aqa|robotics|computer-use|image|deep-research|decision|transcribe|translate|genie)/.test(lc)) return false;
+                                    return /(flash|hydrogen|gemma-3)/.test(lc);
+                                });
+
+                            const rank = (name) => {
+                                const lc = name.toLowerCase();
+                                if (lc.includes('flash-lite')) return 1;
+                                if (lc.includes('flash') || lc.includes('hydrogen')) return 2;
+                                if (lc.includes('gemma-3-27b')) return 3;
+                                if (lc.includes('gemma-3-12b')) return 4;
+                                if (lc.includes('gemma-3')) return 5;
+                                return 6;
+                            };
+                            return candidates.sort((a, b) => rank(a) - rank(b));
+                        } catch (_) {
+                            return [];
                         }
                     };
 
-                    if (useSearch) {
-                        payload.tools = [{ google_search: {} }];
-                    } else {
-                        payload.generationConfig = {
-                            responseMimeType: 'application/json',
-                            responseSchema: {
-                                type: 'OBJECT',
-                                properties: {
-                                    title: { type: 'STRING' },
-                                    category: { type: 'STRING', enum: ['Breakfast', 'Coffee & Shakes', 'Lunch', 'Dinner', 'Snacks'] },
-                                    calories: { type: 'INTEGER' },
-                                    protein: { type: 'INTEGER' },
-                                    time: { type: 'STRING' },
-                                    ingredients: { type: 'ARRAY', items: { type: 'STRING' } },
-                                    instructions: { type: 'ARRAY', items: { type: 'STRING' } },
-                                    macroNote: { type: 'STRING' }
-                                },
-                                required: ['title', 'category', 'calories', 'protein', 'time', 'ingredients', 'instructions']
+                    const tryModels = async (modelList, withSearch, errorLog) => {
+                        for (const modelName of modelList) {
+                            const isGemma = /^gemma/i.test(modelName);
+                            const usePlain = isGemma;
+                            const reqPayload = buildPayload(usePlain ? false : withSearch, usePlain);
+                            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                            const res = await fetch(apiUrl, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(reqPayload)
+                            });
+                            const data = await res.json().catch(() => ({}));
+                            if (res.ok) {
+                                lastWorkingGeminiModel = modelName;
+                                return data;
                             }
-                        };
+
+                            const errMsg = data && data.error && data.error.message ? data.error.message : `HTTP ${res.status}`;
+                            errorLog.push({ model: modelName, status: res.status, message: errMsg });
+
+                            if (res.status === 401 || (res.status === 400 && /api key|key_invalid/i.test(errMsg))) {
+                                throw new Error(`Gemini rejected your API key (${errMsg}). Update it in Settings.`);
+                            }
+
+                            // If a Gemini model rejected responseSchema/tools with 400, retry once in plain JSON mode
+                            if (res.status === 400 && !usePlain) {
+                                const retryRes = await fetch(apiUrl, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify(buildPayload(false, true))
+                                });
+                                const retryData = await retryRes.json().catch(() => ({}));
+                                if (retryRes.ok) {
+                                    lastWorkingGeminiModel = modelName;
+                                    return retryData;
+                                }
+                            }
+                        }
+                        return null;
+                    };
+
+                    const errorLog = [];
+                    const initialList = lastWorkingGeminiModel
+                        ? [lastWorkingGeminiModel, ...GEMINI_MODELS.filter(m => m !== lastWorkingGeminiModel)]
+                        : [...GEMINI_MODELS];
+
+                    let result = await tryModels(initialList, useSearch, errorLog);
+
+                    // If Google Search grounding failed on Free Tier, retry standard Gemini models without Search
+                    if (!result && useSearch) {
+                        result = await tryModels(initialList, false, errorLog);
                     }
 
-                    const apiKey = getGeminiApiKey() || '';
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-                    const res = await fetchWithBackoff(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    const result = await res.json().catch(() => ({}));
-                    if (!res.ok) {
-                        const apiErrMsg = result && result.error && result.error.message ? result.error.message : '';
-                        if (res.status === 400 || res.status === 401 || res.status === 403) {
-                            throw new Error(
-                                apiKey
-                                    ? `Gemini rejected your API key (${apiErrMsg || res.status}). Update it in Settings.`
-                                    : 'To use AI Import, add your free Google AI Studio API key in Settings.'
-                            );
+                    // If static models all hit 404/429, auto-discover every active Flash / Gemma 3 model on this key
+                    if (!result) {
+                        setAiImportStatus('Checking available free models on your API key...', 'loading');
+                        const discovered = await discoverAvailableModels();
+                        const untried = discovered.filter(m => !initialList.includes(m));
+                        if (untried.length > 0) {
+                            result = await tryModels(untried, false, errorLog);
                         }
-                        throw new Error(apiErrMsg || `Gemini returned error ${res.status}`);
+                    }
+
+                    if (!result) {
+                        const meaningful = errorLog.find(e => e.status !== 404) || errorLog[errorLog.length - 1];
+                        const status = meaningful ? meaningful.status : 0;
+                        const detail = meaningful ? `${meaningful.model} (${meaningful.status}): ${meaningful.message}` : 'No available models responded.';
+                        if (status === 429 && /limit:\s*0/i.test(meaningful.message)) {
+                            throw new Error(`Your Google AI Studio key currently has 0 Free Tier quota (${detail}). Check aistudio.google.com/rate-limit or link billing in AI Studio.`);
+                        }
+                        if (status === 429) {
+                            throw new Error(`Rate limit reached (${detail}). Wait a minute and try again.`);
+                        }
+                        throw new Error(`AI Import failed — ${detail}`);
                     }
 
                     const candidate = result && result.candidates && result.candidates[0];
@@ -3483,9 +4216,36 @@
 
             let pickerFixedRecipeId = null;
 
+            function renderPickerDayButtons(activeDay) {
+                const grid = document.getElementById('picker-day-buttons');
+                const hiddenInput = document.getElementById('picker-day-select');
+                const labelEl = document.getElementById('picker-day-label');
+                const safeDay = DAYS.includes(activeDay) ? activeDay : selectedDay;
+                if (hiddenInput) hiddenInput.value = safeDay;
+                if (labelEl) labelEl.textContent = safeDay;
+                if (!grid) return;
+
+                const todayName = getTodayName();
+                grid.innerHTML = DAYS.map(day => {
+                    const isSelected = day === safeDay;
+                    const isToday = day === todayName;
+                    return `
+                        <button type="button" data-picker-day="${day}"
+                            class="min-h-[42px] px-1 py-1.5 rounded-xl border text-center flex flex-col items-center justify-center gap-0.5 transition ${
+                                isSelected
+                                    ? 'bg-crimson text-blush border-rosewood/80 shadow-card font-extrabold'
+                                    : 'bg-obsidian hover:bg-merlot/60 text-mutedrose hover:text-blush border-bordeaux font-semibold'
+                            }">
+                            <span class="text-[11px] leading-none">${day.slice(0, 3)}</span>
+                            <span class="w-1 h-1 rounded-full ${isToday ? (isSelected ? 'bg-blush' : 'bg-rosewood') : 'bg-transparent'}"></span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
             function openPlanPicker({ day = selectedDay, slot = 'Breakfast', recipeId = null } = {}) {
                 pickerFixedRecipeId = recipeId;
-                document.getElementById('picker-day-select').value = DAYS.includes(day) ? day : selectedDay;
+                renderPickerDayButtons(DAYS.includes(day) ? day : selectedDay);
                 document.getElementById('picker-slot-select').value = MEAL_SLOTS.includes(slot) ? slot : 'Breakfast';
                 document.getElementById('picker-search').value = '';
 
@@ -3513,7 +4273,7 @@
                     container.innerHTML = `
                         <button type="button" data-confirm-pick="${escapeHtml(rec.id)}"
                             class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-sm font-bold text-blush transition">
-                            Add "${escapeHtml(rec.title)}" to Selected Slot
+                            Add to selected slot
                         </button>
                     `;
                     return;
@@ -3539,7 +4299,7 @@
                                 <p class="text-xs sm:text-sm font-bold text-blush truncate">${escapeHtml(rec.title)}</p>
                                 <p class="text-[11px] text-mutedrose">${escapeHtml(rec.category)} · ${Number(rec.calories) || 0} kcal · <span class="text-rosewood font-semibold">${Number(rec.protein) || 0}g P</span></p>
                             </div>
-                            <span class="px-2 py-1 rounded-lg bg-crimson text-[11px] font-bold text-blush shrink-0">Add</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-crimson text-[11px] font-bold text-blush shrink-0">Add to selected slot</span>
                         </button>
                     `;
                 }).join('');
@@ -4647,6 +5407,41 @@
                 document.getElementById('btn-dismiss-ai-banner').addEventListener('click', () => {
                     document.getElementById('recipe-form-ai-banner').classList.add('hidden');
                 });
+                document.getElementById('btn-add-ingredient-row').addEventListener('click', () => {
+                    appendRecipeIngredientRow('', true);
+                });
+                const recipeIngredientsListEl = document.getElementById('recipe-form-ingredients-list');
+                recipeIngredientsListEl.addEventListener('click', e => {
+                    const remBtn = e.target.closest('[data-remove-ingredient-row]');
+                    if (!remBtn) return;
+                    const row = remBtn.parentElement;
+                    if (row) row.remove();
+                    if (recipeIngredientsListEl.querySelectorAll('[data-ingredient-input]').length === 0) {
+                        appendRecipeIngredientRow('', true);
+                    }
+                    updateRecipeFormIngredientsCount();
+                });
+                recipeIngredientsListEl.addEventListener('input', () => {
+                    updateRecipeFormIngredientsCount();
+                });
+                recipeIngredientsListEl.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' && e.target.matches('[data-ingredient-input]')) {
+                        e.preventDefault();
+                        appendRecipeIngredientRow('', true);
+                    }
+                });
+                recipeIngredientsListEl.addEventListener('paste', e => {
+                    if (!e.target.matches('[data-ingredient-input]')) return;
+                    const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+                    if (!pasted.includes('\n')) return;
+                    const lines = pasted.split(/\r?\n/).map(s => s.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
+                    if (lines.length <= 1) return;
+                    e.preventDefault();
+                    e.target.value = lines[0];
+                    lines.slice(1).forEach(line => appendRecipeIngredientRow(line, false));
+                    updateRecipeFormIngredientsCount();
+                });
+
                 document.getElementById('form-recipe').addEventListener('submit', e => {
                     e.preventDefault();
                     const editId = document.getElementById('recipe-form-id').value.trim();
@@ -4655,8 +5450,7 @@
                     const calories = Math.max(0, Number(document.getElementById('recipe-form-calories').value) || 0);
                     const protein = Math.max(0, Number(document.getElementById('recipe-form-protein').value) || 0);
                     const time = document.getElementById('recipe-form-time').value.trim() || '10 min';
-                    const ingredients = document.getElementById('recipe-form-ingredients').value
-                        .split('\n').map(s => s.trim()).filter(Boolean);
+                    const ingredients = getRecipeFormIngredients();
                     const instructions = document.getElementById('recipe-form-instructions').value
                         .split('\n').map(s => s.trim()).filter(Boolean);
 
@@ -4788,6 +5582,14 @@
 
                 // Weekly View events
                 document.getElementById('weekly-days-stack').addEventListener('click', e => {
+                    const dayBtn = e.target.closest('[data-weekly-select-day]');
+                    if (dayBtn) {
+                        weeklySelectedDay = dayBtn.dataset.weeklySelectDay;
+                        renderWeeklyView();
+                    }
+                });
+
+                document.getElementById('weekly-selected-day-panel').addEventListener('click', e => {
                     const jumpBtn = e.target.closest('[data-jump-day]');
                     if (jumpBtn) {
                         selectedDay = jumpBtn.dataset.jumpDay;
@@ -4798,6 +5600,19 @@
                     if (addBtn) {
                         const [day, slot] = addBtn.dataset.openSlotPicker.split('|');
                         openPlanPicker({ day, slot });
+                        return;
+                    }
+                    const remBtn = e.target.closest('[data-weekly-remove-meal]');
+                    if (remBtn) {
+                        const [day, slot, idxStr] = remBtn.dataset.weeklyRemoveMeal.split('|');
+                        const idx = Number(idxStr);
+                        if (state.week[day] && Array.isArray(state.week[day][slot])) {
+                            state.week[day][slot].splice(idx, 1);
+                            if (!state.weekUpdatedAt) state.weekUpdatedAt = buildEmptyWeekTimestamps(0);
+                            state.weekUpdatedAt[day] = Date.now();
+                            saveState();
+                            renderWeeklyView();
+                        }
                         return;
                     }
                     const card = e.target.closest('[data-open-recipe]');
@@ -4815,20 +5630,23 @@
                 });
 
                 document.getElementById('btn-jump-today').addEventListener('click', () => {
-                    const todayName = getTodayName();
-                    const card = document.getElementById(`weekly-day-${todayName}`);
-                    if (!card) return;
-                    const header = document.querySelector('header');
-                    const headerOffset = header ? header.getBoundingClientRect().height + 14 : 140;
-                    const top = card.getBoundingClientRect().top + window.scrollY - headerOffset;
-                    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-                    card.classList.add('ring-2', 'ring-crimson');
-                    setTimeout(() => card.classList.remove('ring-2', 'ring-crimson'), 1400);
+                    weeklySelectedDay = getTodayName();
+                    renderWeeklyView();
+                    const panel = document.getElementById('weekly-selected-day-panel');
+                    if (panel) {
+                        panel.classList.add('ring-2', 'ring-crimson');
+                        setTimeout(() => panel.classList.remove('ring-2', 'ring-crimson'), 900);
+                    }
                 });
 
                 // Plan Picker Modal
                 document.getElementById('btn-close-picker').addEventListener('click', () => {
                     document.getElementById('modal-plan-picker').classList.add('hidden');
+                });
+                document.getElementById('picker-day-buttons').addEventListener('click', e => {
+                    const dayBtn = e.target.closest('[data-picker-day]');
+                    if (!dayBtn) return;
+                    renderPickerDayButtons(dayBtn.dataset.pickerDay);
                 });
                 document.getElementById('picker-search').addEventListener('input', renderPickerList);
                 document.getElementById('picker-recipe-list').addEventListener('click', e => {
@@ -4843,7 +5661,10 @@
                     saveState();
                     document.getElementById('modal-plan-picker').classList.add('hidden');
                     if (activeTab === 'daily') renderDailyView();
-                    if (activeTab === 'weekly') renderWeeklyView();
+                    if (activeTab === 'weekly') {
+                        weeklySelectedDay = day;
+                        renderWeeklyView();
+                    }
                     showToast(`Added to ${day} (${slot})`);
                 });
 
@@ -4936,9 +5757,10 @@
                 });
 
                 document.getElementById('btn-copy-groceries').addEventListener('click', () => {
-                    const lines = (state.groceryItems || []).map(i =>
-                        `${i.checked ? '[x]' : '[ ]'} ${i.label}${i.count > 1 ? ` (x${i.count})` : ''}`
-                    );
+                    const lines = (state.groceryItems || []).map(i => {
+                        const amt = formatGroceryAmountBadge(i);
+                        return `${i.checked ? '[x]' : '[ ]'} ${i.label}${amt ? ` — ${amt}` : ''}`;
+                    });
                     if (!lines.length) {
                         showToast('Grocery list is empty');
                         return;
@@ -4948,12 +5770,14 @@
                     }
                 });
 
-                // Macro Targets Modal
+                // Macro Targets Modal & Calculator
                 document.getElementById('btn-open-targets').addEventListener('click', () => {
                     document.getElementById('target-cal-min').value = state.targets.calMin;
                     document.getElementById('target-cal-max').value = state.targets.calMax;
                     document.getElementById('target-prot-min').value = state.targets.protMin;
                     document.getElementById('target-prot-max').value = state.targets.protMax;
+                    const resBox = document.getElementById('macro-calc-result');
+                    if (resBox) resBox.classList.add('hidden');
                     document.getElementById('modal-targets').classList.remove('hidden');
                 });
                 document.getElementById('btn-close-targets').addEventListener('click', () => {
@@ -4962,6 +5786,124 @@
                 document.getElementById('btn-cancel-targets').addEventListener('click', () => {
                     document.getElementById('modal-targets').classList.add('hidden');
                 });
+                document.getElementById('btn-toggle-macro-calc').addEventListener('click', () => {
+                    const section = document.getElementById('macro-calc-section');
+                    const chevron = document.getElementById('macro-calc-chevron');
+                    if (!section) return;
+                    const willShow = section.classList.contains('hidden');
+                    section.classList.toggle('hidden', !willShow);
+                    if (chevron) chevron.textContent = willShow ? 'Hide' : 'Show';
+                    if (willShow) {
+                        setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+                    }
+                });
+                document.getElementById('macro-calc-section').addEventListener('click', e => {
+                    const unitBtn = e.target.closest('[data-calc-unit]');
+                    if (!unitBtn) return;
+                    const nextUnit = unitBtn.dataset.calcUnit;
+                    if (nextUnit === macroCalcUnit) return;
+
+                    // Convert existing values cleanly when switching units
+                    if (nextUnit === 'metric') {
+                        const ft = Number(document.getElementById('calc-height-ft').value) || 0;
+                        const inc = Number(document.getElementById('calc-height-in').value) || 0;
+                        const lbs = Number(document.getElementById('calc-weight-lbs').value) || 0;
+                        if (ft > 0) document.getElementById('calc-height-cm').value = Math.round((ft * 12 + inc) * 2.54);
+                        if (lbs > 0) document.getElementById('calc-weight-kg').value = Math.round(lbs * 0.45359237);
+                    } else {
+                        const cm = Number(document.getElementById('calc-height-cm').value) || 0;
+                        const kg = Number(document.getElementById('calc-weight-kg').value) || 0;
+                        if (cm > 0) {
+                            const totalIn = Math.round(cm / 2.54);
+                            document.getElementById('calc-height-ft').value = Math.floor(totalIn / 12);
+                            document.getElementById('calc-height-in').value = totalIn % 12;
+                        }
+                        if (kg > 0) document.getElementById('calc-weight-lbs').value = Math.round(kg * 2.20462262);
+                    }
+
+                    macroCalcUnit = nextUnit;
+                    document.getElementById('calc-imperial-fields').classList.toggle('hidden', macroCalcUnit !== 'imperial');
+                    document.getElementById('calc-metric-fields').classList.toggle('hidden', macroCalcUnit !== 'metric');
+                    document.querySelectorAll('[data-calc-unit]').forEach(btn => {
+                        const active = btn.dataset.calcUnit === macroCalcUnit;
+                        btn.classList.toggle('bg-crimson', active);
+                        btn.classList.toggle('text-blush', active);
+                        btn.classList.toggle('text-mutedrose', !active);
+                    });
+                });
+                document.getElementById('calc-deficit').addEventListener('change', e => {
+                    const isCustom = e.target.value === 'custom';
+                    document.getElementById('calc-custom-deficit-wrap').classList.toggle('hidden', !isCustom);
+                });
+                document.getElementById('btn-run-macro-calc').addEventListener('click', () => {
+                    const sex = document.getElementById('calc-sex').value;
+                    const age = Number(document.getElementById('calc-age').value);
+                    const activity = Number(document.getElementById('calc-activity').value) || 1.375;
+
+                    let heightCm = 0;
+                    let weightKg = 0;
+                    if (macroCalcUnit === 'imperial') {
+                        const ft = Number(document.getElementById('calc-height-ft').value) || 0;
+                        const inc = Number(document.getElementById('calc-height-in').value) || 0;
+                        const lbs = Number(document.getElementById('calc-weight-lbs').value) || 0;
+                        heightCm = (ft * 12 + inc) * 2.54;
+                        weightKg = lbs * 0.45359237;
+                    } else {
+                        heightCm = Number(document.getElementById('calc-height-cm').value) || 0;
+                        weightKg = Number(document.getElementById('calc-weight-kg').value) || 0;
+                    }
+
+                    if (!age || age < 14 || age > 100 || heightCm < 90 || heightCm > 250 || weightKg < 30 || weightKg > 300) {
+                        showToast('Please enter valid age, height, and weight');
+                        return;
+                    }
+
+                    const bmr = (10 * weightKg) + (6.25 * heightCm) - (5 * age) + (sex === 'male' ? 5 : -161);
+                    const maintenance = Math.round((bmr * activity) / 10) * 10;
+
+                    const deficitSelect = document.getElementById('calc-deficit').value;
+                    let delta = 0;
+                    let goalLabel = 'Maintenance';
+                    if (deficitSelect === 'custom') {
+                        const customVal = Math.max(0, Math.min(1500, Number(document.getElementById('calc-custom-deficit').value) || 0));
+                        delta = -customVal;
+                        goalLabel = customVal > 0 ? `-${customVal} kcal deficit` : 'Maintenance';
+                    } else {
+                        delta = Number(deficitSelect) || 0;
+                        if (delta < 0) goalLabel = `${delta} kcal deficit`;
+                        else if (delta > 0) goalLabel = `+${delta} kcal surplus`;
+                    }
+
+                    const rawTarget = Math.round((maintenance + delta) / 10) * 10;
+                    const floored = rawTarget < 1200;
+                    const targetCenter = Math.max(1200, rawTarget);
+                    const calMin = Math.max(1200, targetCenter - 50);
+                    const calMax = Math.max(calMin + 100, targetCenter + 50);
+
+                    const weightLbs = weightKg * 2.20462262;
+                    const maxReasonableProt = Math.round((calMax * 0.42) / 4 / 5) * 5;
+                    const rawProtMin = Math.max(50, Math.round((weightLbs * 0.7) / 5) * 5);
+                    const rawProtMax = Math.max(rawProtMin + 15, Math.round((weightLbs * 0.88) / 5) * 5);
+                    const protMax = Math.max(65, Math.min(rawProtMax, Math.max(85, maxReasonableProt)));
+                    const protMin = Math.max(50, Math.min(rawProtMin, protMax - 15));
+
+                    document.getElementById('target-cal-min').value = calMin;
+                    document.getElementById('target-cal-max').value = calMax;
+                    document.getElementById('target-prot-min').value = protMin;
+                    document.getElementById('target-prot-max').value = protMax;
+
+                    const resBox = document.getElementById('macro-calc-result');
+                    if (resBox) {
+                        resBox.innerHTML = `
+                            <p class="font-bold text-blush">Estimated Maintenance: <span class="text-rosewood">~${maintenance.toLocaleString()} kcal/day</span></p>
+                            <p class="text-mutedrose">Applied <strong class="text-blush">${escapeHtml(goalLabel)}</strong> → filled <strong class="text-blush">${calMin.toLocaleString()}–${calMax.toLocaleString()} kcal</strong> &amp; <strong class="text-rosewood">${protMin}–${protMax}g protein</strong> above.</p>
+                            ${floored ? '<p class="text-[11px] text-amber-300">Calorie target was kept at a 1,200 kcal floor for safety.</p>' : ''}
+                        `;
+                        resBox.classList.remove('hidden');
+                    }
+                    showToast('Targets filled — tap Save Targets to apply!');
+                });
+
                 document.getElementById('form-targets').addEventListener('submit', e => {
                     e.preventDefault();
                     state.targets = {
@@ -4975,6 +5917,7 @@
                     saveState(false, true);
                     renderHeaderTargets();
                     if (activeTab === 'daily') renderDailyView();
+                    if (activeTab === 'weekly') renderWeeklyView();
                     document.getElementById('modal-targets').classList.add('hidden');
                     showToast('Macro targets updated!');
                 });
