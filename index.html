@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.23" />
+    <meta name="app-version" content="2026.12.04.24" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -1143,7 +1143,7 @@
                 <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</span>
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.23</span>
+                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.24</span>
                         <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
@@ -1182,18 +1182,77 @@
             <!-- Account Card -->
             <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-bordeaux/80 space-y-2.5">
                 <!-- Signed-In View -->
-                <div id="cloud-connected-view" class="hidden space-y-1.5">
-                    <div class="flex items-center justify-between gap-3">
+                <div id="cloud-connected-view" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between gap-2.5">
                         <div class="min-w-0">
                             <p class="text-[11px] text-mutedrose">Signed in as</p>
-                            <p id="cloud-status-heading" class="text-sm font-extrabold text-blush truncate">@user</p>
+                            <p id="cloud-status-heading" class="text-sm font-extrabold text-blush truncate">user</p>
                         </div>
-                        <button id="btn-sign-out" type="button"
-                            class="min-h-[34px] px-3.5 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-rosewood hover:text-blush transition shrink-0">
-                            Sign Out
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button id="btn-edit-account-profile" type="button"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-blush transition">
+                                Edit
+                            </button>
+                            <button id="btn-sign-out" type="button"
+                                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-velvet hover:bg-merlot/70 border border-bordeaux text-xs font-bold text-rosewood hover:text-blush transition">
+                                Sign Out
+                            </button>
+                        </div>
                     </div>
                     <p id="cloud-status-detail" class="hidden text-xs font-semibold text-rose-400 leading-snug"></p>
+
+                    <!-- Edit Account Panel (Change Username / Password) -->
+                    <form id="form-edit-account-profile" class="hidden pt-2.5 border-t border-bordeaux/60 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">Edit Account</span>
+                            <button id="btn-cancel-edit-account-profile" type="button" class="text-xs text-mutedrose hover:text-blush">✕</button>
+                        </div>
+                        <div>
+                            <label for="edit-account-username" class="block text-[11px] font-semibold text-mutedrose mb-1">Username</label>
+                            <input id="edit-account-username" type="text" required minlength="3" maxlength="24" autocapitalize="none" spellcheck="false"
+                                placeholder="Username"
+                                class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label for="edit-account-new-pw" class="block text-[11px] font-semibold text-mutedrose mb-1">New Password <span class="font-normal opacity-75">(optional)</span></label>
+                                <div class="relative">
+                                    <input id="edit-account-new-pw" type="password" minlength="6" autocomplete="new-password"
+                                        placeholder="Leave blank to keep"
+                                        class="w-full min-h-[38px] pl-3 pr-10 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                                    <button type="button" data-toggle-password="edit-account-new-pw" aria-label="Show password"
+                                        class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-mutedrose hover:text-blush flex items-center justify-center transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="edit-account-current-pw" class="block text-[11px] font-semibold text-mutedrose mb-1">Current Password</label>
+                                <div class="relative">
+                                    <input id="edit-account-current-pw" type="password" required autocomplete="current-password"
+                                        placeholder="Required to save"
+                                        class="w-full min-h-[38px] pl-3 pr-10 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                                    <button type="button" data-toggle-password="edit-account-current-pw" aria-label="Show password"
+                                        class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-mutedrose hover:text-blush flex items-center justify-center transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="edit-account-error" class="hidden text-xs font-semibold text-rose-400 leading-snug"></p>
+                        <div class="flex justify-end gap-2">
+                            <button id="btn-save-account-profile" type="submit"
+                                class="min-h-[34px] px-4 py-1.5 rounded-xl bg-crimson hover:bg-rosewood hover:text-obsidian text-xs font-bold text-blush transition">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
                 </div>
 
                 <!-- Sign In / Create Account Form -->
@@ -1216,9 +1275,18 @@
                         </div>
                         <div>
                             <label for="auth-password-input" class="block text-[11px] font-semibold text-mutedrose mb-1">Password</label>
-                            <input id="auth-password-input" type="password" required minlength="6" autocomplete="current-password"
-                                placeholder="6+ characters"
-                                class="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                            <div class="relative">
+                                <input id="auth-password-input" type="password" required minlength="6" autocomplete="current-password"
+                                    placeholder="6+ characters"
+                                    class="w-full min-h-[38px] pl-3 pr-10 py-1.5 rounded-xl bg-velvet border border-bordeaux focus:border-rosewood focus:outline-none text-sm text-blush" />
+                                <button type="button" data-toggle-password="auth-password-input" aria-label="Show password"
+                                    class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-mutedrose hover:text-blush flex items-center justify-center transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <p id="auth-error-msg" class="hidden text-xs font-semibold text-rose-400 leading-snug"></p>
@@ -1354,6 +1422,10 @@
             onAuthStateChanged,
             createUserWithEmailAndPassword,
             signInWithEmailAndPassword,
+            EmailAuthProvider,
+            reauthenticateWithCredential,
+            updatePassword,
+            updateEmail,
             signOut
         } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
         import {
@@ -1577,7 +1649,17 @@
 
                 onAuthStateChanged(auth, async user => {
                     currentUser = user || null;
-                    currentUsername = user ? authEmailToUsername(user.email) : '';
+                    if (user) {
+                        currentUsername = authEmailToUsername(user.email);
+                        try {
+                            const profSnap = await getDoc(doc(db, 'users', user.uid));
+                            if (profSnap.exists() && profSnap.data().username) {
+                                currentUsername = String(profSnap.data().username);
+                            }
+                        } catch (_) {}
+                    } else {
+                        currentUsername = '';
+                    }
                     authReady = true;
                     notifyAuthState();
                 });
@@ -1587,6 +1669,30 @@
                 console.error('Firebase init failed:', firebaseInitError);
                 notifyAuthState();
             }
+        }
+
+        function sanitizeMacroMetrics(m) {
+            const src = (m && typeof m === 'object') ? m : {};
+            const unit = src.unit === 'metric' ? 'metric' : 'imperial';
+            const sex = src.sex === 'male' ? 'male' : 'female';
+            const allowedDeficits = ['0', '-250', '-500', '-750', 'custom', '250'];
+            const allowedActivities = ['1.2', '1.375', '1.55', '1.725'];
+            const activityStr = String(src.activity || '1.375');
+            const deficitStr = String(src.deficit !== undefined && src.deficit !== null ? src.deficit : '-500');
+            return {
+                unit,
+                sex,
+                age: clampNum(src.age, 14, 100, 28),
+                heightFt: clampNum(src.heightFt, 3, 8, 5),
+                heightIn: clampNum(src.heightIn, 0, 11, 5),
+                weightLbs: clampNum(src.weightLbs, 60, 600, 145),
+                heightCm: clampNum(src.heightCm, 90, 250, 165),
+                weightKg: clampNum(src.weightKg, 30, 300, 66),
+                activity: allowedActivities.includes(activityStr) ? activityStr : '1.375',
+                deficit: allowedDeficits.includes(deficitStr) ? deficitStr : '-500',
+                customDeficit: clampNum(src.customDeficit, 0, 1500, 400),
+                targets: sanitizeTargets(src.targets)
+            };
         }
 
         async function ensureUserProfile(uid, username) {
@@ -1641,6 +1747,128 @@
             } catch (error) {
                 handleFirestoreError(error, OperationType.WRITE, path);
             }
+        }
+
+        async function loadUserMacroMetrics(uid) {
+            const path = `users/${uid}/private/metrics`;
+            try {
+                const snap = await getDoc(doc(db, 'users', uid, 'private', 'metrics'));
+                return snap.exists() ? snap.data() : null;
+            } catch (error) {
+                handleFirestoreError(error, OperationType.GET, path);
+            }
+        }
+
+        async function saveUserMacroMetrics(uid, metricsObj) {
+            const path = `users/${uid}/private/metrics`;
+            try {
+                const ref = doc(db, 'users', uid, 'private', 'metrics');
+                const snap = await getDoc(ref);
+                const clean = sanitizeMacroMetrics(metricsObj);
+                if (snap.exists()) {
+                    await updateDoc(ref, {
+                        ...clean,
+                        updatedAt: serverTimestamp()
+                    });
+                } else {
+                    await setDoc(ref, {
+                        userId: uid,
+                        ...clean,
+                        updatedAt: serverTimestamp()
+                    });
+                }
+            } catch (error) {
+                handleFirestoreError(error, OperationType.WRITE, path);
+            }
+        }
+
+        async function updateAccountCredentials({ currentPassword, newUsername = '', newPassword = '' }) {
+            if (!firebaseReady || !auth || !auth.currentUser) {
+                throw new Error('Please sign in first.');
+            }
+            if (!currentPassword) {
+                throw new Error('Enter your current password to save changes.');
+            }
+            const user = auth.currentUser;
+            const cleanNewUser = newUsername ? normalizeUsername(newUsername) : currentUsername;
+            const wantsUsernameChange = cleanNewUser && cleanNewUser !== currentUsername;
+            const wantsPasswordChange = Boolean(newPassword);
+
+            if (!wantsUsernameChange && !wantsPasswordChange) {
+                throw new Error('No changes to save.');
+            }
+            if (wantsUsernameChange && !isValidUsername(cleanNewUser)) {
+                throw new Error('Username must be 3–24 characters (letters, numbers, . _ -)');
+            }
+            if (wantsPasswordChange && String(newPassword).length < 6) {
+                throw new Error('New password must be at least 6 characters.');
+            }
+
+            try {
+                const cred = EmailAuthProvider.credential(user.email, currentPassword);
+                await reauthenticateWithCredential(user, cred);
+            } catch (err) {
+                const code = (err && err.code) || '';
+                if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+                    throw new Error('Current password is incorrect.');
+                }
+                throw new Error(friendlyAuthError(err));
+            }
+
+            let usernameChanged = false;
+            let loginChanged = false;
+            let passwordChanged = false;
+            const loginUsername = authEmailToUsername(user.email);
+
+            if (wantsUsernameChange) {
+                try {
+                    await updateEmail(user, usernameToAuthEmail(cleanNewUser));
+                    loginChanged = true;
+                } catch (err) {
+                    const code = (err && err.code) || '';
+                    if (code === 'auth/email-already-in-use') {
+                        throw new Error('That username is already taken.');
+                    }
+                    if (code !== 'auth/operation-not-allowed') {
+                        throw new Error(friendlyAuthError(err));
+                    }
+                }
+                const profRef = doc(db, 'users', user.uid);
+                const profSnap = await getDoc(profRef);
+                if (profSnap.exists()) {
+                    await updateDoc(profRef, {
+                        username: cleanNewUser,
+                        updatedAt: serverTimestamp()
+                    });
+                } else {
+                    await setDoc(profRef, {
+                        uid: user.uid,
+                        username: cleanNewUser,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    });
+                }
+                currentUsername = cleanNewUser;
+                usernameChanged = true;
+            }
+
+            if (wantsPasswordChange) {
+                try {
+                    await updatePassword(user, newPassword);
+                    passwordChanged = true;
+                } catch (err) {
+                    throw new Error(friendlyAuthError(err));
+                }
+            }
+
+            notifyAuthState();
+            return {
+                username: currentUsername,
+                usernameChanged,
+                loginChanged,
+                loginUsername: loginChanged ? currentUsername : loginUsername,
+                passwordChanged
+            };
         }
 
         async function listUserMemberships(uid) {
@@ -2105,6 +2333,7 @@
             isValidUsername,
             sanitizeId,
             sanitizeTargets,
+            sanitizeMacroMetrics,
             sanitizeWeek,
             sanitizeRecipeFields,
             sanitizeGroceryFields,
@@ -2119,7 +2348,7 @@
                 if (authReady) fn(window.CookbookFirebase.getStatus());
             },
             async signUpUsername(rawUsername, password) {
-                if (!firebaseReady || !auth) throw new Error(firebaseInitError || 'Cloud database is still connecting...');
+                if (!firebaseReady || !auth) throw new Error(firebaseInitError || 'Still connecting...');
                 const username = normalizeUsername(rawUsername);
                 if (!isValidUsername(username)) {
                     throw new Error('Username must be 3–24 characters (letters, numbers, . _ -)');
@@ -2136,7 +2365,7 @@
                 }
             },
             async signInUsername(rawUsername, password) {
-                if (!firebaseReady || !auth) throw new Error(firebaseInitError || 'Cloud database is still connecting...');
+                if (!firebaseReady || !auth) throw new Error(firebaseInitError || 'Still connecting...');
                 const username = normalizeUsername(rawUsername);
                 if (!isValidUsername(username)) {
                     throw new Error('Enter a valid username (3–24 characters).');
@@ -2156,9 +2385,12 @@
                 if (!auth) return;
                 await signOut(auth);
             },
+            updateAccountCredentials,
             ensureUserProfile,
             loadUserSecrets,
             saveUserSecrets,
+            loadUserMacroMetrics,
+            saveUserMacroMetrics,
             listUserMemberships,
             getCookbookSnapshot,
             createCookbookInCloud,
@@ -2192,7 +2424,7 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.23';
+            const APP_VERSION = '2026.12.04.24';
             const GROCERY_GROUP_PREF_KEY = 'velvet_macro_grocery_group_by_type_v1';
             let groceryGroupByType = (() => {
                 try { return localStorage.getItem(GROCERY_GROUP_PREF_KEY) === 'true'; } catch (_) { return false; }
@@ -3492,7 +3724,8 @@
                                 ''
                             ).trim();
                             const geminiKeyUpdatedAt = Number(parsed.geminiKeyUpdatedAt) || (sharedGeminiKey ? 1 : 0);
-                            return { activeAccountId: activeId, cloudToken: firstToken, geminiApiKey: sharedGeminiKey, geminiKeyUpdatedAt, accounts };
+                            const macroMetrics = (parsed.macroMetrics && typeof parsed.macroMetrics === 'object') ? parsed.macroMetrics : null;
+                            return { activeAccountId: activeId, cloudToken: firstToken, geminiApiKey: sharedGeminiKey, geminiKeyUpdatedAt, macroMetrics, accounts };
                         }
                     }
                 } catch (_) {}
@@ -3523,6 +3756,7 @@
                     cloudToken: migratedToken,
                     geminiApiKey: migratedGeminiKey,
                     geminiKeyUpdatedAt: migratedGeminiKey ? 1 : 0,
+                    macroMetrics: null,
                     accounts: [migratedAccount]
                 };
                 try {
@@ -3982,8 +4216,117 @@
                 const btn = document.getElementById('btn-open-accounts');
                 const acc = getActiveAccount();
                 if (!acc || !btn) return;
-                const userTag = fbUser ? ` · @${fbUser.username}` : '';
+                const userTag = fbUser ? ` · ${fbUser.username}` : '';
                 btn.title = `Account & Cookbooks · ${acc.name}${userTag}`;
+            }
+
+            function getDefaultMacroMetrics(fallbackTargets) {
+                const t = fallbackTargets || state.targets || { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 };
+                return {
+                    unit: 'imperial',
+                    sex: 'female',
+                    age: 28,
+                    heightFt: 5,
+                    heightIn: 5,
+                    weightLbs: 145,
+                    heightCm: 165,
+                    weightKg: 66,
+                    activity: '1.375',
+                    deficit: '-500',
+                    customDeficit: 400,
+                    targets: {
+                        calMin: Number(t.calMin) || 1250,
+                        calMax: Number(t.calMax) || 1350,
+                        protMin: Number(t.protMin) || 95,
+                        protMax: Number(t.protMax) || 115
+                    }
+                };
+            }
+
+            function normalizeMacroMetricsLocal(raw, fallbackTargets) {
+                const def = getDefaultMacroMetrics(fallbackTargets);
+                const src = (raw && typeof raw === 'object') ? raw : {};
+                const t = (src.targets && typeof src.targets === 'object') ? src.targets : def.targets;
+                return {
+                    unit: src.unit === 'metric' ? 'metric' : 'imperial',
+                    sex: src.sex === 'male' ? 'male' : 'female',
+                    age: Number(src.age) || def.age,
+                    heightFt: Number(src.heightFt) || def.heightFt,
+                    heightIn: (src.heightIn !== undefined && src.heightIn !== null) ? Number(src.heightIn) : def.heightIn,
+                    weightLbs: Number(src.weightLbs) || def.weightLbs,
+                    heightCm: Number(src.heightCm) || def.heightCm,
+                    weightKg: Number(src.weightKg) || def.weightKg,
+                    activity: String(src.activity || def.activity),
+                    deficit: String(src.deficit !== undefined && src.deficit !== null ? src.deficit : def.deficit),
+                    customDeficit: (src.customDeficit !== undefined && src.customDeficit !== null) ? Number(src.customDeficit) : def.customDeficit,
+                    targets: {
+                        calMin: Number(t.calMin) || def.targets.calMin,
+                        calMax: Number(t.calMax) || def.targets.calMax,
+                        protMin: Number(t.protMin) || def.targets.protMin,
+                        protMax: Number(t.protMax) || def.targets.protMax
+                    }
+                };
+            }
+
+            function applyMacroCalcUnitUI(unit) {
+                macroCalcUnit = unit === 'metric' ? 'metric' : 'imperial';
+                const impEl = document.getElementById('calc-imperial-fields');
+                const metEl = document.getElementById('calc-metric-fields');
+                if (impEl) impEl.classList.toggle('hidden', macroCalcUnit !== 'imperial');
+                if (metEl) metEl.classList.toggle('hidden', macroCalcUnit !== 'metric');
+                document.querySelectorAll('[data-calc-unit]').forEach(btn => {
+                    const active = btn.dataset.calcUnit === macroCalcUnit;
+                    btn.classList.toggle('bg-crimson', active);
+                    btn.classList.toggle('text-blush', active);
+                    btn.classList.toggle('text-mutedrose', !active);
+                });
+            }
+
+            function populateMacroCalcUI(metrics) {
+                const m = normalizeMacroMetricsLocal(metrics, state.targets);
+                applyMacroCalcUnitUI(m.unit);
+                const setVal = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = String(val);
+                };
+                setVal('calc-sex', m.sex);
+                setVal('calc-age', m.age);
+                setVal('calc-height-ft', m.heightFt);
+                setVal('calc-height-in', m.heightIn);
+                setVal('calc-weight-lbs', m.weightLbs);
+                setVal('calc-height-cm', m.heightCm);
+                setVal('calc-weight-kg', m.weightKg);
+                setVal('calc-activity', m.activity);
+                setVal('calc-deficit', m.deficit);
+                setVal('calc-custom-deficit', m.customDeficit);
+                const customWrap = document.getElementById('calc-custom-deficit-wrap');
+                if (customWrap) customWrap.classList.toggle('hidden', m.deficit !== 'custom');
+            }
+
+            function readMacroMetricsFromUI(targetsObj) {
+                const num = (id, fb) => {
+                    const el = document.getElementById(id);
+                    const n = el ? Number(el.value) : NaN;
+                    return Number.isFinite(n) ? n : fb;
+                };
+                const str = (id, fb) => {
+                    const el = document.getElementById(id);
+                    return (el && el.value !== undefined && el.value !== '') ? String(el.value) : fb;
+                };
+                return normalizeMacroMetricsLocal({
+                    unit: macroCalcUnit,
+                    sex: str('calc-sex', 'female'),
+                    age: num('calc-age', 28),
+                    heightFt: num('calc-height-ft', 5),
+                    heightIn: num('calc-height-in', 5),
+                    weightLbs: num('calc-weight-lbs', 145),
+                    heightCm: num('calc-height-cm', 165),
+                    weightKg: num('calc-weight-kg', 66),
+                    activity: str('calc-activity', '1.375'),
+                    deficit: str('calc-deficit', '-500'),
+                    customDeficit: num('calc-custom-deficit', 400),
+                    targets: targetsObj || state.targets
+                }, targetsObj || state.targets);
             }
 
             function switchAccount(accountId, autoSubscribe = true) {
@@ -3999,6 +4342,9 @@
 
                 accountsStore.activeAccountId = target.id;
                 state = target.state;
+                if (accountsStore.macroMetrics && accountsStore.macroMetrics.targets) {
+                    state.targets = { ...accountsStore.macroMetrics.targets };
+                }
                 syncConfig = target.sync || { token: '', gistId: '', autoSync: true, smartMerge: target.type === 'shared' };
                 syncStatus = fbUser ? 'syncing' : 'disconnected';
                 lastSyncError = '';
@@ -6285,7 +6631,7 @@
                 }
 
                 if (heading && fbUser) {
-                    heading.textContent = `@${fbUser.username}`;
+                    heading.textContent = fbUser.username;
                 }
 
                 if (detail) {
@@ -6345,7 +6691,9 @@
                     if (docData.cookbookTitle) st.cookbookTitle = String(docData.cookbookTitle);
                     if (docData.theme && THEMES.some(t => t.id === docData.theme)) st.theme = docData.theme;
                     if (docData.appIcon === 'auto' || BUNDLED_ICON_IDS.includes(docData.appIcon)) st.appIcon = docData.appIcon;
-                    if (docData.targets && typeof docData.targets === 'object') {
+                    if (accountsStore.macroMetrics && accountsStore.macroMetrics.targets) {
+                        st.targets = { ...accountsStore.macroMetrics.targets };
+                    } else if (docData.targets && typeof docData.targets === 'object') {
                         st.targets = {
                             calMin: Number(docData.targets.calMin) || 1250,
                             calMax: Number(docData.targets.calMax) || 1350,
@@ -6639,6 +6987,21 @@
                         });
                     }
 
+                    // 1b. Load or back up personal macro metrics & targets
+                    try {
+                        const remoteMetrics = await fb.loadUserMacroMetrics(fbUser.uid);
+                        if (remoteMetrics) {
+                            const norm = normalizeMacroMetricsLocal(remoteMetrics, state.targets);
+                            accountsStore.macroMetrics = norm;
+                            state.targets = { ...norm.targets };
+                            saveAccountsStore();
+                            renderHeaderTargets();
+                            if (activeTab === 'weekly') renderWeeklyView();
+                        } else if (accountsStore.macroMetrics) {
+                            await fb.saveUserMacroMetrics(fbUser.uid, accountsStore.macroMetrics);
+                        }
+                    } catch (_) {}
+
                     // 2. Load memberships or auto-migrate local cookbooks on first sign-in
                     const memberships = await fb.listUserMemberships(fbUser.uid);
                     if (!memberships || memberships.length === 0) {
@@ -6658,7 +7021,7 @@
                             geminiApiKey: getGeminiApiKey(),
                             activeCookbookId: (activeAcc && activeAcc.cookbookId) || ''
                         });
-                        showToast(`Signed in as @${fbUser.username}`);
+                        showToast(`Signed in as ${fbUser.username}`);
                     } else {
                         applyMembershipsToLocalAccounts(memberships);
                         const preferredCbId = secrets && secrets.activeCookbookId;
@@ -6667,6 +7030,9 @@
                             if (match && match.id !== accountsStore.activeAccountId) {
                                 accountsStore.activeAccountId = match.id;
                                 state = match.state;
+                                if (accountsStore.macroMetrics && accountsStore.macroMetrics.targets) {
+                                    state.targets = { ...accountsStore.macroMetrics.targets };
+                                }
                                 saveAccountsStore();
                             }
                         }
@@ -6709,6 +7075,11 @@
                         if (!fbUser || fbUser.uid !== status.user.uid) {
                             unsubscribeAllFirebaseListeners();
                             handleFirebaseSignedIn(status.user);
+                        } else if (fbUser.username !== status.user.username) {
+                            fbUser = status.user;
+                            updateSyncIndicators();
+                            updateAccountButtonIndicator();
+                            renderAccountsModalIfOpen();
                         }
                     } else {
                         unsubscribeAllFirebaseListeners();
@@ -7475,10 +7846,14 @@
 
                 // Macro Targets Modal & Calculator
                 document.getElementById('btn-open-targets').addEventListener('click', () => {
-                    document.getElementById('target-cal-min').value = state.targets.calMin;
-                    document.getElementById('target-cal-max').value = state.targets.calMax;
-                    document.getElementById('target-prot-min').value = state.targets.protMin;
-                    document.getElementById('target-prot-max').value = state.targets.protMax;
+                    const savedTargets = (accountsStore.macroMetrics && accountsStore.macroMetrics.targets)
+                        ? accountsStore.macroMetrics.targets
+                        : state.targets;
+                    document.getElementById('target-cal-min').value = savedTargets.calMin;
+                    document.getElementById('target-cal-max').value = savedTargets.calMax;
+                    document.getElementById('target-prot-min').value = savedTargets.protMin;
+                    document.getElementById('target-prot-max').value = savedTargets.protMax;
+                    populateMacroCalcUI(accountsStore.macroMetrics);
                     const resBox = document.getElementById('macro-calc-result');
                     if (resBox) resBox.classList.add('hidden');
                     document.getElementById('modal-targets').classList.remove('hidden');
@@ -7524,15 +7899,7 @@
                         if (kg > 0) document.getElementById('calc-weight-lbs').value = Math.round(kg * 2.20462262);
                     }
 
-                    macroCalcUnit = nextUnit;
-                    document.getElementById('calc-imperial-fields').classList.toggle('hidden', macroCalcUnit !== 'imperial');
-                    document.getElementById('calc-metric-fields').classList.toggle('hidden', macroCalcUnit !== 'metric');
-                    document.querySelectorAll('[data-calc-unit]').forEach(btn => {
-                        const active = btn.dataset.calcUnit === macroCalcUnit;
-                        btn.classList.toggle('bg-crimson', active);
-                        btn.classList.toggle('text-blush', active);
-                        btn.classList.toggle('text-mutedrose', !active);
-                    });
+                    applyMacroCalcUnitUI(nextUnit);
                 });
                 document.getElementById('calc-deficit').addEventListener('change', e => {
                     const isCustom = e.target.value === 'custom';
@@ -7607,33 +7974,133 @@
                     showToast('Targets filled — tap Save Targets to apply!');
                 });
 
-                document.getElementById('form-targets').addEventListener('submit', e => {
+                document.getElementById('form-targets').addEventListener('submit', async e => {
                     e.preventDefault();
-                    state.targets = {
+                    const newTargets = {
                         calMin: Number(document.getElementById('target-cal-min').value) || 1250,
                         calMax: Number(document.getElementById('target-cal-max').value) || 1350,
                         protMin: Number(document.getElementById('target-prot-min').value) || 95,
                         protMax: Number(document.getElementById('target-prot-max').value) || 115
                     };
+                    state.targets = newTargets;
                     if (!state.metaUpdatedAt) state.metaUpdatedAt = { title: 0, theme: 0, appIcon: 0, targets: 0 };
                     state.metaUpdatedAt.targets = Date.now();
+                    const savedMetrics = readMacroMetricsFromUI(newTargets);
+                    accountsStore.macroMetrics = savedMetrics;
                     saveState(false, true);
                     renderHeaderTargets();
                     if (activeTab === 'weekly') renderWeeklyView();
                     document.getElementById('modal-targets').classList.add('hidden');
-                    showToast('Macro targets updated!');
+
+                    const fb = getFb();
+                    if (fbUser && fb) {
+                        try {
+                            await fb.saveUserMacroMetrics(fbUser.uid, savedMetrics);
+                            showToast('Macro targets & metrics saved to your account!');
+                        } catch (_) {
+                            showToast('Macro targets saved on this device!');
+                        }
+                    } else {
+                        showToast('Macro targets updated!');
+                    }
+                });
+
+                // Password visibility eyeball toggles (delegated)
+                document.addEventListener('click', e => {
+                    const toggleBtn = e.target.closest('[data-toggle-password]');
+                    if (!toggleBtn) return;
+                    const inputId = toggleBtn.dataset.togglePassword;
+                    const inputEl = document.getElementById(inputId);
+                    if (!inputEl) return;
+                    const showing = inputEl.type === 'text';
+                    inputEl.type = showing ? 'password' : 'text';
+                    toggleBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+                    toggleBtn.innerHTML = showing
+                        ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                               <circle cx="12" cy="12" r="3" />
+                           </svg>`
+                        : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.477 10.477A3 3 0 0013.5 13.5m3.53 3.53A9.956 9.956 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 012.223-3.592m3.084-2.319A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a9.97 9.97 0 01-1.563 3.029" />
+                           </svg>`;
                 });
 
                 // Unified Account & Cookbooks Modal Events
                 document.getElementById('btn-open-accounts').addEventListener('click', () => {
                     document.getElementById('form-account-editor').classList.add('hidden');
                     document.getElementById('accounts-paste-panel').classList.add('hidden');
+                    document.getElementById('form-edit-account-profile').classList.add('hidden');
                     setAuthModeUI(fbAuthMode);
                     renderAccountsModal();
                     document.getElementById('modal-accounts').classList.remove('hidden');
                 });
                 document.getElementById('btn-close-accounts').addEventListener('click', () => {
                     document.getElementById('modal-accounts').classList.add('hidden');
+                });
+
+                // Edit Account Profile (Change Username / Password)
+                document.getElementById('btn-edit-account-profile').addEventListener('click', () => {
+                    const form = document.getElementById('form-edit-account-profile');
+                    const errEl = document.getElementById('edit-account-error');
+                    if (errEl) {
+                        errEl.textContent = '';
+                        errEl.classList.add('hidden');
+                    }
+                    const willShow = form.classList.contains('hidden');
+                    form.classList.toggle('hidden', !willShow);
+                    if (willShow && fbUser) {
+                        document.getElementById('edit-account-username').value = fbUser.username || '';
+                        document.getElementById('edit-account-new-pw').value = '';
+                        document.getElementById('edit-account-current-pw').value = '';
+                        document.getElementById('edit-account-username').focus();
+                    }
+                });
+                document.getElementById('btn-cancel-edit-account-profile').addEventListener('click', () => {
+                    document.getElementById('form-edit-account-profile').classList.add('hidden');
+                });
+                document.getElementById('form-edit-account-profile').addEventListener('submit', async e => {
+                    e.preventDefault();
+                    const fb = getFb();
+                    const errEl = document.getElementById('edit-account-error');
+                    const saveBtn = document.getElementById('btn-save-account-profile');
+                    if (errEl) {
+                        errEl.textContent = '';
+                        errEl.classList.add('hidden');
+                    }
+                    if (!fb || !fbUser) return;
+                    const newUsername = document.getElementById('edit-account-username').value.trim();
+                    const newPassword = document.getElementById('edit-account-new-pw').value;
+                    const currentPassword = document.getElementById('edit-account-current-pw').value;
+
+                    saveBtn.disabled = true;
+                    saveBtn.textContent = 'Saving...';
+                    try {
+                        const res = await fb.updateAccountCredentials({
+                            currentPassword,
+                            newUsername,
+                            newPassword
+                        });
+                        document.getElementById('edit-account-new-pw').value = '';
+                        document.getElementById('edit-account-current-pw').value = '';
+                        document.getElementById('form-edit-account-profile').classList.add('hidden');
+                        if (res.usernameChanged && !res.loginChanged) {
+                            showToast(`Name updated to ${res.username} (sign in with ${res.loginUsername})`);
+                        } else if (res.usernameChanged && res.passwordChanged) {
+                            showToast('Username & password updated!');
+                        } else if (res.passwordChanged) {
+                            showToast('Password updated!');
+                        } else {
+                            showToast(`Username updated to ${res.username}!`);
+                        }
+                    } catch (err) {
+                        if (errEl) {
+                            errEl.textContent = (err && err.message) ? err.message : 'Could not update account.';
+                            errEl.classList.remove('hidden');
+                        }
+                    } finally {
+                        saveBtn.disabled = false;
+                        saveBtn.textContent = 'Save Changes';
+                    }
                 });
 
                 // Gemini API Key Controls (inside Settings modal)

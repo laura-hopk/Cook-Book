@@ -61,6 +61,31 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidUserMacroMetrics(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'unit', 'sex', 'age', 'heightFt', 'heightIn', 'weightLbs',
+          'heightCm', 'weightKg', 'activity', 'deficit', 'customDeficit', 'targets', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'unit', 'sex', 'age', 'heightFt', 'heightIn', 'weightLbs',
+          'heightCm', 'weightKg', 'activity', 'deficit', 'customDeficit', 'targets', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid
+        && data.unit in ['imperial', 'metric']
+        && data.sex in ['female', 'male']
+        && data.age is number && data.age >= 14 && data.age <= 100
+        && data.heightFt is number && data.heightFt >= 3 && data.heightFt <= 8
+        && data.heightIn is number && data.heightIn >= 0 && data.heightIn <= 11
+        && data.weightLbs is number && data.weightLbs >= 60 && data.weightLbs <= 600
+        && data.heightCm is number && data.heightCm >= 90 && data.heightCm <= 250
+        && data.weightKg is number && data.weightKg >= 30 && data.weightKg <= 300
+        && data.activity is string && data.activity.size() >= 1 && data.activity.size() <= 16
+        && data.deficit is string && data.deficit.size() >= 1 && data.deficit.size() <= 16
+        && data.customDeficit is number && data.customDeficit >= 0 && data.customDeficit <= 1500
+        && isValidTargets(data.targets)
+        && data.updatedAt is timestamp;
+    }
+
     function isValidUserMembership(data, userId, cookbookId) {
       return data.keys().hasAll(['userId', 'cookbookId', 'role', 'name', 'type', 'joinedAt'])
         && data.keys().hasOnly(['userId', 'cookbookId', 'role', 'name', 'type', 'joinedAt'])
@@ -193,24 +218,37 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'updatedAt']);
       allow delete: if false;
 
-      // 1a. Strictly private user secrets (Gemini API key & active cookbook pointer)
+      // 1a. Strictly private user documents (secrets & personal macro metrics)
       match /private/{docId} {
-        allow get: if isSignedIn() && isValidId(userId) && docId == 'secrets' && request.auth.uid == userId;
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && (docId == 'secrets' || docId == 'metrics')
+          && request.auth.uid == userId;
         allow list: if false;
         allow create: if isSignedIn()
           && isValidId(userId)
-          && docId == 'secrets'
           && request.auth.uid == userId
-          && isValidUserPrivateSecrets(incoming(), userId)
-          && incoming().updatedAt == request.time;
+          && incoming().updatedAt == request.time
+          && (
+            (docId == 'secrets' && isValidUserPrivateSecrets(incoming(), userId))
+            || (docId == 'metrics' && isValidUserMacroMetrics(incoming(), userId))
+          );
         allow update: if isSignedIn()
           && isValidId(userId)
-          && docId == 'secrets'
           && request.auth.uid == userId
-          && isValidUserPrivateSecrets(incoming(), userId)
           && incoming().userId == existing().userId
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['geminiApiKey', 'activeCookbookId', 'updatedAt']);
+          && (
+            (docId == 'secrets'
+              && isValidUserPrivateSecrets(incoming(), userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['geminiApiKey', 'activeCookbookId', 'updatedAt']))
+            || (docId == 'metrics'
+              && isValidUserMacroMetrics(incoming(), userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'unit', 'sex', 'age', 'heightFt', 'heightIn', 'weightLbs',
+                'heightCm', 'weightKg', 'activity', 'deficit', 'customDeficit', 'targets', 'updatedAt'
+              ]))
+          );
         allow delete: if false;
       }
 

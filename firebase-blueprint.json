@@ -54,6 +54,36 @@
       },
       "required": ["userId", "geminiApiKey", "activeCookbookId", "updatedAt"]
     },
+    "UserMacroMetrics": {
+      "title": "UserMacroMetrics",
+      "description": "Strictly owner-only saved macro calculator body metrics and daily calorie/protein targets.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unit": { "type": "string", "enum": ["imperial", "metric"] },
+        "sex": { "type": "string", "enum": ["female", "male"] },
+        "age": { "type": "number" },
+        "heightFt": { "type": "number" },
+        "heightIn": { "type": "number" },
+        "weightLbs": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "activity": { "type": "string", "maxLength": 16 },
+        "deficit": { "type": "string", "maxLength": 16 },
+        "customDeficit": { "type": "number" },
+        "targets": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "unit", "sex", "age", "heightFt", "heightIn", "weightLbs",
+        "heightCm", "weightKg", "activity", "deficit", "customDeficit", "targets", "updatedAt"
+      ]
+    },
     "UserMembership": {
       "title": "UserMembership",
       "description": "Index of cookbooks that a user owns or has joined.",
@@ -381,7 +411,7 @@
     },
     "/users/{userId}/private/{docId}": {
       "schema": { "$ref": "#/entities/UserPrivateSecrets" },
-      "description": "Strictly owner-only private user config including active cookbook and Gemini API key."
+      "description": "Strictly owner-only private user config (docId 'secrets' for active cookbook & Gemini API key; docId 'metrics' for personal macro calculator stats & targets)."
     },
     "/users/{userId}/memberships/{cookbookId}": {
       "schema": { "$ref": "#/entities/UserMembership" },
