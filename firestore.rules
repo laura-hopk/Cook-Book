@@ -132,13 +132,15 @@ service cloud.firestore {
 
     function isValidCookbookMember(data, cookbookId, memberId) {
       return data.keys().hasAll(['uid', 'cookbookId', 'username', 'role', 'inviteCodeUsed', 'joinedAt'])
-        && data.keys().hasOnly(['uid', 'cookbookId', 'username', 'role', 'inviteCodeUsed', 'joinedAt'])
+        && data.keys().hasOnly(['uid', 'cookbookId', 'username', 'role', 'inviteCodeUsed', 'joinedAt', 'targets', 'updatedAt'])
         && data.uid is string && data.uid == memberId && data.uid == request.auth.uid
         && data.cookbookId is string && data.cookbookId == cookbookId && isValidId(data.cookbookId)
         && isValidUsername(data.username)
         && data.role in ['owner', 'member']
         && data.inviteCodeUsed is string && data.inviteCodeUsed.size() <= 32
-        && data.joinedAt is timestamp;
+        && data.joinedAt is timestamp
+        && (!('targets' in data) || isValidTargets(data.targets))
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
     }
 
     function isValidCookbookInvite(data, inviteCode) {
@@ -328,6 +330,7 @@ service cloud.firestore {
           && isValidId(memberId)
           && isValidCookbookMember(incoming(), cookbookId, memberId)
           && incoming().joinedAt == request.time
+          && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time)
           && (
             // Owner bootstrapping self-membership atomically during cookbook creation
             (incoming().role == 'owner'
@@ -341,7 +344,20 @@ service cloud.firestore {
               && get(/databases/$(database)/documents/cookbooks/$(cookbookId)).data.inviteCode.size() >= 8
               && incoming().inviteCodeUsed == get(/databases/$(database)/documents/cookbooks/$(cookbookId)).data.inviteCode)
           );
-        allow update: if false;
+        allow update: if isSignedIn()
+          && isValidId(cookbookId)
+          && isValidId(memberId)
+          && request.auth.uid == memberId
+          && isValidCookbookMember(incoming(), cookbookId, memberId)
+          && incoming().uid == existing().uid
+          && incoming().cookbookId == existing().cookbookId
+          && incoming().role == existing().role
+          && incoming().inviteCodeUsed == existing().inviteCodeUsed
+          && incoming().joinedAt == existing().joinedAt
+          && 'updatedAt' in incoming()
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'targets', 'updatedAt'])
+          && isCookbookMember(cookbookId);
         allow delete: if isSignedIn()
           && isValidId(cookbookId)
           && isValidId(memberId)

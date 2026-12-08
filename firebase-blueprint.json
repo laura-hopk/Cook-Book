@@ -233,6 +233,14 @@
         "joinedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "targets": {
+          "type": "object",
+          "description": "Member's own daily calorie and protein min/max targets shared with fellow members of the same cookbook"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
         }
       },
       "required": ["uid", "cookbookId", "username", "role", "inviteCodeUsed", "joinedAt"]

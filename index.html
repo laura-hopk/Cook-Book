@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.04.25" />
+    <meta name="app-version" content="2026.12.07.01" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -259,9 +259,17 @@
                         <h1 id="header-cookbook-title" class="text-base md:text-lg font-extrabold tracking-tight text-blush leading-snug md:leading-tight break-words md:truncate">
                             The Cookbook
                         </h1>
-                        <p id="header-target-summary" class="text-xs text-mutedrose leading-snug md:truncate">
-                            Target: 1,250–1,350 kcal · 95–115g Protein
-                        </p>
+                        <div class="flex items-center gap-2 flex-wrap mt-0.5">
+                            <div id="shared-macro-switcher-wrap" class="hidden inline-flex items-center shrink-0">
+                                <label for="shared-macro-switcher" class="sr-only">Switch account macros</label>
+                                <select id="shared-macro-switcher" aria-label="Switch account macros"
+                                    class="h-6 pl-2 pr-6 py-0 rounded-lg bg-velvet hover:bg-merlot/70 border border-rosewood/45 focus:border-rosewood focus:outline-none text-[11px] font-bold text-blush cursor-pointer transition max-w-[155px] truncate">
+                                </select>
+                            </div>
+                            <p id="header-target-summary" class="text-xs text-mutedrose leading-snug md:truncate">
+                                Target: 1,250–1,350 kcal · 95–115g Protein
+                            </p>
+                        </div>
                     </div>
                 </div>
 
@@ -817,7 +825,7 @@
             <div class="flex items-center justify-between gap-2">
                 <div>
                     <h3 class="text-base sm:text-lg font-extrabold text-blush">Daily Macro Targets</h3>
-                    <p class="text-xs text-mutedrose">Set your daily goals or calculate a personalized estimate</p>
+                    <p id="targets-modal-subtitle" class="text-xs text-mutedrose">Set your daily goals or calculate a personalized estimate</p>
                 </div>
                 <button id="btn-close-targets" type="button" aria-label="Close"
                     class="w-9 h-9 rounded-xl bg-obsidian/70 hover:bg-merlot text-mutedrose hover:text-blush flex items-center justify-center shrink-0">✕</button>
@@ -1143,7 +1151,7 @@
                 <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</span>
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.04.25</span>
+                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.07.01</span>
                         <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
@@ -1929,12 +1937,13 @@
             }
         }
 
-        async function createCookbookInCloud(uid, username, { cookbookId, name, type, stateObj }) {
+        async function createCookbookInCloud(uid, username, { cookbookId, name, type, stateObj, memberTargets }) {
             const cbId = sanitizeId(cookbookId, 'cb');
             const cleanName = String(name || 'My Cookbook').trim().slice(0, 60) || 'My Cookbook';
             const cleanType = type === 'shared' ? 'shared' : 'personal';
             const inviteCode = cleanType === 'shared' ? generateInviteCode() : '';
             const st = stateObj || {};
+            const cleanMemberTargets = sanitizeTargets(memberTargets || st.targets);
 
             // Batch 1: Create cookbook + owner membership + user membership index (+ invite if shared) atomically
             const cbPath = `cookbooks/${cbId}`;
@@ -1960,7 +1969,9 @@
                     username,
                     role: 'owner',
                     inviteCodeUsed: '',
-                    joinedAt: serverTimestamp()
+                    targets: cleanMemberTargets,
+                    joinedAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
                 });
                 batch.set(doc(db, 'users', uid, 'memberships', cbId), {
                     userId: uid,
@@ -2200,7 +2211,7 @@
             }
         }
 
-        async function joinCookbookByInviteCode(uid, username, rawCode) {
+        async function joinCookbookByInviteCode(uid, username, rawCode, memberTargets = null) {
             const code = String(rawCode || '').trim().toUpperCase();
             if (!/^[A-Z0-9\-]{8,32}$/.test(code)) {
                 throw new Error('Enter a valid Invite Code (e.g. CB-7X4K-9M2P)');
@@ -2220,6 +2231,7 @@
 
             const cbId = inviteData.cookbookId;
             const memPath = `cookbooks/${cbId}/members/${uid}`;
+            const cleanTargets = sanitizeTargets(memberTargets);
             try {
                 const existingMem = await getDoc(doc(db, 'cookbooks', cbId, 'members', uid));
                 if (!existingMem.exists()) {
@@ -2230,7 +2242,9 @@
                         username,
                         role: 'member',
                         inviteCodeUsed: code,
-                        joinedAt: serverTimestamp()
+                        targets: cleanTargets,
+                        joinedAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
                     });
                     batch.set(doc(db, 'users', uid, 'memberships', cbId), {
                         userId: uid,
@@ -2242,7 +2256,14 @@
                     });
                     await batch.commit();
                 } else {
-                    // Already a member — ensure membership index exists
+                    // Already a member — refresh member targets/username and ensure membership index exists
+                    try {
+                        await updateDoc(doc(db, 'cookbooks', cbId, 'members', uid), {
+                            username,
+                            targets: cleanTargets,
+                            updatedAt: serverTimestamp()
+                        });
+                    } catch (_) {}
                     const idxRef = doc(db, 'users', uid, 'memberships', cbId);
                     const idxSnap = await getDoc(idxRef);
                     if (!idxSnap.exists()) {
@@ -2260,6 +2281,26 @@
             } catch (error) {
                 handleFirestoreError(error, OperationType.CREATE, memPath);
             }
+        }
+
+        async function syncMemberMacrosToCookbooks(uid, username, cookbookIds, targetsObj) {
+            if (!uid || !Array.isArray(cookbookIds) || cookbookIds.length === 0) return;
+            const cleanUsername = isValidUsername(username) ? username : currentUsername;
+            if (!isValidUsername(cleanUsername)) return;
+            const cleanTargets = sanitizeTargets(targetsObj);
+            const uniqueIds = [...new Set(cookbookIds.filter(id => typeof id === 'string' && id.trim().length > 0))];
+            await Promise.allSettled(uniqueIds.map(async cbId => {
+                const ref = doc(db, 'cookbooks', cbId, 'members', uid);
+                try {
+                    await updateDoc(ref, {
+                        username: cleanUsername,
+                        targets: cleanTargets,
+                        updatedAt: serverTimestamp()
+                    });
+                } catch (_) {
+                    // Skip cookbooks where user is no longer a member or deleted
+                }
+            }));
         }
 
         async function leaveOrDeleteCookbook(uid, cookbookId, isOwner, inviteCode = '') {
@@ -2305,7 +2346,7 @@
             }
         }
 
-        function subscribeToCookbook(cookbookId, { onCookbookDoc, onRecipes, onGroceries, onError }) {
+        function subscribeToCookbook(cookbookId, { onCookbookDoc, onRecipes, onGroceries, onMembers, onError }) {
             const unsubs = [];
             unsubs.push(onSnapshot(
                 doc(db, 'cookbooks', cookbookId),
@@ -2328,6 +2369,14 @@
                 snap => { if (onGroceries) onGroceries(snap.docs.map(d => d.data())); },
                 err => {
                     try { handleFirestoreError(err, OperationType.LIST, `cookbooks/${cookbookId}/groceries`); }
+                    catch (wrapped) { if (onError) onError(wrapped); }
+                }
+            ));
+            unsubs.push(onSnapshot(
+                query(collection(db, 'cookbooks', cookbookId, 'members'), where('cookbookId', '==', cookbookId), limit(30)),
+                snap => { if (onMembers) onMembers(snap.docs.map(d => d.data())); },
+                err => {
+                    try { handleFirestoreError(err, OperationType.LIST, `cookbooks/${cookbookId}/members`); }
                     catch (wrapped) { if (onError) onError(wrapped); }
                 }
             ));
@@ -2414,6 +2463,7 @@
             syncCookbookStateToCloud,
             updateCookbookSettingsInCloud,
             joinCookbookByInviteCode,
+            syncMemberMacrosToCookbooks,
             leaveOrDeleteCookbook,
             copyRecipesToCookbookInCloud,
             subscribeToCookbook,
@@ -2441,7 +2491,7 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.04.25';
+            const APP_VERSION = '2026.12.07.01';
             const GROCERY_GROUP_PREF_KEY = 'velvet_macro_grocery_group_by_type_v1';
             let groceryGroupByType = (() => {
                 try { return localStorage.getItem(GROCERY_GROUP_PREF_KEY) === 'true'; } catch (_) { return false; }
@@ -3843,6 +3893,8 @@
             let isEditingGeminiKey = false;
             let aiImportImage = null;
             let isAiImporting = false;
+            let activeCookbookMembers = [];
+            let selectedMacroMemberUid = '';
 
             function bytesToBase64(bytes) {
                 let bin = '';
@@ -4359,6 +4411,8 @@
 
                 accountsStore.activeAccountId = target.id;
                 state = target.state;
+                activeCookbookMembers = [];
+                selectedMacroMemberUid = fbUser ? fbUser.uid : '';
                 if (accountsStore.macroMetrics && accountsStore.macroMetrics.targets) {
                     state.targets = { ...accountsStore.macroMetrics.targets };
                 }
@@ -4821,11 +4875,144 @@
 
             // ==================== RENDERING: HEADER, CATEGORIES, COOKBOOK ====================
 
+            function getPersonalTargets() {
+                if (accountsStore.macroMetrics && accountsStore.macroMetrics.targets) {
+                    const t = accountsStore.macroMetrics.targets;
+                    return {
+                        calMin: Number(t.calMin) || 1250,
+                        calMax: Number(t.calMax) || 1350,
+                        protMin: Number(t.protMin) || 95,
+                        protMax: Number(t.protMax) || 115
+                    };
+                }
+                const st = (state && state.targets) || {};
+                return {
+                    calMin: Number(st.calMin) || 1250,
+                    calMax: Number(st.calMax) || 1350,
+                    protMin: Number(st.protMin) || 95,
+                    protMax: Number(st.protMax) || 115
+                };
+            }
+
+            function getSortedSharedMembers() {
+                if (!fbUser) return [];
+                const activeAcc = getActiveAccount();
+                if (!activeAcc || activeAcc.type !== 'shared') return [];
+                const myTargets = getPersonalTargets();
+                const byUid = new Map();
+                (activeCookbookMembers || []).forEach(m => {
+                    if (!m || !m.uid) return;
+                    const t = (m.targets && typeof m.targets === 'object') ? {
+                        calMin: Number(m.targets.calMin) || 1250,
+                        calMax: Number(m.targets.calMax) || 1350,
+                        protMin: Number(m.targets.protMin) || 95,
+                        protMax: Number(m.targets.protMax) || 115
+                    } : null;
+                    byUid.set(m.uid, {
+                        uid: m.uid,
+                        username: String(m.username || 'member'),
+                        role: m.role === 'owner' ? 'owner' : 'member',
+                        targets: m.uid === fbUser.uid ? myTargets : (t || { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 }),
+                        hasCustomTargets: m.uid === fbUser.uid ? true : Boolean(t)
+                    });
+                });
+                if (!byUid.has(fbUser.uid)) {
+                    byUid.set(fbUser.uid, {
+                        uid: fbUser.uid,
+                        username: fbUser.username || 'you',
+                        role: activeAcc.role === 'member' ? 'member' : 'owner',
+                        targets: myTargets,
+                        hasCustomTargets: true
+                    });
+                } else {
+                    const selfEntry = byUid.get(fbUser.uid);
+                    selfEntry.username = fbUser.username || selfEntry.username;
+                    selfEntry.targets = myTargets;
+                }
+                return Array.from(byUid.values()).sort((a, b) => {
+                    if (a.uid === fbUser.uid) return -1;
+                    if (b.uid === fbUser.uid) return 1;
+                    return a.username.localeCompare(b.username);
+                });
+            }
+
+            function getActiveMacroContext() {
+                const activeAcc = getActiveAccount();
+                const isShared = Boolean(fbUser && activeAcc && activeAcc.type === 'shared');
+                const personal = getPersonalTargets();
+                if (!isShared) {
+                    return {
+                        isShared: false,
+                        isSelf: true,
+                        uid: fbUser ? fbUser.uid : '',
+                        username: fbUser ? fbUser.username : '',
+                        targets: personal,
+                        members: []
+                    };
+                }
+                const members = getSortedSharedMembers();
+                const picked = members.find(m => m.uid === selectedMacroMemberUid) || members[0];
+                if (!picked || picked.uid === fbUser.uid) {
+                    selectedMacroMemberUid = fbUser.uid;
+                    return {
+                        isShared: true,
+                        isSelf: true,
+                        uid: fbUser.uid,
+                        username: fbUser.username || (picked && picked.username) || '',
+                        targets: personal,
+                        members
+                    };
+                }
+                return {
+                    isShared: true,
+                    isSelf: false,
+                    uid: picked.uid,
+                    username: picked.username,
+                    targets: picked.targets,
+                    members
+                };
+            }
+
+            function getActiveMacroTargets() {
+                return getActiveMacroContext().targets;
+            }
+
+            async function syncMyMacrosToAllCloudCookbooks() {
+                const fb = getFb();
+                if (!fbUser || !fb || typeof fb.syncMemberMacrosToCookbooks !== 'function') return;
+                const cbIds = accountsStore.accounts.map(a => a.cookbookId).filter(Boolean);
+                if (cbIds.length === 0) return;
+                try {
+                    await fb.syncMemberMacrosToCookbooks(fbUser.uid, fbUser.username, cbIds, getPersonalTargets());
+                } catch (_) {}
+            }
+
             function renderHeaderTargets() {
                 const el = document.getElementById('header-target-summary');
+                const wrap = document.getElementById('shared-macro-switcher-wrap');
+                const sel = document.getElementById('shared-macro-switcher');
+                const ctx = getActiveMacroContext();
+                const t = ctx.targets;
+
+                if (wrap && sel) {
+                    if (ctx.isShared && ctx.members.length > 0) {
+                        sel.innerHTML = ctx.members.map(m => {
+                            const label = m.uid === fbUser.uid ? `${m.username} (You)` : m.username;
+                            return `<option value="${escapeHtml(m.uid)}">${escapeHtml(label)}</option>`;
+                        }).join('');
+                        sel.value = ctx.uid;
+                        wrap.classList.remove('hidden');
+                    } else {
+                        wrap.classList.add('hidden');
+                    }
+                }
+
                 if (!el) return;
-                const t = state.targets;
-                el.textContent = `Target: ${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal · ${t.protMin}–${t.protMax}g Protein`;
+                if (ctx.isShared) {
+                    el.textContent = `${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal · ${t.protMin}–${t.protMax}g Protein`;
+                } else {
+                    el.textContent = `Target: ${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal · ${t.protMin}–${t.protMax}g Protein`;
+                }
             }
 
             function renderCategoryPills() {
@@ -4966,7 +5153,7 @@
                 if (jumpLabel) jumpLabel.textContent = `Today (${todayName.slice(0, 3)})`;
 
                 const recipeById = new Map((state.recipes || []).map(r => [r.id, r]));
-                const t = state.targets || { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 };
+                const t = getActiveMacroTargets();
 
                 const buildDayMealCards = (dayName, compact = false) => {
                     const list = [];
@@ -5190,7 +5377,7 @@
                     bySlot[slot].push(r);
                 });
 
-                const t = state.targets || { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 };
+                const t = getActiveMacroTargets();
                 const calMid = (t.calMin + t.calMax) / 2;
                 const protMid = (t.protMin + t.protMax) / 2;
                 const coreSlots = ['Breakfast', 'Coffee & Shakes', 'Lunch', 'Dinner'];
@@ -6047,7 +6234,7 @@
                 );
 
                 try {
-                    const t = state.targets || { calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 };
+                    const t = getActiveMacroTargets();
                     const systemPrompt = [
                         'You are an expert culinary nutritionist and recipe formatter for "The Cookbook".',
                         'Your job is to convert messy pasted recipes, recipe URLs, cookbook photos/screenshots, or rough recipe ideas into one clean, accurate single-serving recipe card.',
@@ -6830,6 +7017,7 @@
 
                 const targetCbId = activeAcc.cookbookId;
                 fbActiveSubCookbookId = targetCbId;
+                activeCookbookMembers = [];
                 fbUnsubCookbook = fb.subscribeToCookbook(targetCbId, {
                     onCookbookDoc: docData => {
                         const acc = accountsStore.accounts.find(a => a.cookbookId === targetCbId);
@@ -6842,6 +7030,12 @@
                     onGroceries: docs => {
                         const acc = accountsStore.accounts.find(a => a.cookbookId === targetCbId);
                         if (acc) applyRemoteCookbookGroceries(acc, docs);
+                    },
+                    onMembers: docs => {
+                        if (fbActiveSubCookbookId !== targetCbId) return;
+                        activeCookbookMembers = Array.isArray(docs) ? docs : [];
+                        renderHeaderTargets();
+                        if (activeTab === 'weekly') renderWeeklyView();
                     },
                     onError: err => {
                         syncStatus = 'error';
@@ -6922,7 +7116,8 @@
                         const created = await fb.createCookbookInCloud(fbUser.uid, fbUser.username, {
                             name: activeAcc.name,
                             type: activeAcc.type,
-                            stateObj: activeAcc.state
+                            stateObj: activeAcc.state,
+                            memberTargets: getPersonalTargets()
                         });
                         activeAcc.cookbookId = created.cookbookId;
                         activeAcc.inviteCode = created.inviteCode;
@@ -7004,19 +7199,31 @@
                         });
                     }
 
-                    // 1b. Load or back up personal macro metrics & targets
+                    // 1b. Load or back up personal macro metrics & targets (strictly linked to this account)
+                    selectedMacroMemberUid = fbUser.uid;
+                    activeCookbookMembers = [];
                     try {
                         const remoteMetrics = await fb.loadUserMacroMetrics(fbUser.uid);
                         if (remoteMetrics) {
                             const norm = normalizeMacroMetricsLocal(remoteMetrics, state.targets);
+                            norm.userId = fbUser.uid;
                             accountsStore.macroMetrics = norm;
                             state.targets = { ...norm.targets };
                             saveAccountsStore();
-                            renderHeaderTargets();
-                            if (activeTab === 'weekly') renderWeeklyView();
-                        } else if (accountsStore.macroMetrics) {
+                        } else if (accountsStore.macroMetrics && (!accountsStore.macroMetrics.userId || accountsStore.macroMetrics.userId === fbUser.uid)) {
+                            accountsStore.macroMetrics.userId = fbUser.uid;
+                            saveAccountsStore();
                             await fb.saveUserMacroMetrics(fbUser.uid, accountsStore.macroMetrics);
+                        } else {
+                            const freshMetrics = getDefaultMacroMetrics({ calMin: 1250, calMax: 1350, protMin: 95, protMax: 115 });
+                            freshMetrics.userId = fbUser.uid;
+                            accountsStore.macroMetrics = freshMetrics;
+                            state.targets = { ...freshMetrics.targets };
+                            saveAccountsStore();
+                            await fb.saveUserMacroMetrics(fbUser.uid, freshMetrics);
                         }
+                        renderHeaderTargets();
+                        if (activeTab === 'weekly') renderWeeklyView();
                     } catch (_) {}
 
                     // 2. Load memberships or auto-migrate local cookbooks on first sign-in
@@ -7026,7 +7233,8 @@
                             const created = await fb.createCookbookInCloud(fbUser.uid, fbUser.username, {
                                 name: acc.name,
                                 type: acc.type,
-                                stateObj: acc.state
+                                stateObj: acc.state,
+                                memberTargets: getPersonalTargets()
                             });
                             acc.cookbookId = created.cookbookId;
                             acc.inviteCode = created.inviteCode;
@@ -7055,6 +7263,9 @@
                         }
                     }
 
+                    // 2b. Sync this account's personal targets & username onto all its cookbook member docs
+                    syncMyMacrosToAllCloudCookbooks();
+
                     // 3. Subscribe to live memberships & active cookbook
                     fbUnsubMemberships = fb.subscribeToMemberships(fbUser.uid, {
                         onMemberships: list => {
@@ -7069,6 +7280,7 @@
                         }
                     });
                     subscribeToActiveCookbook();
+                    renderHeaderTargets();
                     updateAccountButtonIndicator();
                     renderAccountsModalIfOpen();
                 } catch (err) {
@@ -7094,6 +7306,8 @@
                             handleFirebaseSignedIn(status.user);
                         } else if (fbUser.username !== status.user.username) {
                             fbUser = status.user;
+                            syncMyMacrosToAllCloudCookbooks();
+                            renderHeaderTargets();
                             updateSyncIndicators();
                             updateAccountButtonIndicator();
                             renderAccountsModalIfOpen();
@@ -7101,10 +7315,18 @@
                     } else {
                         unsubscribeAllFirebaseListeners();
                         fbUser = null;
+                        activeCookbookMembers = [];
+                        selectedMacroMemberUid = '';
+                        if (accountsStore.macroMetrics && accountsStore.macroMetrics.userId) {
+                            accountsStore.macroMetrics = null;
+                            saveAccountsStore();
+                        }
                         syncStatus = 'disconnected';
                         lastSyncedAt = null;
                         lastSyncError = fbInitError || '';
                         lastRemoteSummary = '';
+                        renderHeaderTargets();
+                        if (activeTab === 'weekly') renderWeeklyView();
                         updateSyncIndicators();
                         updateAccountButtonIndicator();
                         renderAccountsModalIfOpen();
@@ -7300,6 +7522,11 @@
                         if (targetAcc.id !== accountsStore.activeAccountId) {
                             switchAccount(targetAcc.id, true);
                         } else {
+                            if (targetAcc.type === 'shared' && fbUser) {
+                                syncMyMacrosToAllCloudCookbooks();
+                            }
+                            renderHeaderTargets();
+                            if (activeTab === 'weekly') renderWeeklyView();
                             updateAccountButtonIndicator();
                             updateSyncIndicators();
                         }
@@ -7325,7 +7552,8 @@
                             const created = await fb.createCookbookInCloud(fbUser.uid, fbUser.username, {
                                 name,
                                 type,
-                                stateObj: newState
+                                stateObj: newState,
+                                memberTargets: getPersonalTargets()
                             });
                             targetAcc.cookbookId = created.cookbookId;
                             targetAcc.inviteCode = created.inviteCode;
@@ -7861,16 +8089,32 @@
                     }
                 });
 
+                // Shared Cookbook Per-Account Macro Dropdown
+                const sharedMacroSelect = document.getElementById('shared-macro-switcher');
+                if (sharedMacroSelect) {
+                    sharedMacroSelect.addEventListener('change', e => {
+                        selectedMacroMemberUid = e.target.value || (fbUser ? fbUser.uid : '');
+                        renderHeaderTargets();
+                        if (activeTab === 'weekly') renderWeeklyView();
+                        const ctx = getActiveMacroContext();
+                        showToast(ctx.isSelf ? 'Viewing your macro targets' : `Viewing ${ctx.username}'s macro targets`);
+                    });
+                }
+
                 // Macro Targets Modal & Calculator
                 document.getElementById('btn-open-targets').addEventListener('click', () => {
-                    const savedTargets = (accountsStore.macroMetrics && accountsStore.macroMetrics.targets)
-                        ? accountsStore.macroMetrics.targets
-                        : state.targets;
+                    const savedTargets = getPersonalTargets();
                     document.getElementById('target-cal-min').value = savedTargets.calMin;
                     document.getElementById('target-cal-max').value = savedTargets.calMax;
                     document.getElementById('target-prot-min').value = savedTargets.protMin;
                     document.getElementById('target-prot-max').value = savedTargets.protMax;
                     populateMacroCalcUI(accountsStore.macroMetrics);
+                    const sub = document.getElementById('targets-modal-subtitle');
+                    if (sub) {
+                        sub.textContent = fbUser
+                            ? `Saved to your account (${fbUser.username}) across all cookbooks`
+                            : 'Set your daily goals or calculate a personalized estimate';
+                    }
                     const resBox = document.getElementById('macro-calc-result');
                     if (resBox) resBox.classList.add('hidden');
                     document.getElementById('modal-targets').classList.remove('hidden');
@@ -8003,6 +8247,10 @@
                     if (!state.metaUpdatedAt) state.metaUpdatedAt = { title: 0, theme: 0, appIcon: 0, targets: 0 };
                     state.metaUpdatedAt.targets = Date.now();
                     const savedMetrics = readMacroMetricsFromUI(newTargets);
+                    if (fbUser) {
+                        savedMetrics.userId = fbUser.uid;
+                        selectedMacroMemberUid = fbUser.uid;
+                    }
                     accountsStore.macroMetrics = savedMetrics;
                     saveState(false, true);
                     renderHeaderTargets();
@@ -8013,6 +8261,7 @@
                     if (fbUser && fb) {
                         try {
                             await fb.saveUserMacroMetrics(fbUser.uid, savedMetrics);
+                            await syncMyMacrosToAllCloudCookbooks();
                             showToast('Macro targets & metrics saved to your account!');
                         } catch (_) {
                             showToast('Macro targets saved on this device!');
@@ -8314,7 +8563,7 @@
                     btn.disabled = true;
                     btn.textContent = 'Joining...';
                     try {
-                        const res = await fb.joinCookbookByInviteCode(fbUser.uid, fbUser.username, raw);
+                        const res = await fb.joinCookbookByInviteCode(fbUser.uid, fbUser.username, raw, getPersonalTargets());
                         let target = accountsStore.accounts.find(a => a.cookbookId === res.cookbookId);
                         if (!target) {
                             target = {
