@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="app-version" content="2026.12.07.01" />
+    <meta name="app-version" content="2026.12.07.02" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -256,20 +256,20 @@
                         </svg>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h1 id="header-cookbook-title" class="text-base md:text-lg font-extrabold tracking-tight text-blush leading-snug md:leading-tight break-words md:truncate">
-                            The Cookbook
-                        </h1>
-                        <div class="flex items-center gap-2 flex-wrap mt-0.5">
+                        <div class="flex items-center justify-between md:justify-start gap-2 min-w-0">
+                            <h1 id="header-cookbook-title" class="text-base md:text-lg font-extrabold tracking-tight text-blush leading-snug md:leading-tight truncate min-w-0">
+                                The Cookbook
+                            </h1>
                             <div id="shared-macro-switcher-wrap" class="hidden inline-flex items-center shrink-0">
                                 <label for="shared-macro-switcher" class="sr-only">Switch account macros</label>
                                 <select id="shared-macro-switcher" aria-label="Switch account macros"
-                                    class="h-6 pl-2 pr-6 py-0 rounded-lg bg-velvet hover:bg-merlot/70 border border-rosewood/45 focus:border-rosewood focus:outline-none text-[11px] font-bold text-blush cursor-pointer transition max-w-[155px] truncate">
+                                    class="h-7 pl-2 pr-6 py-0 rounded-lg bg-velvet hover:bg-merlot/70 border border-rosewood/45 focus:border-rosewood focus:outline-none text-[11px] font-bold text-blush cursor-pointer transition max-w-[140px] sm:max-w-[165px] truncate">
                                 </select>
                             </div>
-                            <p id="header-target-summary" class="text-xs text-mutedrose leading-snug md:truncate">
-                                Target: 1,250–1,350 kcal · 95–115g Protein
-                            </p>
                         </div>
+                        <p id="header-target-summary" class="text-xs text-mutedrose leading-snug truncate mt-0.5">
+                            Target: 1,250–1,350 kcal · 95–115g Protein
+                        </p>
                     </div>
                 </div>
 
@@ -1151,7 +1151,7 @@
                 <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-merlot/25 transition">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-rosewood">App Updates &amp; Data</span>
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.07.01</span>
+                        <span id="settings-app-version" class="text-[11px] font-mono text-mutedrose">v2026.12.07.02</span>
                         <svg class="settings-chevron w-4 h-4 text-mutedrose transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
@@ -2491,7 +2491,7 @@
                 'gemini-4-hydrogen'
             ];
             let lastWorkingGeminiModel = '';
-            const APP_VERSION = '2026.12.07.01';
+            const APP_VERSION = '2026.12.07.02';
             const GROCERY_GROUP_PREF_KEY = 'velvet_macro_grocery_group_by_type_v1';
             let groceryGroupByType = (() => {
                 try { return localStorage.getItem(GROCERY_GROUP_PREF_KEY) === 'true'; } catch (_) { return false; }
@@ -5008,11 +5008,7 @@
                 }
 
                 if (!el) return;
-                if (ctx.isShared) {
-                    el.textContent = `${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal · ${t.protMin}–${t.protMax}g Protein`;
-                } else {
-                    el.textContent = `Target: ${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal · ${t.protMin}–${t.protMax}g Protein`;
-                }
+                el.textContent = `Target: ${t.calMin.toLocaleString()}–${t.calMax.toLocaleString()} kcal · ${t.protMin}–${t.protMax}g Protein`;
             }
 
             function renderCategoryPills() {
